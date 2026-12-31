@@ -1,0 +1,18 @@
+# Lake build products and local editor files
+/.lake/
+*.olean
+*.ilean
+*.olean.*
+/.vscode/
+.DS_Store
+__pycache__/
+
+# Local runs and LaTeX intermediates
+/local-verification.log
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.fls
+/paper/*.fdb_latexmk
+/paper/*.synctex.gz
+/paper/*.toc
