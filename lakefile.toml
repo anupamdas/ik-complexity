@@ -1,0 +1,5 @@
+name = "ik"
+version = "0.1.0"
+defaultTargets = ["IK"]
+[[lean_lib]]
+name = "IK"

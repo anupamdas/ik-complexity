@@ -1,0 +1,3956 @@
+% !TeX program = pdflatex
+% Self-contained manuscript. Run pdflatex two or three times.
+% Figures are drawn in TikZ. The bibliography is at the end of this file.
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[width=153mm,height=231mm,headheight=14pt]{geometry}
+\usepackage{booktabs,enumitem,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={The complexity of intuitionistic modal logic by modal depth},
+  pdfauthor={Prepared for Anupam Das by ChatGPT},
+  pdfkeywords={intuitionistic modal logic, modal depth, computational complexity,
+    uniform interpolation, finite model property},
+  pdfsubject={IK, IK4, IS4 and bounded intuitionistic propositional interpolation}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.1em,itemsep=2pt,topsep=4pt}
+\setlist[itemize]{leftmargin=1.7em,itemsep=2pt,topsep=4pt}
+\newcommand{\IK}{\mathsf{IK}}
+\newcommand{\IKF}{\mathsf{IK4}}
+\newcommand{\ISF}{\mathsf{IS4}}
+\newcommand{\IPL}{\mathsf{IPL}}
+\newcommand{\Tower}{\mathsf{TOWER}}
+\newcommand{\PTower}{\Tower_{\mathrm{poly}}}
+\newcommand{\tow}{\operatorname{tow}}
+\newcommand{\PS}{\mathsf{PSPACE}}
+\newcommand{\ES}{\mathsf{EXPSPACE}}
+\newcommand{\DS}{\mathsf{DSPACE}}
+\newcommand{\DT}{\mathsf{DTIME}}
+\newcommand{\Val}{\mathsf{Val}}
+\newcommand{\Round}{\mathsf{Round}}
+\newcommand{\ex}[1]{2_{#1}}
+\newcommand{\md}{\operatorname{md}}
+\newcommand{\subf}{\operatorname{Sub}}
+\newcommand{\bx}{\Box}
+\newcommand{\di}{\Diamond}
+\newcommand{\V}{\Vdash}
+\newcommand{\nv}{\nVdash}
+\newcommand{\ip}{\vdash_{\IPL}}
+\newcommand{\niip}{\nvdash_{\IPL}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\co}{\mathsf{Code}}
+\newcommand{\allof}{\mathsf{All}}
+\newcommand{\on}{\mathsf{On}}
+\newcommand{\match}{\mathsf{Match}}
+\newcommand{\fst}{\mathsf{First}}
+\newcommand{\lst}{\mathsf{Last}}
+\newcommand{\unq}{\mathsf{Unique}}
+\newcommand{\step}{\mathsf{Step}}
+\newcommand{\test}{\mathsf{Test}}
+\newcommand{\good}{\mathsf{Succ}}
+\newcommand{\pass}{\mathsf{Pair}}
+\newcommand{\addr}{\mathcal A}
+\newcommand{\pos}{\mathcal P}
+\newcommand{\eqtest}{\mathsf{Eq}}
+\newcommand{\nexttest}{\mathsf{Next}}
+\newcommand{\blank}{\mathord{\ast}}
+\newcommand{\lefttag}[1]{\langle #1\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\tikzset{ord/.style={-{Stealth[length=1.7mm]},line width=.55pt},
+         rel/.style={-{Stealth[length=1.7mm]},dashed,line width=.6pt},
+         point/.style={circle,fill=black,inner sep=1.45pt}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+
+\title[The complexity of intuitionistic modal logic]{The complexity of intuitionistic modal logic\\ by modal depth}
+% Keep the requested byline in mixed case in the AMS title block.
+\author[Intuitionistic modal logic by modal depth]{Prepared for Anupam Das by ChatGPT}
+\makeatletter
+\renewcommand{\@setauthors}{%
+  \par\vskip 12pt\begingroup\centering
+  \normalsize\authors\par
+  \endgroup\vskip 12pt}
+\makeatother
+\date{31 December 2026}
+\subjclass[2020]{Primary 03B45, 68Q17. Secondary 03B20, 03F03}
+\thanks{Anupam Das, School of Computer Science, University of Birmingham, UK}
+\thanks{Research draft. The declaration on AI use follows Section~\ref{sec:end}.}
+\keywords{Intuitionistic modal logic, computational complexity, modal depth,
+alternation, finite model property, uniform interpolation}
+\begin{document}
+\begin{abstract}
+We investigate how modal nesting affects validity in the
+Fischer Servi--Simpson logic $\IK$ with both modalities. We prove
+$d$-$\ES$-completeness at each fixed modal depth $d\ge0$ under
+polynomial-time reductions. At unrestricted depth we obtain
+$\Tower$-completeness for both conventions in the literature,
+with polynomial heights and polynomial-time reductions, or with
+elementary heights and elementary reductions. The upper bound
+uses a search over finite labelled trees. Preserving one distinguished
+path during pruning saves one exponential in space. For the lower
+bound, the intuitionistic order records successive moves in a tiling
+game. A second game computes the incoming carries for addition of
+one. A single modal layer then selects both a position and its successor. For fixed $d\ge1$ the resulting worst-case minimum
+countermodel size is $\ex{d+1}(\Theta_d(n))$, where $n$ counts distinct
+subformulas. Both tower lower bounds transfer to $\IKF$ and $\ISF$
+at depth two. Finally, we characterise bounded rounds of propositional
+uniform interpolation by validity in $\IK$ and give depth-two $\IKF$
+formulas requiring doubly exponentially many rounds. We formalise
+the results in Lean, including the time and space bounds for indexed
+subformula tables and the machine bounds on binary inputs.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Classical modal $\mathsf K$ and intuitionistic propositional logic ($\IPL$)
+each have a $\PS$-complete validity problem~\cite{Ladner,Statman}.
+How costly is their interaction in intuitionistic modal logic?
+In the semantics of $\IK$, a formula of modal depth $d$ can follow
+at most $d$ modal edges along any branch of its evaluation. Between
+two modal steps an implication can inspect the entire intuitionistic
+future. Moreover, a move into the future at either endpoint of a
+modal edge must admit a compatible move at the other endpoint.
+We exploit these two requirements to account for an additional
+exponential in space at each level of modal nesting.
+
+Put $\ex0(n)=n$ and $\ex{k+1}(n)=2^{\ex k(n)}$. Write $\Val_d(L)$
+for validity in $L$ restricted to formulas of modal depth at most $d$.
+We omit the subscript for unrestricted validity. Two conventions
+for tower complexity are useful here. Write $\Tower$ for the class
+with elementary heights of Schmitz~\cite{Schmitz}, and $\PTower$
+for the class with polynomial heights used by Laroussinie and
+Markey~\cite[Appendix~A]{LM}. Section~\ref{sec:prelim} gives the
+precise definitions.
+
+\begin{theorem}\label{th:main}
+For each fixed $d\ge0$, $\Val_d(\IK)$ is $d$-$\ES$-complete under
+polynomial-time many-one reductions. At unrestricted depth $\Val(\IK)$
+is $\PTower$-complete under polynomial-time many-one reductions and
+$\Tower$-complete under elementary many-one reductions. The same
+statements hold for nonvalidity.
+\end{theorem}
+
+At $d=0$ we recover the $\PS$-completeness of intuitionistic
+propositional logic~\cite{Statman} by expanding a small game. For the quantitative statement let $n$ count
+distinct subformulas. An atom counts as one symbol, independently
+of its index, in statements about formula length in symbols.
+
+\begin{theorem}\label{th:sizes}
+On the indexed subformula table of a formula of modal depth $d$,
+there is a deterministic time bound
+$\ex{d+1}(O(n))$ and a countermodel bound of the same order.
+There is a deterministic space bound $\ex d(O(n))$ for $d\ge1$,
+and a polynomial space bound for $d=0$. At positive depth the same
+computation attains both resource bounds. The constants in these
+upper bounds are uniform in $d$. For each fixed $d\ge1$ there are nonvalid
+formulas of depth exactly $d$ and length $O_d(m)$ symbols such that
+the cone above every refuting point contains an antichain of at least
+$\ex{d+1}(m)$ points in its intuitionistic order.
+\end{theorem}
+
+Transitivity changes the role of the depth parameter. A single box
+can impose a definition at every point reached by a nonempty sequence
+of modal steps interspersed with intuitionistic extensions.
+
+\begin{theorem}\label{th:transitive}
+For $L\in\{\IKF,\ISF\}$ the problem $\Val_1(L)$ is $\ES$-complete.
+For every fixed $d\ge2$, $\Val_d(L)$ and $\Val(L)$ are polynomial-time
+interreducible. Both are $\PTower$-hard under polynomial-time
+reductions and $\Tower$-hard under elementary reductions. The same
+classifications hold for nonvalidity. There is no elementary bound
+on finite countermodel size at depth two for either logic.
+\end{theorem}
+
+The upper complexity bounds for the two transitive logics remain unresolved here.
+A different parameter does give an exact hierarchy. In
+Section~\ref{sec:rounds} we define a sequence of IPL formulas $E_r$
+over names for modal subformulas. For both $\IK$ and $\IKF$, the test
+at round $r$ is polynomial-time interreducible with $\Val_r(\IK)$,
+uniformly for unary $r$. For $\IK$ the modal depth suffices as a round
+budget. For $\IKF$ we give a reduction to depth two preserving
+\emph{each} round and a family requiring exactly $2^{2^n}+n-1$ rounds.
+The latter bound concerns this particular iteration.
+Table~\ref{tab:summary} summarises the classifications.
+
+\begin{table}[ht]
+\caption{Validity and the bounded IPL test. Each $\Tower$ entry
+holds also for $\PTower$. Reductions take elementary time for
+$\Tower$ and polynomial time in all other cases. An asterisk
+indicates polynomial equivalence to full validity in the respective
+logic. In the last row the round budget is given in unary.}\label{tab:summary}
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Parameter & $\IK$ depth & $\IKF,\ISF$ depth & $\IK,\IKF$ rounds\\
+\midrule
+$0$ & $\PS$-complete & $\PS$-complete & $\PS$-complete\\
+$1$ & $\ES$-complete & $\ES$-complete & $\ES$-complete\\
+Fixed $d\ge 2$ & $d$-$\ES$-complete & $\Tower$-hard$^{\ast}$ &
+$d$-$\ES$-complete\\
+Unbounded & $\Tower$-complete & $\Tower$-hard & $\Tower$-complete\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Relation to previous work}
+The semantics used here follows the tradition of Fischer
+Servi~\cite{FS}, Plotkin and Stirling~\cite{PS}, and
+Simpson~\cite{Simpson}. Simpson established decidability and the
+finite model property for $\IK$. In particular, his proof that there
+are only finitely many relevant contexts up to mutual comparison
+already contains a recursive counting argument
+\cite[Proposition~7.3.6 and \S8.2]{Simpson}. Our path lifting argument for profiles follows his tree lifting
+lemma~\cite[Lemma~8.1.3]{Simpson}. The further issue for the space bound is how much information
+one must keep \emph{within} each class of mutually comparable trees.
+Lemma~\ref{lem:prune} answers this by retaining a path to the node at
+which a request is witnessed.
+
+Gao and Olivetti~\cite{GO} give an $\ES$ upper bound for the related
+logic $\mathsf{FIK}$ and discuss the possibility that the complexity
+of $\IK$ is nonelementary. The distinction between the two frame
+conditions in Section~\ref{sec:prelim} matters here.
+In particular, the lower bound uses the ability to lift a change
+at the target back to a change at the source. It therefore does
+not follow from the reduction that the same lower bound holds
+with forward confluence alone.
+
+Nested and labelled calculi provide two proof-theoretic approaches
+to these logics~\cite{Strassburger,MMS}. The study of $\ISF$ by
+Girlando et al.~\cite{GKMM} was followed by a treatment of both
+$\ISF$ and $\IKF$ using loop rules~\cite{GKMS}. For $\IKF$, Piazza
+uses Kruskal's theorem to control nested proof search~\cite{Piazza},
+while Fern\'andez-Duque applies a model-theoretic selection
+argument~\cite{FD}. The lower bounds in Section~\ref{sec:trans}
+depend only on the frame semantics. In particular, they apply
+independently of the choice of decision procedure.
+
+The iteration in Section~\ref{sec:rounds} uses Pitts's uniform
+interpolation theorem for $\IPL$~\cite{Pitts}. We count applications
+of a specified simultaneous update. The cost of constructing a
+particular representation of an interpolant plays no part in this
+measure. Appendix~\ref{app:upper} uses Lyndon interpolation for
+$\IPL$~\cite{Kurahashi} to control the signs of the modal names
+in the update.
+
+
+\subsection{Proof strategy}
+
+The upper and lower bounds use the two frame conditions in opposite
+ways. In Section~\ref{sec:upper} a finite diagram moves along with
+one distinguished point. A map witnesses that the labels can change
+simultaneously. We keep the path to the distinguished point and prune the other
+branches. This permits a search through one class of diagrams at a time.
+
+For hardness we need a short formula imposing many requirements at
+the \emph{same} future. At a modal successor, choose the index of
+one requirement by a sequence of intuitionistic moves. Lift the
+completed choice back to the source by \eqref{B}, keeping a flag
+false so that a new selection is possible. Earlier requirements
+persist. The size of the formula depends on the description of a
+selection, even when the proof of correctness repeats the selection
+an enormous number of times.
+
+The square game in Section~\ref{sec:game} needs an additional
+feature. One must compare a chosen cell with its neighbours.
+Suppose the columns are indexed by binary words. As the bits of a
+word are played from low to high, a second player supplies the
+incoming carry for addition of one. A single completed play now
+describes both a column and the next column. The positions of this
+play can again be indexed by words. Iterating this observation costs
+one modal level per exponential, with just one recursive subformula
+at each level.
+
+Section~\ref{sec:syntax} gives the rules of play and the first level.
+Sections~\ref{sec:extract} and~\ref{sec:construction} give the recursive
+selection and the countermodels. Section~\ref{sec:count} proves the
+size and uniformity bounds. Section~\ref{sec:trans} treats transitivity.
+Section~\ref{sec:rounds} relates the number of interpolation rounds
+to modal depth. Section~\ref{sec:lean} describes the formalisation. The bounds on the iteration in
+Appendices~\ref{app:upper}--\ref{app:exact} are independent of the
+square-game reduction.
+
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Frames and forcing}
+Formulas are built from a countable supply of letters using
+$\bot,\land,\lor,\to,\bx,\di$. We use $\top=\bot\to\bot$ and
+the usual abbreviations for negation and equivalence.
+The modal depth $\md(A)$ is the largest number of modalities on
+a branch of the syntax tree of $A$. Write $\subf(A)$ for the set of
+its subformulas.
+
+A frame $(W,\le,R)$ consists of a nonempty set, a preorder and a
+binary relation. For each $xRy$ require
+\begin{align}
+  x'\ge x &\ \Longrightarrow\ \exists y'\ge y\ (x'Ry'),\tag{F}\label{F}\\
+  y'\ge y &\ \Longrightarrow\ \exists x'\ge x\ (x'Ry').\tag{B}\label{B}
+\end{align}
+A valuation assigns upward closed sets to letters. Write $x\V A$
+for forcing and $x\nv A$ for its failure. In addition to the usual
+intuitionistic clauses we have
+\begin{align*}
+ x\V\di A &\iff \exists y\ (xRy\ \land\ y\V A),\\
+ x\V\bx A &\iff \forall x'\ge x\ \forall y\ (x'Ry\ \Longrightarrow\ y\V A).
+\end{align*}
+In particular $x\nv A$ does not assert $x\V\neg A$. Forcing persists
+along $\le$, by \eqref{F} for diamonds. We call $\up x=\{v:x\le v\}$
+the cone at $x$. A future may be the point itself. Validity on all
+these frames defines $\IK$. For $\IKF$ require $R$ transitive, and for
+$\ISF$ require it reflexive and transitive. The two lifts are preserved
+by unions and compositions of relations satisfying them on the same
+preorder.
+
+\begin{lemma}[Copying along an edge]\label{lem:copy}
+Let $Y$ be a letter. At $w$ impose, for each paired source and target
+letter $p,q$, the two formulas
+\begin{equation}\label{eq:copy}
+     p\to\bx(Y\to q),\qquad \di(Y\land q)\to p .
+\end{equation}
+If $w\le x$, $xRy$ and $y\V Y$, then $x$ and $y$ agree on every
+propositional formula in the paired letters under the indicated renaming.
+\end{lemma}
+\begin{proof}
+The two formulas give equality on letters. For implication, a
+counterexample at a future of one endpoint lifts to the other by
+\eqref{F} or \eqref{B}. The hypotheses still hold there by persistence.
+Induction on formulas proves the claim.
+\end{proof}
+
+A monotone map $p:X\to Z$ of preorders is \emph{bounded} if
+$p(\up x)=\up p(x)$ for all $x$. On pulling a valuation back along
+$p$, IPL forcing is preserved and reflected, by the same induction.
+The graph of a bounded map and its converse satisfy both lifts.
+
+
+\subsection{Resource conventions}
+Write $\tow(h)=\ex h(1)$. For $d\ge0$ put
+\begin{align*}
+ d\text{-}\ES&=\bigcup_p\DS(\ex d(p(n))), \\
+ \PTower&=\bigcup_p\DT(\tow(p(n))), &
+ \Tower&=\bigcup_e\DT(\tow(e(n))).
+\end{align*}
+Here $p$ ranges over polynomials and $e$ over elementary functions.
+In particular $0$-$\ES=\PS$. Cofinal choices are
+$p(n)=(n+2)^k$ and $e(n)=\ex j(p(n))+1$ with $j,k$ constant.
+Indeed, one may increase $k$ to cover any finite set of exceptional
+lengths, and an elementary computation has a fixed-height
+exponential bound on its output length. Even with binary output,
+one further exponential bounds its numerical value.
+
+We use polynomial-time many-one reductions for $d$-$\ES$ and
+$\PTower$, and elementary-time many-one reductions for $\Tower$.
+For example, reducing a language in $\PTower$ to a problem
+presented with an explicit unary height requires keeping that
+height polynomial in the original input length. A separate
+reduction for each fixed height would give no such control.
+
+For comparison with the fast-growing hierarchy of
+\cite[\S\S2.2 and 3.1.1]{Schmitz}, let $F_0(x)=x+1$ and
+$F_{i+1}(x)=F_i^{x+1}(x)$, with superscripts denoting iteration.
+Then $F_1(x)=2x+1$ and $F_2(x)=(x+1)2^{x+1}-1$. We have
+\begin{equation}\label{eq:towercompare}
+ \ex k(x)\le F_2^k(x)\le\ex{2k}(x+3),\qquad
+ \tow(x)\le F_3(x)\le\tow(3x+2).
+\end{equation}
+Indeed, for $y\ge\max(x,3)$,
+$2^x\le F_2(x)\le 2^{2y+1}\le\ex2(y)$. Iterating proves the first
+pair of bounds. For $x\ge2$ start the upper estimate at $y=\tow(x)$
+and iterate $x+1$ times. For the lower estimate start at $1$.
+The cases $x=0,1$ follow by evaluation. Thus the fixed iterates of
+$F_2$ give exactly the elementary time bounds up to majorisation,
+and $\Tower=\bigcup_j\DT(F_3(\ex j(n)))=\mathbf F_3$. In the latter
+equality we have used that fixed-height towers over $n$ are cofinal
+among elementary functions. In particular, arbitrary bounded
+majorants can be replaced by explicit computable ones.
+
+Our machines have a single one-sided tape and finite control.
+The initial tape contains a binary word at the origin followed by
+blanks. At each step the state and scanned symbol determine the
+new state, the symbol written and the head movement. Moving left
+of the origin is illegal. We require a first halt on every input
+and charge all transitions up to that halt. Space $s$ permits
+visits to positions $0,\ldots,s$, including the final position.
+A transducer leaves its word on a designated output track, blank
+elsewhere, with the head back at the origin. A reduction from $L$
+to $K$ uses one such transducer for all binary words $w$ and
+satisfies $w\in L$ iff its output belongs to $K$. The output
+length is at most $|w|+t+1$ after $t$ steps, even allowing reuse
+of the input track. Interchanging the two halting outcomes of a
+decider proves closure under complement.
+
+We spell out one implementation convention used throughout the
+proofs. A fixed finite number of bit stacks can be stored on parallel
+tracks with their tops at the origin. The control reads the column
+of top bits, including an empty marker, and pushes or pops on one
+stack. A sweep to the first blank on that track and back implements
+the edit. In a push the displaced bit travels right, and in a pop
+the next bit travels left. A temporary mark identifies the origin.
+Thus $t$ edits on stacks of length at most $s$, including the input
+stack, take at most $(2s+3)t$ transitions within space $s$.
+This also implements output by designating one stack.
+Sequences, branches and loops with a finite program text use only
+finite control. In particular we may scan, copy and compare words
+and run nested bounded loops over their positions in polynomial time.
+A variable-depth search uses an explicitly stored list of records.
+
+Formulas use prefix tree syntax. Three-bit tags, numbered from
+zero, denote an atom, $\bot,\land,\lor,\to,\bx,\di$, in that order.
+An atom's index follows its tag. Write the binary digits starting
+with the low bit, each preceded by a zero, with a final one as
+terminator. Zero has no digits and positive indices end in a
+nonzero digit before the terminator. Both validity and nonvalidity
+reject malformed words. On a depth-restricted problem both also
+reject formulas exceeding the given depth. A change of polarity
+therefore includes a syntax check.
+
+The sharper estimates in Theorem~\ref{th:sizes} take as input the
+indexed table of distinct subformulas after parsing and renumbering.
+The table consists of an array of $n$ rows, a list of their addresses
+and a root address. A row gives the constructor, up to two child
+addresses and the modal depth. Distinct atoms have distinct addresses.
+No atom name is needed by the search. The depth of the query is
+less than $n$, since it has subformulas of every smaller depth.
+In particular, $n$ need not count occurrences in the unfolded tree.
+
+Time on this input counts transitions of an indexed machine. Each
+instruction inspects a bounded number of fields, including indexed
+row reads, tests tags or compares integers, and builds a bounded
+number of records by linking existing data. The counters use unit
+increments and decrements. A label is a list of addresses. Membership
+is a scan, with a separate comparison at each link. Space counts
+live words, including the input, counters, suspended enumerations and
+return stack. Section~\ref{sub:indexed} gives an upper bound even
+when shared records are counted at every occurrence. We give
+separate bounds for the binary languages.
+
+\section{Searching finite labelled trees}\label{sec:upper}
+
+Fix a depth bound $d$ and a finite subformula-closed stock $S$
+containing the query $A$, where $\md(A)\le d$. Write $n=|S|$ and
+$S_i=\{B\in S:\md(B)\le i\}$. In the indexed estimates we take
+$S=\subf(A)$ and $d=\md(A)$. A slightly more general choice will
+be useful on binary inputs.
+
+\subsection{Diagrams and requests}
+A diagram of remaining depth $i$ consists of a root labelled by a
+subset of $S$ and, if $i>0$, a \emph{set} of diagrams of remaining
+depth $i-1$ as children. A node is an occurrence in the unfolded
+tree. At a node $u$ of remaining depth $j$ the label $\ell(u)$
+stores bits for all of $S$, but truth is required only on $S_j$.
+
+A map $f:T\to U$ between diagrams of the same remaining depth takes
+root to root, takes immediate edges to immediate edges, and satisfies
+$\ell(u)\subseteq\ell(f(u))$. Write $T\preceq U$ if a map exists.
+Different children may have the same image. Equivalently, compare
+the root labels by inclusion and require each source child to be
+dominated by some target child, recursively. More generally, to
+require $f(u)=v$, the two root paths must have the same length and
+the subtree at each point of the first path must be dominated by
+the subtree at the corresponding point of the second. Sufficiency
+follows by using the prescribed path and choosing the maps on
+all other branches independently.
+
+\begin{definition}\label{def:requests}
+A diagram is \emph{locally correct} if at every node $u$ of remaining
+depth $j$ the following conditions hold for formulas in $S_j$.
+\begin{enumerate}
+\item $\bot$ is absent. Membership of conjunctions and disjunctions
+is given by their usual local truth tables.
+\item If $B\to C$ and $B$ belong to $\ell(u)$ then $C\in\ell(u)$.
+\item $\di B\in\ell(u)$ iff some child of $u$ has $B$ in its label.
+\item If $\bx B\in\ell(u)$ then every child of $u$ has $B$ in its label.
+\end{enumerate}
+Each implication or box in $S_j$ missing from $\ell(u)$ gives a
+\emph{request}. A witness consists of a target diagram $U$ and a map
+$f:T\to U$ meeting the corresponding requirement
+\begin{align*}
+ B\to C &\qquad B\in\ell(f(u)),\quad C\notin\ell(f(u)),\\
+ \bx B &\qquad B\notin\ell(v)\text{ for some child }v\text{ of }f(u).
+\end{align*}
+\end{definition}
+
+Start with all diagrams of remaining depth $d$. In each pass retain
+the locally correct diagrams whose requests all have witnesses in
+the previous family. The finite decreasing sequence stabilises at
+the greatest family $\mathcal G$ of locally correct diagrams closed
+under requests. A diagram may witness one of its own requests.
+
+\begin{lemma}\label{lem:survive}
+$A$ is nonvalid in $\IK$ iff some member of $\mathcal G$ omits $A$
+at its root.
+\end{lemma}
+\begin{proof}
+For any nonempty family of locally correct diagrams closed under
+requests form a model on pairs $(T,u)$ of a diagram in the family
+and a node in that diagram. Set
+\begin{align*}
+ (T,u)R(U,v)&\iff T=U\text{ and }v\text{ is a child of }u,\\
+ (T,u)\le(U,v)&\iff \text{some map }f:T\to U\text{ takes }u\text{ to }v.
+\end{align*}
+The second relation is a preorder by identity and composition.
+A map witnessing a move of the parent supplies a move of the child,
+and a map witnessing a move of the child supplies a move of the
+parent. This proves both lifts. Value atoms by their labels.
+Induction on $B\in S_j$ at a node of remaining depth $j$ gives
+\[
+                    (T,u)\V B\quad\Longleftrightarrow\quad B\in\ell(u).
+\]
+For an implication or box in the label, use label inclusion and
+local correctness at each future. For either formula absent from
+the label use the corresponding request. The other cases are local.
+
+Conversely, in any model let $\lambda(x)=\{B\in S:x\V B\}$.
+Define the \emph{profile} of a point $x$ by
+\[
+ P_0(x)=(\lambda(x),\varnothing),\qquad
+ P_{i+1}(x)=(\lambda(x),\{P_i(y):xRy\}).
+\]
+All realised child profiles are included. Persistence and \eqref{F}
+give $P_i(x)\preceq P_i(x')$ whenever $x\le x'$, by induction on $i$.
+Each path in $P_d(x)$ is realised by a chain of actual $R$-steps
+starting at $x$, since the set of possible next profiles is determined
+by the current profile. This gives local correctness.
+
+Take a request at the end of such a path and choose a future of its
+last point witnessing failure of the implication or having an
+offending successor for the box. Lift that future backwards along
+the path by \eqref{B}, as in the tree lifting argument
+of~\cite[Lemma~8.1.3]{Simpson}. Domination holds at every corresponding
+pair of profiles on the two paths. The prescribed-image criterion
+gives a witness map into the new root profile. In the box case the
+offending successor is among the children of the new endpoint.
+Thus the family of all $P_d(x)$ is closed under requests. A point
+refuting $A$ yields a surviving diagram.
+\end{proof}
+
+\subsection{Counting and running time}
+Let $T_i$ count possible diagrams of remaining depth $i$, and $K_i$
+bound the number of nodes of any one such diagram. We may take
+\begin{equation}\label{eq:treecount}
+\begin{aligned}
+ T_0&=2^n,& T_{i+1}&=2^{n+T_i},\\
+ K_0&=1,& K_{i+1}&=1+T_i K_i .
+\end{aligned}
+\end{equation}
+The first recurrence chooses a label and a subset of the previous
+universe. The second counts one root and at most $T_i$ child trees.
+Write $P_i^*=T_i K_i$. Then $P_{i+1}^*=(1+P_i^*)2^{n+T_i}$ and
+\begin{equation}\label{eq:historybound}
+                  2P_i^*+n+2\le\ex{i+1}(n+3).
+\end{equation}
+Indeed this holds at zero. At the next step use
+$2P_{i+1}^*+n+2\le4P_{i+1}^*\le 2^{2+P_i^*+n+T_i}$
+and $T_i\le P_i^*$. Hence the model of Lemma~\ref{lem:survive}
+has at most $\ex{d+1}(n+3)$ worlds.
+
+Enumerate the diagrams bottom up, sharing children by reference.
+To enumerate subsets of a list, first enumerate the subsets omitting
+its head, then add a copy of each with the head prepended.
+At level $i+1$ form the child subsets just once and take their
+product with the label list. This construction uses time polynomial
+in $P_d^*+n+d+1$. The same holds for a deletion pass. In a recursive
+domination test, each pair of nodes of the two unfolded trees is
+visited at most once, since the pair of parents is unique. For a
+request, scan all target diagrams and possible image nodes and
+test domination along the paths. This adds only polynomial factors.
+There are at most $T_d$ passes with a change. The degree of the
+resulting polynomial is independent of $d$. By \eqref{eq:historybound}
+the time is at most $\ex{d+1}(c(n+4))$ for some absolute $c$.
+
+\subsection{Pruning with a distinguished path}
+Two diagrams are equivalent if they map into one another. Their
+classes form a partial order. The class of $T$ of positive remaining
+depth is determined by
+\begin{equation}\label{eq:code}
+  \left(\ell(\mathrm{root}(T)),\
+  \dn\{[T_v]:v\text{ a child of the root}\}\right),
+\end{equation}
+where $T_v$ is the subtree at $v$ and the downward closure is
+taken in the order of child classes. Comparison of classes is
+inclusion in both coordinates, by independence of the child maps.
+At depth zero we just retain the label. A strictly increasing chain
+of root classes has length at most
+\[
+ H_0=n+1,\qquad H_{i+1}=n+1+T_i,
+\]
+at the respective depths, by counting strict increases of bits.
+
+Ordinary pruning keeps one representative of each maximal child
+class at every node. The result is determined up to isomorphism by
+the root class, by induction using \eqref{eq:code}. This operation
+can remove the only child witnessing failure of a box. We allow
+one exception along a path.
+
+\begin{lemma}\label{lem:prune}
+Choose a path from the root, possibly of length zero. Retain the
+path child at every step, using it to represent its class if maximal,
+and retaining it in addition otherwise. Use ordinary pruning
+elsewhere. The result is a retract of the original diagram and
+preserves local correctness. Restricting elimination to diagrams
+of this form preserves Lemma~\ref{lem:survive}. Each class at
+remaining depth $i$ has at most $K_i$ such diagrams up to isomorphism.
+\end{lemma}
+\begin{proof}
+Map each deleted subtree into a retained dominating subtree, then
+apply the recursive retractions. The composite fixes all retained
+nodes. A true diamond losing its witness retains one at the image,
+by label inclusion. The other local conditions follow by restriction
+and equality of the retained labels.
+
+Take all such prunings of members of a closed family. At a retained
+node consider a request in the pruned diagram. Its label is unchanged,
+so it has a witness in the original family. In the target, protect
+the path to the image of the requesting node for an implication,
+and the path to the \emph{offending child} of that image for a box.
+Compose the source inclusion, the original witness map and the target
+retraction. This witnesses the request in the pruned family. The
+root label is preserved, and soundness requires only closure.
+
+Finally, given the root class, specify the sequence of child classes
+down the protected path. At each step all other retained classes are
+determined by \eqref{eq:code} and their trees are ordinary prunings.
+There is one choice for stopping, and at most $T_i$ choices of
+next class at remaining depth $i+1$, followed by at most $K_i$
+continuations. This is precisely the bound in \eqref{eq:treecount}.
+\end{proof}
+
+\begin{proposition}\label{prop:space}
+The restricted procedure uses $\ex d(O(n))$ deterministic space for
+$d\ge1$ and polynomial space at depth zero.
+\end{proposition}
+\begin{proof}
+We look for a short list certifying all dependencies inside one class.
+Put $B_0(T)=\mathrm{false}$. For $k+1$ remaining calls,
+$B_{k+1}(T)$ holds if there is a list of at most $K_d$ pruned diagrams
+of the class of $T$, including $T$, such that every member is locally
+correct and every request of every member has a target either
+\begin{enumerate}
+\item in this list, or
+\item in a strictly larger class, with $B_k(U)$ true of that target $U$.
+\end{enumerate}
+The test for nonvalidity looks for a root omitting $A$ with $B_{H_d}$
+true. To see soundness, the union of the families satisfying some
+$B_k$ is closed. Indeed any member of a witnessing list can serve
+as its distinguished member, since the strict upper classes are the
+same for all members. For completeness take a closed pruned family
+as in Lemma~\ref{lem:prune}. At $T$ list a representative of every
+isomorphism type in its class in this family, choosing $T$ itself
+for its type. Replacing a target by an isomorphic one preserves a
+request. Other targets are strictly higher, since a map witnesses
+the request. Induction on the remaining chain length proves the claim.
+
+The search enumerates the lists one at a time. Generate pruned
+trees recursively from a label and a list of children. Ordinary
+children must be pairwise incomparable. A possible distinguished
+child can continue the path, and must dominate none of the ordinary
+children. This exactly describes the pruned shapes. A set of
+inequivalent children at remaining depth $i$ has size at most $T_i$,
+so the generator can stop extending such a list at that bound.
+The numbers needed in the enumeration at depth $d$ are
+$T_0,\ldots,T_{d-1}$, $K_d$ and $H_d$. They are all bounded by
+$D=\ex d(n+3)$, by \eqref{eq:historybound}. Thus there is no need
+to store the entire universe at depth $d$.
+
+One tree needs at most $(n+2)K_d$ bits with a label and two delimiters
+per node. The lists on the recursion stack take at most
+$H_d(n+2)K_d^2\le D^4$ bits. Generating the next candidate, storing
+the positions of suspended loops, and testing maps and local
+conditions also take space polynomial in $D$ with absolute degree.
+For instance one may enumerate parenthesised strings up to the tree
+bound and check the shape, with one candidate per active loop.
+The total is at most $(n+3)^k$ at depth zero and
+$\ex d((n+4)(k+1))$ at positive depth, for some absolute $k$.
+Here we used $\ex d(x)^k\le\ex d((x+1)(k+1))$ for $d\ge1$.
+\end{proof}
+
+\subsection{One indexed search for both bounds}\label{sub:indexed}
+
+We give the implementation used in the formal proof of
+Theorem~\ref{th:sizes}. At positive depth a single computation
+suffices for both time and space. The important choice is to
+bound the \emph{total} size of a forest. Giving each node the same
+bound on its branching and then reserving all possible descendants
+would introduce a polynomial degree depending on $d$.
+
+Put $D=\ex d(n+3)$ and $b=D^2$. A candidate is now an ordered forest
+of depth at most $d$ and at most $b$ nodes in total. Each label is a
+list of at most $n$ row addresses. We read it as a set, allowing
+repetitions. Write $p\in L$ when $p$ is a root tree of the forest
+$L$. For a family $\mathcal A$, write
+$\mathsf{Pass}(q,\mathcal A)$ if every occurrence in $q$ is locally
+correct and all its requests have witnesses rooted in $\mathcal A$.
+Starting with $\mathcal L_0=\varnothing$, put
+\begin{equation}\label{eq:alive}
+ p\in\mathcal L_{k+1}
+ \quad\Longleftrightarrow\quad
+ \exists L\ \bigl(p\in L\ \land\
+   \forall q\in L\ \mathsf{Pass}(q,L\cup\mathcal L_k)\bigr),
+\end{equation}
+where $L$ ranges over the candidates.
+
+\begin{lemma}\label{lem:alive}
+The query $A$ is nonvalid iff some $p\in\mathcal L_D$ omits $A$
+at its root.
+\end{lemma}
+\begin{proof}
+The union of all $\mathcal L_k$ is closed under requests. Indeed,
+every member of a witnessing list $L$ belongs to the same
+$\mathcal L_{k+1}$, and the external replies lie in $\mathcal L_k$.
+The model construction of Lemma~\ref{lem:survive} applies verbatim,
+distinguishing occurrences of repeated children. Conversely, every
+class list from Proposition~\ref{prop:space} has at most $K_d$
+trees of at most $K_d$ nodes each. Thus $K_d^2\le b$ suffices for
+its representation. Induction on $k$ gives $B_k(T)\Rightarrow
+T\in\mathcal L_j$ for every $j\ge k$, using the very same list.
+Now $H_d\le D$. In particular no check for a pruned shape or a
+strict increase of classes is required during execution.
+\end{proof}
+
+\smallskip\noindent\textit{The program.}
+An invocation with budget $k$ and a condition on a root tests whether
+a member of $\mathcal L_k$ satisfies that condition. There are just
+two such conditions. Initially the root must omit the query. A
+recursive invocation must give an image for a specified path in
+another tree and satisfy the endpoint condition of the request.
+The program stores the path, its remaining depth and the address
+of the requesting formula. It can therefore check a proposed image
+by testing domination up the two paths and then inspecting the
+endpoint. At budget zero an invocation fails.
+
+For positive budget generate $L$ by binary choices. At a forest
+with $j+1$ nodes available either stop, or choose a label one
+address at a time and split $j$ between the children of the new root
+and its later siblings. Try splits $(0,j),(1,j-1),\ldots,(j,0)$
+by moving one unit at a time. At remaining depth zero give all
+$j$ units to the siblings. Save the pending siblings while building
+the children. Unused units may be discarded, so this enumerates
+exactly the candidates. Scan the result for a root satisfying the
+given condition and check all occurrences and all relevant rows.
+For each request try a witness inside $L$ or make a fresh invocation
+with one less unit of recursion budget. Both checks refer to the
+same generated forest. These operations implement \eqref{eq:alive}
+without storing any of the families $\mathcal L_k$.
+
+\smallskip\noindent\textit{A height bound.}
+View the instructions as a binary tree. A terminal instruction
+returns a bit, a unary instruction continues or negates, and a binary
+instruction combines two results by conjunction, disjunction or
+equivalence. Let $h$ count instructions on a longest branch.
+The following bounds on $h$ explain why the polynomial degree is
+absolute. The cost of the continuation is added once in each case.
+\begin{enumerate}
+\item Generation with $j$ nodes available adds at most
+$G(j)=j(n(n+2)+5+j)+1$. A label uses at most $n$ scans of the
+$n$ addresses. For a split $i+i'=j$ the two recursive generation
+costs add, and $G(i)+G(i')\le G(j)+1$. The difference
+$G(j+1)-G(j)$ pays for a label, the split scan and the returns.
+\item A path walk through a forest adds at most
+$W=(d+1)(b+3)+b+2$. At each depth a branch can skip at most
+$b$ siblings. A domination test scans the source children universally
+and the target children existentially. Along a branch the two scans
+add at most $2b$ advances per level. Inclusion uses a pair of label
+scans. Even for a prescribed image, a branch either checks a pair
+of subtrees or moves to the next pair of ancestors. A common bound
+for these tests and the local tests is
+$J=(d+2)(2b+2n+8)+d+3$.
+\item A search for an image adds at most $J+1+W$.
+Checking all occurrences adds a further walk and a scan of the
+$n$ rows. An invocation adds at most
+$G(b)+J+2W+n+7$ to the height at the preceding budget.
+Crucially a branch enters at most one recursive reply from that
+invocation.
+\end{enumerate}
+The program constructs $D$ by $d$ stages of repeated doubling and
+$b$ by nested unit increments. Preparation contributes at most
+$D(D+1)+1+d(D(D+2)+2)+2$ instructions to the height.
+Including the failing call at budget zero gives
+\[
+ h\le 1+D\bigl(G(b)+J+2W+n+7\bigr)+D(D+1)+d\bigl(D(D+2)+2\bigr)+3 .
+\]
+Since $d<n\le D$ and $b=D^2$, this is an absolute polynomial
+bound in $D$.
+
+\smallskip\noindent\textit{Deterministic execution.}
+Evaluate the instruction tree left to right with a stack. A binary
+instruction saves its right operand and the gate. On return it
+replaces that frame by the first bit and the gate, then evaluates
+the right operand. Induction gives at most $h$ frames and at most
+$4\cdot 2^h-3$ transitions to first halt. In the binary case the
+two computations of height at most $h-1$ incur three further
+transitions.
+
+One must also bound the \emph{contents} of the frames. Count one
+unit per constructor and charge a natural number $x$ its value.
+The space measure charges eight words per unit, enough for a tag
+and all fields of any record. Count every occurrence in the fully
+expanded data, even when two fields share a list. At distance $i$
+from the initial instruction put
+\[
+ N=n+3+i,\qquad U=(N+8)^2,\qquad V=N(U+1)+1.
+\]
+During construction the partial result and the pending construction
+frames share a bound $U$. In the label and split phases this includes
+the current label and the remaining counters of that construction.
+Creating a link and saving an address or counter fits the increment
+$(N+9)^2-(N+8)^2=2N+17$.
+On return the children are transferred to the pending root and
+the root to the pending list. Each transfer uses its stored data
+once. During a walk the forest has size at most $U$, and a path
+has at most $N$ entries of size at most $U$, hence size at most $V$.
+An extension prepends one such entry. The potentially long lists
+in a comparison are tails of existing lists. These invariants are
+preserved by both successors of every binary instruction.
+
+In particular each command has size at most $10+4N+5U+2V$.
+Taking $i=h$ bounds the whole stack and active command by
+$8(h+1)(14+4N+5U+2V)$ words. Adding the input table still gives
+a polynomial in $D$. This argument counts all configurations,
+including those during unsuccessful guesses.
+
+\smallskip\noindent\textit{Absorption and the propositional case.}
+Choose an absolute $k$ bounding both $h+2$ and the peak space by
+$D^k$. For $d\ge1$ this gives
+\[
+ \text{space}\le D^k\le\ex d((n+4)(k+1)),\qquad
+ \text{time}\le 2^{D^k}\le\ex{d+1}((n+4)(k+1)).
+\]
+At depth zero we retain the polynomial space bound. To obtain a
+linear exponent in the time estimate we use the deletion algorithm
+of Section~\ref{sec:upper} at depth zero. Generate all $2^n$ labels
+by doubling a list for each address. Use a cursor on the original
+list with one extra cell to count $2^n+1$ passes. Each pass scans
+the surviving labels and rows. To witness a missing implication
+scan the previous list for a superset containing the antecedent and
+omitting the consequent. Each subset test uses nested address
+scans. The machine retains the previous list until the filtered
+list is complete.
+
+For an explicit estimate put $B=2^n$. Doubling a list of $s$
+labels takes at most $3s+4$ transitions by two reversals and one
+scan adding the new address. Generation thus takes $O(B^2)$
+transitions. A subset test costs $O(B^2)$ and searching the
+previous list for one witness costs $O(B^3)$. Checking all rows of
+one label costs $O(B^4)$, one pass $O(B^5)$ and all passes
+$O(B^6)$. The final scan for the root address costs $O(B^2)$.
+Charging the initial dispatch gives the asserted uniform time bound.
+This completes the upper bounds of Theorem~\ref{th:sizes}.
+
+\subsection{Decision procedures on binary words}\label{sub:binary}
+We give two direct tape implementations to establish the class
+inclusions independently of the indexed cost convention. Let $w$
+be the input and $h=|w|$. At each bit offset try to read a complete
+formula prefix. This can be done in polynomial time by maintaining
+the number of missing arguments, reading the tags and checking
+canonical atom encodings. The first child follows the tag and the
+second follows the prefix coding the first child. We keep \emph{all}
+successful offsets, even those occurring accidentally within a code.
+Their formulas form a subformula-closed stock of size at most $h$.
+At every point equal formula strings must have equal label bits.
+This handles even very large letter indices by comparing substrings.
+A separate check requires a single well-formed formula occupying
+the whole input.
+
+\smallskip\noindent\emph{Fixed depth.}
+For a fixed $d$ check the input depth and form a unary string of
+length $D=\ex d(h+3)$. This uses $d$ rounds of exponentiation,
+each producing $2^a$ marks from $a$ by repeated doubling.
+We describe a bounded game whose first player certifies
+nonvalidity. A move supplies a \emph{bundle} of diagrams. Reserve a
+forest of $D$ full $D$-ary trees of height $d$, with $D$ label bits
+and one active bit at each node. Only nodes active all the way to
+their root are used. Thus a bundle is a word of length
+\[
+                    (D+1)(D+D^2+\cdots+D^{d+1}).
+\]
+Require consistency of labels and local correctness at all used
+nodes, and an initial root omitting the input. The opponent selects
+a level, a node and a formula offset. A choice indicating no request
+ends the play successfully. A request may be discharged by a witness
+in the current bundle. Otherwise the first player supplies another
+bundle containing a witness, and the game continues there. At most
+$D$ bundles are allowed on a play, including the first one.
+
+The class lists in the preceding proof give a strategy, since both
+$K_d$ and $H_d$ fit within $D$. Conversely, take all diagrams occurring
+in bundles from which the first player wins with some remaining
+positive budget. Every request in one of these diagrams can be
+challenged. Its answer lies in the same family. This gives closure,
+so Lemma~\ref{lem:survive} applies. The game verifier need not check
+pruning or compare classes. Repetitions and order among siblings
+also cause no difficulty, since equality of the sets of children
+up to repetition preserves each domination test and every request.
+
+For fixed $d$, both the bundle length and the number of challenges
+are polynomial in $D$. The tests for paths, domination, relevance
+to the remaining depth and local correctness use scans and bounded
+loops nested to depth depending only on $d$. Evaluate the game
+deterministically in depth-first order, storing the current word,
+challenge, reply counter and remaining budget at each of at most
+$D$ levels. The counter enumerating replies needs only the length
+of a reply in bits. This is polynomial space in $D$, hence
+$d$-$\ES$, including $\PS$ at depth zero.
+
+\smallskip\noindent\emph{Unrestricted depth.}
+Use unary padding of length $M=\ex{h+1}(h+3)$, obtained as above
+with a variable number of iterations. Enumerate strings of $3M^2$
+bits. Interpret them as three Boolean matrices of side $M$,
+two for $\le,R$ and one for truth, indexed by input offsets and
+worlds. Check the preorder, the two lifts, persistence, consistency
+of repeated formulas and every forcing equation at successful
+offsets. Require a world refuting the formula at offset zero.
+These tests use polynomial time in $M$ and $h$ by nested scans.
+Induction on formulas proves soundness. A countermodel with at most
+$M$ worlds exists whenever required by \eqref{eq:historybound}.
+A surjection from $M$ indices onto its worlds gives a certificate
+by pulling back both relations and the valuation. Surjectivity
+preserves both lifts and forcing, so repeated worlds are harmless.
+To check the height of the time bound, observe that
+\[
+ M=\ex{h+1}(h+3)\le\ex{h+1}(\tow(h+3))=\tow(2h+4).
+\]
+Constructing the padding costs polynomial time in $M$. Indeed
+each doubling can be performed by scans of the two words, and
+the number of doublings is at most $(h+1)M$. The enumeration
+with its tests takes at most $2^{q(M)}$ steps for a fixed
+polynomial $q$, allowing also for the tape simulation.
+Choose $c$ with $2^{q(x)}\le\ex c(x)$ for every $x$.
+This gives a time bound $\tow(2h+4+c)$, hence membership in
+$\PTower$ and in $\Tower$. Preceding this algorithm by a
+polynomial-time translation still gives polynomial height, since
+both the time and the output length of the translation are
+polynomially bounded. We will use this observation also for the
+game and the interpolation tests. For either algorithm the
+validity test reverses the search outcome on admissible inputs.
+This proves the upper bounds of Theorem~\ref{th:main}.
+
+\section{An alternating square game}\label{sec:game}
+
+Domino games encode alternating computation by local
+constraints~\cite{Chlebus}. We use a game in which a challenge
+precedes the tile choice at \emph{each} cell. The reduction from
+space exploits the precise instant at which a new challenge becomes
+available.
+
+Let $m\ge2$ and set
+\[
+ U_0=\{0,\ldots,m-1\},\qquad U_{i+1}=\{0,1\}^{U_i}.
+\]
+Identify an element of $U_{i+1}$ with the integer it represents in
+binary, with its least significant bit at the least element of $U_i$.
+Thus $|U_i|=\ex i(m)$. Fix $d\ge1$ and write $N=|U_d|$.
+
+\begin{definition}\label{def:game}
+A game has an $N$ by $N$ board with cells $(x,y)$, column first.
+The order of play increases $x$ within a row and then increases $y$,
+starting the next row at column zero. At each cell Abelard chooses
+$u\in\{0,1\}$ and Eloise answers with a tile $a$ in a finite nonempty
+set $T$. The letter in the cell is $(u,a)\in\Gamma=\{0,1\}\times T$.
+The input contains $m$ in unary, horizontal and vertical tables
+$J_H,J_V\subseteq\Gamma^2$, and corner sets $S_0,S_1\subseteq\Gamma$.
+Eloise wins if all ordered neighbouring pairs belong to the appropriate
+tables and the first and last letters are in the prescribed corner
+sets. All tables are explicit. For the uniform problem $d$ is in unary.
+\end{definition}
+
+For specificity, a unary field is terminated by zero, and we pair
+words by $\langle x,y\rangle=1^{|x|}0xy$. A list concatenates its
+length-prefixed elements. Tile names are binary words. Letters
+pair a single bit with a tile name. The five lists for
+$T,J_H,J_V,S_0,S_1$ are paired to the right, following the unary
+parameters $m,d$. At fixed rank the $d$ field may be omitted.
+The decoder rejects incorrect formats and undeclared tiles.
+Repeated entries are allowed and have no effect.
+
+\begin{lemma}\label{lem:game}
+Deciding whether Eloise wins is $d$-$\ES$-complete for each fixed
+$d\ge1$. With the rank in unary the problem is $\PTower$-complete
+under polynomial-time reductions and $\Tower$-complete under
+elementary reductions.
+\end{lemma}
+\begin{proof}
+A depth-first evaluation stores the board and a stack of choices of
+polynomial size in $N$ and the input length. Its running time is
+bounded by one further exponential in such a polynomial. Since
+$\ex d(m)\le\tow(d+m)$, unary parameters give polynomial height.
+In the formalisation the upper bounds follow by the polynomial
+translation of Section~\ref{sec:count} to $\IK$ nonvalidity and
+the binary algorithms in Section~\ref{sub:binary}. Those algorithms
+use no game hardness assumption.
+
+For hardness we realise the midpoint recursion of~\cite{Savitch}
+directly on the board. This uses the same alternation of guessing
+and checking as the alternating-time simulation of deterministic
+space~\cite{CKS}. One row guesses an entire intermediate
+configuration. The \emph{first challenge of the next row} selects
+which half of the computation to check.
+
+\smallskip\noindent\emph{A local transition.}
+Fix a deterministic decider and an input $w$ of length $h$.
+Make both halting states stationary, remembering the outcome.
+Let $\Sigma$ consist of tape symbols, each optionally marked with a
+state. An initial configuration is the input padded with blanks
+and the starting state on the first symbol, using a marked blank
+when the input is empty. Work on the first $N$ positions. There is
+a local relation $F\longrightarrow G$ on words in $\Sigma^N$.
+At every column the output symbol is computed from a window of
+three consecutive input symbols with an exterior sentinel at either
+end. The old head writes its symbol, and the new state mark comes
+from a stationary head or a neighbour moving to this column.
+Use any fixed priority if multiple marks arrive. Forbid a head move
+past a sentinel. From an input with exactly one head these tests
+give precisely a legal machine step, again with exactly one head.
+Write $\mathrm{Acc}(G)$ when every mark in $G$ is accepting.
+
+Define a relation on arbitrary words by
+\begin{align*}
+ \mathcal R_0(F,G)&\iff F\longrightarrow G,\\
+ \mathcal R_{j+1}(F,G)&\iff
+ \exists X\in\Sigma^N\
+    \bigl(\mathcal R_j(F,X)\land\mathcal R_j(X,G)\bigr).
+\end{align*}
+For genuine $F$, induction on $j$ identifies $\mathcal R_j(F,G)$
+with $2^j$ legal steps ending in $G$. In the forward implication the
+left half of the induction proves that the guessed midpoint is
+genuine, allowing the induction to be applied to the right half.
+
+\smallskip\noindent\emph{The tables.}
+A row carries three words $F,X,G$, giving its two endpoints and
+a proposed midpoint. A tile has a three-column window of triples
+from $\Sigma^3$, with possible sentinels in the outer slots.
+It also carries a request bit $v$, flags for the first and last
+rows, and a cursor in $\{0,\ldots,h'\}$, where $h'=\max(1,h)$.
+The tests are as follows.
+\begin{enumerate}
+\item Horizontally, the windows overlap in two triples, and the
+request and flags agree. The cursor starts at zero at a left
+sentinel and increments with saturation at $h'$. At a left sentinel
+the request $v$ must equal the challenge bit of that cell.
+\item The initial corner requires a left sentinel and the first-row
+flag. The final corner requires a right sentinel and the last-row
+flag. Vertical pairs preserve the presence of either sentinel.
+Consequently the two sentinel columns are correct throughout.
+The flags are required on the indicated rows. Additional occurrences
+only impose extra tests.
+\item On a row marked first, $F$ must be the initial configuration
+and $\mathrm{Acc}(G)$ must hold. The cursor picks out the input
+symbol, with blank at saturation. On a row marked last require
+$F\longrightarrow G$ using the projected window of $F$.
+\item For consecutive rows $(F,X,G)$ and $(F',X',G')$ use the
+\emph{new} request bit $v'$ to check, column by column,
+\[
+               (F',G')=
+               \begin{cases}
+                   (F,X)&v'=0,\\
+                   (X,G)&v'=1.
+               \end{cases}
+\]
+\end{enumerate}
+These are tests of a tile, a corner letter or a pair of neighbouring
+letters. The request check at the left sentinel can be placed in the
+horizontal table since $N>1$. Tile tests filter the finite alphabet
+itself. There are tiles with neither row flag set regardless of
+the input. For the fixed machine all data except the cursor have
+constant range, hence the five lists can be generated by polynomially
+many scans of the input and candidate tiles and pairs.
+
+\smallskip\noindent\emph{Correctness.}
+Let $I$ be the initial word on $N$ columns. We claim
+\begin{equation}\label{eq:midpoint}
+ \text{Eloise wins}\quad\Longleftrightarrow\quad
+ \exists G\ \bigl(\mathrm{Acc}(G)\land\mathcal R_{N-1}(I,G)\bigr).
+\end{equation}
+For the reverse implication, on a row with $j$ further rows available
+Eloise has endpoints satisfying $\mathcal R_j$. She chooses a witnessing
+midpoint when $j>0$, and any middle word when $j=0$. All windows
+can now be written with the given first challenge as the request.
+Both possible choices in the next row are justified by the same
+midpoint. The final row checks a single transition.
+
+Conversely, fix all challenges away from the first column to zero
+and play a winning strategy. A completed row with $j$ more rows to
+play satisfies $\mathcal R_j(F,G)$ by induction on $j$. For $j=0$
+use the last-row test. In the induction step play each possible
+first challenge of the next row after the \emph{same completed row}.
+The two induction hypotheses then use exactly the same $X$.
+The first-row test yields \eqref{eq:midpoint}. This argument also
+explains why choosing the half before the midpoint was committed
+would give a different game.
+
+\smallskip\noindent\emph{Dimensions.}
+Suppose the largest visited index is at most $s$, and let $a=|\Sigma|$.
+Prior to the first halt a configuration cannot repeat. The first
+$s+1$ marked symbols determine the configuration since the remaining
+input is unchanged. There are at most $a^{s+1}\le 2^{a(s+1)}$
+possibilities. Choose
+\begin{equation}\label{eq:squarewidth}
+                          N>a(s+1).
+\end{equation}
+Then $2^{N-1}$ steps suffice, and the head never leaves the chosen
+columns. The initial word can even be truncated if an unused suffix
+lies beyond the board. By stationarity and \eqref{eq:midpoint},
+Eloise wins exactly on accepted inputs.
+
+For fixed $d\ge1$, take $s=\ex d(p(h))$ with $p(h)=(h+2)^k$
+and $m=p(h)+2a+3$. This suffices since
+$\ex d(x+c)\ge 2^c\cdot\ex d(x)$ for $d\ge1$.
+For the two uniform assertions use a time bound $\tow(e(h))$
+as a bound on the largest visited index. By Section~\ref{sec:prelim}
+we may take $e(h)=\ex j((h+2)^k)+1$, with $j=0$ in the
+polynomial-height case. Set
+\[
+           d=e(h),\qquad m=1+2a+3.
+\]
+Then $N=\ex d(m)$ again satisfies \eqref{eq:squarewidth}.
+Only the rank field has to depend on $e$. In particular the
+reduction never writes the board itself. It writes $(h+2)^k$
+marks, performs $j$ unary exponentiations and appends one mark.
+For fixed $j$ this takes elementary time. At $j=0$ it takes
+polynomial time, as does writing the remaining fields by the
+table construction above. This proves both uniform hardness
+assertions with their respective reduction bounds.
+\end{proof}
+
+We record two variants of the construction. For polynomial space
+$s=p(h)$ the same tables at rank one work with
+\begin{equation}\label{eq:narrow}
+          m=\lfloor\log_2 p(h)\rfloor+1+2a+3.
+\end{equation}
+Indeed this gives \eqref{eq:squarewidth} and keeps $N=2^m$
+polynomial in $h$. This will permit full expansion of position
+choices at modal depth zero.
+
+There is also a direct simulation of an alternating machine running
+for $N-1$ steps within $N$ columns. Use one configuration per row,
+with a row-wide request and an outgoing action bit. In a vertical
+pair require the lower centre to be the update of the upper window
+for that action. At a marked centre require the action to be legal
+and, in a universal state, equal to the request. The initial and
+final rows check the input and acceptance, respectively. A machine
+strategy determines each row after seeing its first challenge.
+Conversely fix irrelevant challenges to zero and read the row action
+from its first tile. At universal configurations the first challenge
+selects either action, and at existential configurations the response
+to challenge zero determines a legal choice. The update test
+propagates the unique head. Induction on the remaining rows proves
+the equivalence.
+
+
+\subsection{What the modal reduction must do}
+
+For the game $B$ of Definition~\ref{def:game} we construct $\Phi_B$ of
+depth $d$ such that
+\begin{equation}\label{eq:goal}
+  \IK\not\models\Phi_B\quad\Longleftrightarrow\quad
+  \text{Eloise wins on the $N$ by $N$ board}.
+\end{equation}
+The construction works for $m\ge1$. There are two uses of a play.
+In the board game a letter records a challenge and a tile. In a
+second game it records a bit and the incoming carry for addition
+of one. The second game supplies both a position and its successor
+to the first game. Its own positions can be supplied in just the
+same way, one modal level further down.
+
+\section{Plays and the first modal level}\label{sec:syntax}
+
+\subsection{The propositional rules of play}\label{sub:move}
+Consider a nonempty finite linearly ordered list of positions. For
+each position $i$ and letter $\lambda=(u,t)$ let $C_i(\lambda)$ be
+an IPL formula, the \emph{commitment} to $\lambda$ at $i$. We specify
+its internal form later. Put
+\[
+ R_i^u=\bigvee_{t\in T} C_i(u,t),\qquad F_i=R_i^0\lor R_i^1.
+\]
+Use four flags $s,A,e,D$ for the start test, an active play, a spent
+play and a completed play. At a point omitting $s$ we require the
+following formulas. A play is called unspent where $e$ is not forced.
+Writing $i_0$ for the first position and $j$ for the position after
+$i$ when it exists, put
+\begin{align}
+ \mathsf{Begin}(i_0)&=(A\to(e\lor F_{i_0}))\to s,\label{eq:pregame}\\
+ \mathsf{Excl}(i)&=\bigwedge_{a,b\in T}
+  ((A\land C_i(0,a)\land C_i(1,b))\to e),\label{eq:playexcl}\\
+ G_i^u&=
+ \begin{cases}
+ R_i^u\to(e\lor F_j)&\text{if $j$ exists},\\
+ (R_i^u\land D)\to e&\text{otherwise},
+ \end{cases}\nonumber\\
+ \step(i)&=\bigwedge_{u=0,1}\bigl(A\to(G_i^u\to(e\lor F_i))\bigr).
+ \label{eq:playstep}
+\end{align}
+For every forbidden pair $\lambda,\mu$ at positions $i,k$ require
+\begin{equation}\label{eq:playban}
+ \mathsf{Ban}(i,k;\lambda,\mu)=
+ (D\land C_i(\lambda)\land C_k(\mu))\to e .
+\end{equation}
+A forbidden single letter uses $i=k$ and $\lambda=\mu$.
+Write $\mathcal D$ for the conjunction of these \emph{duties},
+including \eqref{eq:playexcl} and \eqref{eq:playstep} at every position.
+Its expansion may already exceed the intended size of the reduction.
+
+\begin{lemma}[Online play]\label{lem:play}
+Suppose $w\V\mathcal D$ and $w\nv s$. Eloise has a winning strategy
+for the game with the given prohibitions. For a list of length $L$
+there are $2^L$ pairwise incomparable points above $w$ forcing $A,D$
+and omitting $e$, one recording each possible sequence of challenges.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:pregame} the implication $A\to(e\lor F_{i_0})$ fails.
+Pass to a future forcing $A$ and omitting both $e$ and $F_{i_0}$.
+Suppose inductively that the same holds with $i$ in place of $i_0$.
+For either challenge $u$, \eqref{eq:playstep} makes $G_i^u$ fail
+there. A witnessing future forces $R_i^u$, hence a particular
+$C_i(u,t)$, and still omits $e$. It omits $F_j$ when there is a next
+position, and forces $D$ at the last move. Choose such a witness and
+tile before going on to the next challenge. All earlier commitments
+persist. The completed play satisfies every prohibition by
+\eqref{eq:playban}. Two completions differing at a challenge cannot be
+comparable, since at the larger point \eqref{eq:playexcl} would force $e$.
+\end{proof}
+
+\begin{lemma}[Realising the duties]\label{lem:prefix}
+Take all prefixes $p$ from which Eloise can still win, ordered by
+extension, including the empty prefix if she wins the game. Suppose
+she wins and that a rooted IPL model with root $o$ has the following
+properties.
+\begin{enumerate}
+\item Only $o$ omits $s$. There is an order-preserving map
+$p\mapsto x_p\ge o$ whose values force $A$ and omit $e$. Its image
+is the set of all unspent points forcing $A$ or $D$.
+\item At $x_p$, $D$ holds exactly for a complete prefix, and
+$C_i(\lambda)$ holds exactly for a recorded entry $(i,\lambda)$ of $p$.
+\end{enumerate}
+Then $o\V\mathcal D$.
+\end{lemma}
+\begin{proof}
+The empty prefix witnesses the failure required by \eqref{eq:pregame}.
+Exclusion and the bans follow from the record condition and legality
+of complete prefixes. To verify a step it suffices to refute $G_i^u$
+at every active unspent point where $F_i$ fails. The prefix there
+has not yet reached $i$. Extend it by any intervening challenges with
+winning answers and at $i$ use challenge $u$ with a winning answer.
+Stop immediately after this move. The resulting representative
+witnesses failure of $G_i^u$, also when $i$ is last.
+\end{proof}
+
+\subsection{Selecting an explicit word}\label{sub:selectors}
+
+An IPL template $H$ has ordinary letters and pairs of parameter
+letters $b_i^0,b_i^1$ for $0\le i<n$. For $w\in\{0,1\}^n$,
+$H[w]$ replaces $b_i^v$ by $\top$ if $w_i=v$ and by $\bot$
+otherwise. To impose every instance use an ordinary letter $s$ and
+fresh letters $L_i,E_i$ for $0\le i\le n$. Write
+\[
+ \mathsf{Copy}(p,q)=(p\to\bx q)\land(\di q\to p).
+\]
+This is Lemma~\ref{lem:copy} with the guard $\top$. Define
+\begin{align*}
+ J_i^v&= L_i\to\bigl(((L_{i+1}\land b_i^v)\to E_{i+1})\to E_i\bigr),\\
+ H_*&= L_0\land\bigwedge_{i<n}
+  \bigl(J_i^0\land J_i^1\land((b_i^0\land b_i^1)\to\bot)\bigr)
+   \land (L_n\to(E_n\lor H)),\\
+ \mathsf{Sel}_s(H)&=
+ \bigwedge_{p\ \mathrm{ordinary\ in}\ H}\mathsf{Copy}(p,p)
+ \ \land\ (\bx E_0\to s)\ \land\ (s\to\bx E_n)\ \land\ \bx H_* .
+\end{align*}
+
+\begin{lemma}[Selection and collection]\label{lem:collect}
+If $x\V\mathsf{Sel}_s(H)$ and $x\nv s$, some $x'\ge x$ still omits
+$s$ and forces every $H[w]$. Conversely, if a rooted IPL model
+forces all instances at its root, one can add a modal layer satisfying
+$\mathsf{Sel}_s(H)$ at that root, preserving its original cone and
+valuation.
+\end{lemma}
+\begin{proof}
+For a prescribed $w$, failure of $\bx E_0$ supplies $x_0\ge x$ and
+$x_0Ry_0$ with $y_0\nv E_0$. Here $H_*$ holds. From a point forcing
+$L_i$ and omitting $E_i$, use $J_i^{w_i}$ to reach a future forcing
+$L_{i+1},b_i^{w_i}$ and omitting $E_{i+1}$. At $y_n$ we have $H$
+and the parameters are fixed throughout its cone by exclusion.
+Lift $y_0\le y_n$ back along the edge by \eqref{B} to $x_1\ge x_0$.
+Since $s\to\bx E_n$ holds, $x_1\nv s$. Copying, with the parameters
+now constant, gives $x_1\V H[w]$. Repeat in this new cone for the
+remaining words. Each earlier instance persists.
+
+For the converse take a disjoint layer of pairs $(x,p)$, where $x$
+is a source point and $p$ a binary prefix of length at most $n$.
+Use the product order and all edges $xR(x,p)$. A source extension
+can keep $p$ fixed and a target extension projects to the source,
+giving both lifts. Pull ordinary letters back from $x$, interpret
+$b_i^v$ by $i<|p|$ and $p_i=v$, and put
+\[
+ L_i\ \Longleftrightarrow\ i\le |p|,\qquad
+ E_i\ \Longleftrightarrow\ i<|p|\text{ or }x\V s .
+\]
+When $L_i$ holds and $E_i$ fails the prefix has length $i$ and
+either bit can be appended without changing $x$. This proves both
+$J_i^v$. At length $n$ the hypothesis gives the instance of $H$.
+The empty prefix witnesses failure of $\bx E_0$ wherever $s$ fails.
+All remaining clauses follow from the definitions.
+\end{proof}
+
+\subsection{The square at depth one}\label{sub:depthone}
+
+Pack a cell $(x,y)$ as $i=x+2^m y$, with the column in the low bits.
+For a sample letter $I$, bit letters $B_k^v$ and value letters
+$V_\lambda$, set
+\[
+ C_i(\lambda)=
+  \left(I\land\bigwedge_{k<2m}B_k^{i_k}\right)\to V_\lambda .
+\]
+The following template $H_B$ has $4m$ parameters, each represented
+by its two literals. The two halves specify packed positions $i,j$.
+In place of the long conjunction for $i$ print
+\[
+ \bigwedge_{k<2m}\bigl((b_k^0\land B_k^0)\lor(b_k^1\land B_k^1)\bigr)
+\]
+and similarly for $j$ using the second half. Include the following
+duties, each under the indicated propositional guard on the parameters.
+\begin{itemize}
+\item Require $\mathsf{Begin}(i)$ for $i=0$ and $\mathsf{Excl}(i)$
+unconditionally.
+\item Require $\step(i)$ with next position $j$ when $j=i+1$ without
+overflow, and its final version when $i$ is maximal.
+\item Use \eqref{eq:playban} on $i,j$ for illegal horizontal or vertical
+letters when the respective coordinate tests identify these neighbours.
+Enforce the two corner conditions on $i$ with the other position arbitrary.
+\end{itemize}
+For the last condition one may forbid every pair whose first letter
+is illegal at the chosen corner. Taking $j=i$ gives the single-letter
+ban. Equality and endpoint tests are conjunctions of local bit tests.
+For increment, the low-to-high sequence of old and new bit pairs must
+belong to
+\[
+              (10)^*\,01\,(00\mid11)^* .
+\]
+The first pair is $10$ or $01$. After $10$ the same alternatives
+are allowed, after any other pair the two bits must be equal, and the
+last pair cannot be $10$. These conditions give a linear formula by
+listing the permitted pairs of adjacent symbols. Use the full
+$2m$ bits for the order of play, and the two separate $m$-bit
+windows for the neighbour tests. For fixed parameters the guards
+are constant on the cone. Thus all $H_B[w]$ together give precisely
+the required duties.
+
+Take $\Phi_B=\mathsf{Sel}_s(H_B)\to s$. Lemmas~\ref{lem:collect}
+and~\ref{lem:play} extract a winning strategy from any refutation.
+Conversely, below the winning prefixes place an idle root. At prefixes
+set $s,A$ true and $e$ false, and set $D$ exactly at completion.
+Above each prefix attach terminal, spent samples $(i,\lambda)$ with
+$I$, the bits of $i$ and exactly $V_\lambda$. A sample must respect
+the entry at $i$ if present and can have any letter otherwise.
+Keep all inherited flags at the samples. A recorded entry is thereby
+committed, whereas for an unrecorded position one may sample the
+opposite challenge. Lemma~\ref{lem:prefix} applies. The converse of
+Lemma~\ref{lem:collect} now refutes $\Phi_B$.
+
+\section{Selecting an address by playing its bits}\label{sec:extract}
+
+For the higher ranks a single selection must range over words too
+long to have a separate letter for each bit. We first give a
+construction with one coordinate. Section~\ref{sec:construction}
+uses two copies at the same modal level.
+
+\subsection{Address formulas and totality}\label{sub:samples}
+Write $n_r=|U_r|$ and number our ranks starting at $1$. Thus an
+address in $U_r$ has $n_{r-1}$ bits. Introduce public sample letters
+$I_r,Z_r$ and bit values $P_r^0,P_r^1$, together with $B_k^0,B_k^1$
+for $k<m$. Abbreviate
+\[
+ [r:E]F=(I_r\land E)\to(Z_r\lor F),\qquad [r]F=[r:\top]F .
+\]
+A point is \emph{live at rank $r$} if it forces $I_r$ and omits $Z_r$.
+Thus $[r:E]F$ requires $F$ at each live future forcing $E$.
+Define the external address formulas by
+\begin{equation}\label{eq:addrnew}
+ X_1(i)=\bigwedge_{k<m} B_k^{i_k},\qquad
+ X_{r+1}(w)=\bigwedge_{i<n_r}[r:X_r(i)]P_r^{w_i}.
+\end{equation}
+The subscript on an integer denotes a bit, starting with bit zero.
+These potentially very long IPL formulas specify the meaning of
+short tests. The reduction never prints the conjunction over $U_r$.
+
+A cone is \emph{total through $r$} if, for every $1\le j\le r$,
+each live rank-$j$ point in it forces some $X_j(i)$ with $i<n_j$.
+At rank one this is expressed by
+\[
+ \mathsf{Seal}=[1]\bigwedge_{k<m}(B_k^0\lor B_k^1).
+\]
+To pass from rank $r$ to $r+1$ it suffices to have, for every
+$i<n_r$,
+\begin{equation}\label{eq:unifnew}
+ [r+1]\bigl([r:X_r(i)]P_r^0\lor [r:X_r(i)]P_r^1\bigr).
+\end{equation}
+Indeed, at a live rank-$(r+1)$ point choose one disjunct for each
+$i$. The resulting word witnesses totality by \eqref{eq:addrnew}.
+Conversely, totality through $r+1$ implies all these formulas.
+No uniqueness assumption is made in this argument.
+
+\subsection{An online carry}\label{sub:qualification}
+Play on $U_r$ in increasing order. The challenge at $i$ is a bit $u_i$
+and the answer is a bit $c_i$. The only prohibitions enforce
+\begin{equation}\label{eq:onlinecarry}
+ c_0=1,\qquad c_{i+1}=u_i c_i\quad(i+1<n_r).
+\end{equation}
+This is a winning online strategy, since the incoming carry depends
+only on earlier bits. If $w$ has digits $u_i$ then the digits
+$u_i\mathbin{\oplus} c_i$ give the low $n_r$ bits of $w+1$.
+Indeed $c_i=1$ just when all earlier bits are one. Thus the outgoing
+carry at the last digit detects exactly $w=n_{r+1}-1$.
+
+\begin{example}
+For $m=2$, $n_1=4$. A play on $U_1$ can select $7\in U_2$.
+The columns below are in order of play.
+\[
+\begin{array}{l@{\qquad}cccc}
+ \toprule
+ i&0&1&2&3\\ \midrule
+ u_i\quad\text{(challenge)}&1&1&1&0\\
+ c_i\quad\text{(answer)}&1&1&1&1\\
+ u_i\mathbin{\oplus}c_i&0&0&0&1\\
+ u_ic_i&1&1&1&0\\ \bottomrule
+\end{array}
+\]
+The same completed play supplies $7$ and $8$. For $15$ the successor
+digits would all be zero and the final outgoing carry would be one.
+The latter case is needed at the end of a row.
+\end{example}
+
+The commitment of the carry play to $p=(u,c)$ at $i$ is
+$[r:X_r(i)]V_p$, with four private value letters $V_p$.
+Its other private letters are the four play flags. Let $\mathcal L_r$
+be the duties of this play, together with \eqref{eq:unifnew}.
+For the initial carry forbid at the first position every letter with
+second component zero. For propagation forbid each consecutive pair
+$(p,q)$ with $q_2\ne p_1p_2$, writing $p=(p_1,p_2)$.
+By Lemma~\ref{lem:play}, from $\mathcal L_r$ and failure of the
+start flag we can reach an unspent completion with any prescribed
+word $w$ of challenges. All its recorded letters satisfy
+\eqref{eq:onlinecarry}.
+
+\subsection{Reading a completed play}
+For a Boolean function $f$ on letters write
+\[
+ T_f^b=\bigvee_{p:f(p)=b}V_p,\quad
+ f_0(u,c)=u,\quad f_1(u,c)=u\mathbin{\oplus}c,\quad f_2(u,c)=uc .
+\]
+Require at unspent completions the further condition
+\[
+ U_r^*=[r]\bigwedge_{p\ne q}\bigl((V_p\land V_q)\to Z_r\bigr).
+\]
+This excludes two values at one live sample. It has a different
+purpose from \eqref{eq:playexcl}, which separates challenges along
+the branches of the play. For any pair $P=(P^0,P^1)$ define
+\begin{equation}\label{eq:shortmatch}
+ M_r(f,P)=[r]\bigl((P^0\land T_f^0)\lor(P^1\land T_f^1)\bigr).
+\end{equation}
+
+\begin{lemma}[Reading and substitution]\label{lem:address}
+Suppose the cone at $v$ is total through $r$, and $v$ forces $U_r^*$
+and all commitments of a completed carry play with letters $p_i$.
+Then throughout this cone
+\begin{equation}\label{eq:readtrack}
+ M_r(f,P)\quad\text{agrees with}\quad
+          \bigwedge_{i<n_r}[r:X_r(i)]P^{f(p_i)} .
+\end{equation}
+In particular $M_r(f_0,P_r)$ and $M_r(f_1,P_r)$ can replace the
+addresses of $w$ and $(w+1)\bmod n_{r+1}$ in any IPL formula.
+\end{lemma}
+\begin{proof}
+At a live future forcing $X_r(i)$ the commitment gives $V_{p_i}$,
+and $U_r^*$ excludes every other $V_p$. Thus $T_f^b$ holds there
+exactly for $b=f(p_i)$. This gives the forward direction. For the
+reverse, take any live future and use totality to find an $i$ there.
+The argument applies above every extension of $v$, so induction
+through implication as well as conjunction and disjunction justifies
+substitution. In particular no uniqueness of the public address was
+needed.
+\end{proof}
+
+We use four guards on $w$. Put $L_1^*=\bigwedge_{k<m}B_k^1$ and
+$L_r^*=[r-1]P_{r-1}^1$ for $r>1$. Under totality, $L_r^*$ agrees
+with $X_r(n_r-1)$ by \eqref{eq:addrnew}. For $r>1$ the direction
+from the address to $L_r^*$ uses the existence of an address at each
+live lower sample. The guards are as follows.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Tag $t$ & Required condition $t(w)$ & Test $Q_r^t$\\
+\midrule
+$\ast$ & always & $\top$\\
+$0$ & $w=0$ & $[r]T_{f_0}^0$\\
+$\ell$ & $w=n_{r+1}-1$ & $[r]T_{f_0}^1$\\
+$+$ & $w+1<n_{r+1}$ & $[r:L_r^*]T_{f_2}^0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $v$ as in Lemma~\ref{lem:address}, each true condition implies
+its test. For $+$ use the outgoing carry at the last bit.
+If every address $i<n_r$ occurs at a live rank-$r$ future of $v$,
+the converses hold too, by testing each bit or just the last bit.
+Call this additional property \emph{density at $v$}. Extraction only
+uses the forward implications. The construction of a countermodel
+will ensure density where the reverse implications are needed.
+
+\subsection{A recursive formula for a list of tests}
+
+A rank-$r$ test is a pair $(t,H)$ consisting of a tag and an IPL
+template with two places for addresses. Its required instances are
+$H(X_r(i),X_r(i+1))$ for $i\in U_r$ satisfying $t(i)$, with the
+size of the range in the guard table changed to $n_r$. Only $+$
+uses the second place. For the other tags fill both places with
+$X_r(i)$. Denote the conjunction of all instances of a list $J$ by
+$\mathcal E_r(J)$. In particular $\mathcal L_r=\mathcal E_r(J_r)$
+for a constant-size list $J_r$. Use $0$ for the beginning and the
+initial carry, $\ast$ for exclusion and \eqref{eq:unifnew}, $+$ for
+nonfinal steps and propagation, and $\ell$ for the final step.
+In these templates each occurrence of $X_r(i)$ or $X_r(i+1)$
+occupies one place.
+
+We construct $K_r(J;s)$ of depth $r$. Here $s$ is a private letter
+and may itself occur in $J$. At each new level the auxiliary letters
+are chosen disjointly from the copied private alphabet.
+At rank one conjoin
+$\mathsf{Seal}$ with $\mathsf{Sel}_s(H)$ for a $2m$-bit word
+selecting $i,j\in U_1$. The template $H$ is the conjunction of the
+tests in $J$ under their bit guards. Use the comparison formula
+of Section~\ref{sub:depthone} with $m$ bits for each address place.
+For $+$ require $j=i+1$ without overflow. For other tags test $i$
+alone and use it in both places. The conjunction of $H[w]$ over
+all words is therefore equivalent to $\mathcal E_1(J)$.
+
+For the next rank use one new carry play on $U_r$ with flags
+$s_c,A_c,e_c,D_c$. Let $\rho$ fix the public letters and rename
+the other source letters to distinct copies disjoint from the new
+private letters. Write $\mathsf{Sync}_\rho$ for the conjunction of
+$\mathsf{Copy}(p,\rho p)$ on the public letters through rank $r+1$
+and the ordinary letters occurring in $J$. The public list includes
+all $B_k^b$, the $I_j,Z_j$ through $r+1$ and $P_j^b$ through $r$.
+For $(t,H)\in J$ write $\widehat H$ for the result of renaming the
+ordinary letters by $\rho$ and filling the places with
+$M_r(f_0,P_r),M_r(f_1,P_r)$, using the first twice when $t\ne+$.
+Define
+\begin{align}
+ \mathsf{Check}_r(J)
+ &= (D_c\to(e_c\lor U_r^*))\land
+ \bigwedge_{(t,H)\in J}
+ ((D_c\land Q_r^t)\to(e_c\lor\widehat H)),\nonumber\\
+ K_{r+1}(J;s)
+ &=\mathsf{Sync}_\rho\land(\bx s_c\to s)\land(s\to\bx e_c)
+ \land\bx\bigl(K_r(J_r;s_c)\land\mathsf{Check}_r(J)\bigr).
+ \label{eq:recselect}
+\end{align}
+In particular there is one occurrence of the recursive formula,
+whatever the number of tests.
+
+\begin{proposition}[Simultaneous selection]\label{prop:simultaneous}
+If $x\V K_r(J;s)$ and $x\nv s$, some $x'\ge x$ still omits $s$,
+has a cone total through $r$ and forces $\mathcal E_r(J)$.
+\end{proposition}
+\begin{proof}
+Rank one follows from Lemma~\ref{lem:collect} and $\mathsf{Seal}$.
+For the step, prescribe $w\in U_{r+1}$. Failure of $\bx s_c$
+gives $a\ge x$ and $aRy$ with $y\nv s_c$. The induction hypothesis
+at $y$ supplies a future forcing $\mathcal L_r$ and omitting $s_c$,
+with totality through $r$. Clause~\eqref{eq:unifnew} extends totality
+through $r+1$. Play the bits of $w$ as challenges from this future
+and take the unspent completion $v$. The boxed check gives $U_r^*$
+and all the required $\widehat H$ at $v$, since the true guards pass.
+By Lemma~\ref{lem:address} these are the renamed external instances.
+
+Use \eqref{B} on $aRy$ and $y\le v$ to obtain $a'\ge a$ with $a'Rv$.
+The clause $s\to\bx e_c$ ensures $a'\nv s$. By copying, $a'$ forces
+the instances for $w$. It also inherits totality. Indeed a live sample
+above $a'$ lifts by \eqref{F} to a live sample above $v$, and the
+address found there transfers back by Lemma~\ref{lem:copy}.
+Repeat for all $w$, using persistence of the formula, the earlier
+instances and totality. The number of repetitions enters the semantic
+argument only.
+\end{proof}
+
+\section{Products of histories and the two coordinates}\label{sec:construction}
+
+\subsection{Realising one selection}\label{sub:join}
+Call an IPL model rooted at $o$ \emph{regular through $r$ for $s$}
+if $s$ holds exactly away from $o$, the model is total through $r$,
+and at each positive rank $j\le r$ every live point has a unique
+address and every address occurs at a live point above $o$.
+Density is required at the root.
+
+\begin{lemma}[Adding a play]\label{lem:join}
+Suppose $X$ is regular through $r+1$ for $s$. There is an IPL model
+$Y$ regular through $r+1$ for $s_c$, with a bounded projection onto $X$
+preserving the copied letters, whose root forces $\mathcal L_r$.
+If $X,o\V\mathcal E_{r+1}(J)$ then the root of $Y$ also forces
+$\mathsf{Check}_r(J)$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal H_r$ consist of the winning prefixes of the carry game
+on $U_r$, with a new least element $\blank$ below the empty prefix.
+Take $Y=X\times\mathcal H_r$ with the product order. Pull each
+$\rho p$ back from $p$ along the first projection. This projection
+is bounded, since one can keep the history fixed. It preserves and
+reflects all public address formulas. Regularity of these data follows,
+using $(x,\blank)$ for witnesses of density. Interpret the new flags
+at $(x,p)$ by
+\begin{align*}
+ A_c&\iff p\ne\blank, & e_c&\iff x\ne o,\\
+ s_c&\iff x\ne o\text{ or }p\ne\blank, &
+ D_c&\iff p\text{ is complete}.
+\end{align*}
+Put $V_\lambda$ there if for some $i<n_r$, $x\V X_r(i)$ and
+$(i,\lambda)$ is recorded in $p$. All these valuations are hereditary.
+The unspent active representatives are precisely $(o,p)$ with
+$p\ne\blank$. At each such representative
+\begin{equation}\label{eq:record}
+ (o,p)\V [r:X_r(i)]V_\lambda\quad\Longleftrightarrow\quad
+                                  (i,\lambda)\in p .
+\end{equation}
+For the reverse implication the entry persists. For the forward
+implication take a live point of address $i$ above $o$ and keep
+$p$ fixed. Uniqueness there forces the index witnessing $V_\lambda$
+to be $i$. Lemma~\ref{lem:prefix} now gives the carry duties, and
+inherited totality gives \eqref{eq:unifnew}.
+
+An unspent completion is $(o,p)$ for a full history $p$.
+At its live futures uniqueness of the public address and consistency
+of the history give $U_r^*$. Each address is still available by
+holding $p$ fixed. The converse guard implications therefore apply.
+The projected instances from $\mathcal E_{r+1}(J)$ give the required
+short formulas by Lemma~\ref{lem:address}. This verifies the check
+at all relevant completions.
+\end{proof}
+
+\begin{proposition}[Realisation]\label{prop:realiseone}
+If a rooted IPL model $X$ is regular through $r$ for $s$ and its
+root forces $\mathcal E_r(J)$, one can extend it to an $\IK$ model
+forcing $K_r(J;s)$ at that root. The original points retain their
+valuations and their entire intuitionistic cones.
+\end{proposition}
+\begin{proof}
+At rank one use Lemma~\ref{lem:collect}. For the step apply
+Lemma~\ref{lem:join} and then the induction hypothesis to the product
+and $J_r$. Use the disjoint union of $X$ and the resulting model
+with no cross-component intuitionistic comparisons. Retain all edges
+of the latter model and add exactly the edges
+\[
+                       x R (x,p)\qquad(p\in\mathcal H_r).
+\]
+Here the target denotes the original product point in the recursive
+model. Both lifts follow from the product projection, since a future
+of a product point is still in the product. The copied letters agree.
+At the source root, $(o,\blank)$ witnesses failure of $\bx s_c$.
+At every other source point $s$ holds and all targets above it
+force $e_c$. The final box of \eqref{eq:recselect} holds by persistence
+from the product root. That root retained the propositional check,
+and no outgoing edge of the recursive model changed.
+\end{proof}
+
+\subsection{Two selections in a single layer}\label{sub:twin}
+Now take $d=r+1\ge2$ and $N=n_{r+1}$. A cell has coordinates
+$x,y<N$. To describe them use two public pairs of bit values
+$P_r,P_{r+1}$ on the \emph{same} rank-$r$ samples. Write
+\[
+ X(w)=\bigwedge_{i<n_r}[r:X_r(i)]P_r^{w_i},\qquad
+ Y(w)=\bigwedge_{i<n_r}[r:X_r(i)]P_{r+1}^{w_i}.
+\]
+Thus $X(w)=X_{r+1}(w)$. The board commitment to $\lambda$ at $(x,y)$ is
+\begin{equation}\label{eq:boardcommit}
+        [r+1:X(x)\land Y(y)]V_\lambda .
+\end{equation}
+Use private flags $s,A,e,D$ for the board and write $w^+=(w+1)\bmod N$.
+We need tests with two guards, one on each coordinate. Their templates
+may use any of the four places $X(x),X(x^+),Y(y),Y(y^+)$.
+Table~\ref{tab:board} specifies the list $J_B$.
+Write $h=(x,y)$, $h_x=(x^+,y)$, $h_y=(x,y^+)$ and
+$h_{xy}=(x^+,y^+)$. In the table a single-letter prohibition uses
+\eqref{eq:playban} with both references to the same entry.
+
+\begin{table}[htbp]
+\caption{Board duties. Each row applies under both indicated guards.}
+\label{tab:board}
+\centering
+\begin{tabular}{ccl}
+\toprule
+$x$ & $y$ & Duty\\
+\midrule
+$0$ & $0$ & $\mathsf{Begin}(h)$ and prohibit $\lambda\notin S_0$ at $h$\\
+$\ast$ & $\ast$ & $\mathsf{Excl}(h)$\\
+$+$ & $\ast$ & $\step(h)$ with next $h_x$\\
+$\ell$ & $+$ & $\step(h)$ with next $h_{xy}$\\
+$\ell$ & $\ell$ & final $\step(h)$ and prohibit $\lambda\notin S_1$ at $h$\\
+$+$ & $\ast$ & $\mathsf{Ban}(h,h_x;\lambda,\mu)$ for $(\lambda,\mu)\notin J_H$\\
+$\ast$ & $+$ & $\mathsf{Ban}(h,h_y;\lambda,\mu)$ for $(\lambda,\mu)\notin J_V$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The wrap to column zero in the fourth row is essential. There is no
+horizontal adjacency requirement across that boundary.
+
+Let $J_r^X,J_r^Y$ be two copies of $J_r$ sharing public letters
+and using disjoint private flags and value letters, with superscripts
+$X,Y$. Within the target of a single edge we first generate $x$, then
+$y$. A short board template $\widehat H$ uses the corresponding
+$M_r(f_0,P_r),M_r(f_1,P_r)$ for the two column places, computed with
+the $X$ play, and $M_r(f_0,P_{r+1}),M_r(f_1,P_{r+1})$ for the row
+places, computed with the $Y$ play. Copy the ordinary board letters
+as before. Let $\mathsf{Issue}$ conjoin
+\begin{align}
+ &s^Y\to e^X,\qquad
+ D^X\to(e^X\lor U_r^{*,X}),\qquad
+ D^Y\to(e^Y\lor U_r^{*,Y}),\label{eq:handoff}\\
+ &(D^X\land D^Y\land Q_r^{t,X}\land Q_r^{u,Y})
+                  \to(e^Y\lor\widehat H)
+ \qquad ((t,u,H)\in J_B).\label{eq:issue}
+\end{align}
+With $\rho$ now reserving two private alphabets and synchronising
+also the additional public pair $P_{r+1}$, set
+\begin{align}
+ B_*={}&\mathsf{Sync}_\rho\land(\bx s^X\to s)\land(s\to\bx e^Y)
+ \land\bx\bigl(K_r(J_r^X\cup J_r^Y;s^X)\land\mathsf{Issue}\bigr),
+ \nonumber\\[-2pt]
+ \Phi_B={}& B_*\to s .\label{eq:boardformula}
+\end{align}
+The final test in \eqref{eq:issue} uses only $e^Y$ as an escape.
+Indeed the first play may be spent by the time the second finishes.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[point,label=above:{$a$}] (a) at (0,1.52) {};
+\node[point,label=above:{$a'$}] (b) at (10.3,1.52) {};
+\draw[ord] (a)--node[midway,above] {board future} (b);
+\node[point,label=below:{$v$}] (v) at (0,0) {};
+\node[point,label=below:{$v_X$}] (w) at (5.15,0) {};
+\node[point,label=below:{$v_{XY}$}] (z) at (10.3,0) {};
+\draw[rel] (a)--node[left] {$R$} (v);
+\draw[rel] (b)--node[right] {$R$} (z);
+\draw[ord] (v)--node[above] {prepare and play $x$} (w);
+\draw[ord] (w)--node[above] {play $y$} (z);
+\node[below] at (0,-.44) {$\nv s^X$};
+\node[below] at (5.15,-.44) {$\V D^X,\ \nv e^X,\ \nv s^Y$};
+\node[below] at (10.3,-.44) {$\V D^X,D^Y,\ \nv e^Y$};
+\end{tikzpicture}
+\caption{A single application of \eqref{B} returns both coordinates.
+The commitments at $v_X$ persist along the second play.}
+\label{fig:twin}
+\end{figure}
+
+\begin{corollary}[Extraction]\label{cor:extract}
+Any refutation of $\Phi_B$ gives a winning strategy for Eloise and
+an antichain of $2^{N^2}$ points above the refuting point.
+\end{corollary}
+\begin{proof}
+Depth one was proved in Section~\ref{sub:depthone}. Otherwise pass
+to a future forcing $B_*$ and omitting $s$. Fix a cell $(x,y)$.
+Failure of $\bx s^X$ supplies the left edge of Figure~\ref{fig:twin}.
+Proposition~\ref{prop:simultaneous} at its target prepares both
+lists of duties while keeping $s^X$ false. Play $x$ to an unspent
+completion $v_X$. The first implication of \eqref{eq:handoff} keeps
+$s^Y$ false there. The first play's commitments and uniqueness
+condition are now persistent. Play $y$ to an unspent completion
+$v_{XY}$. Both sets of short tests read the correct digits, including
+the low digits in the wrap case. Hence \eqref{eq:issue} and
+Lemma~\ref{lem:address} give the renamed board instances for $(x,y)$.
+Lift back by \eqref{B}. The new source still omits $s$ because the
+last target omits $e^Y$. Copying returns the instances, and repetition
+over all cells collects them at one future. The rows of
+Table~\ref{tab:board} give exactly the duties in row-major order.
+Apply Lemma~\ref{lem:play} with $L=N^2$.
+\end{proof}
+
+\subsection{The address model for a winning strategy}
+It remains to justify the simultaneous tests in the converse direction.
+We give a concrete model in which the public addresses have the required
+density and uniqueness at every lower rank.
+
+Take a product of optional coordinates $z_j\in U_j\cup\{\blank\}$
+for $1\le j\le r+1$, with an additional optional coordinate
+$z'\in U_{r+1}\cup\{\blank\}$. Order by filling blanks without
+changing any written value. At the all-blank root $o$ no coordinate
+is written. Interpret the public letters by the following hereditary
+conditions, requiring all coordinates used in a bit test to be written.
+\begin{align*}
+ I_j&\iff z_j\ne\blank, &
+ Z_j&\iff z_k\ne\blank\text{ for some }k<j,\\
+ B_k^b&\iff (z_1)_k=b, &
+ P_j^b&\iff (z_{j+1})_{z_j}=b\quad(1\le j\le r),\\
+ &&P_{r+1}^b&\iff (z')_{z_r}=b .
+\end{align*}
+At a live rank-$j$ point, $X_j(i)$ holds exactly for $i=z_j$.
+For $j=1$ the bits give this directly. For $j>1$ all lower
+coordinates are blank, so each desired value of $z_{j-1}$ can be
+written and tested at a live future. This forces equality at every
+bit. Conversely the written value passes each test by induction.
+The same reasoning for $Y(y)$ at a live rank-$(r+1)$ point gives
+$z'=y$. In particular, if $z'$ is blank one can write $z_r=0$
+while leaving $z'$ blank, defeating the first required bit test.
+Thus every cell has a live sample, and no live sample codes two cells.
+
+Take the product with the winning board prefixes, again adding an
+idle element below the empty prefix. Set $e$ when the address point
+is different from $o$, $A$ when the history is present, $s$ when
+either is the case, and $D$ at full histories. Put $V_\lambda$ when
+some cell recorded with $\lambda$ in the history has its formula
+$X(x)\land Y(y)$ true at the address point. As in \eqref{eq:record},
+board commitments at $(o,p)$ coincide exactly with the entries of $p$.
+Lemma~\ref{lem:prefix} gives all external board duties. Denote this
+regular model by $Z$, its root by $z_0$.
+
+\begin{proposition}\label{prop:construct}
+If Eloise wins, $\Phi_B$ has an $\IK$ countermodel.
+\end{proposition}
+\begin{proof}
+Only $d\ge2$ remains. Apply Lemma~\ref{lem:join} first for the $Y$
+play over $Z$, then for the $X$ play over that product, taking the
+intermediate start letter to be $s^Y$. In the resulting product
+\[
+                    (Z\times\mathcal H_r^Y)\times\mathcal H_r^X
+\]
+the flags $s^Y$ and $e^X$ coincide. Its root satisfies both external
+lists, the $Y$ list by bounded projection. The first three clauses
+of \eqref{eq:handoff} follow from the flag interpretation and
+uniqueness at unspent completions.
+
+Consider a point $((z,p),q)$ forcing both done flags and omitting $e^Y$.
+Then $z=z_0$ and $p,q$ are complete. The commitments for $q$ hold
+already at $((z_0,\blank),q)$ and persist to the given point. Those
+for $p$ pull back along the projection. Every lower sample remains
+available by varying the address point with both histories fixed.
+Thus both guard tests imply their intended conditions, and
+Lemma~\ref{lem:address} turns the projected board duties into
+\eqref{eq:issue}. This proves $\mathsf{Issue}$.
+
+Apply Proposition~\ref{prop:realiseone} to this regular product with
+the joint list and start flag $s^X$. Attach the resulting model to
+$Z$ by the edges $zR((z,p),q)$ for all $p,q$, as in the one-coordinate
+construction. The idle pair witnesses failure of $\bx s^X$ at $z_0$,
+and $s$ implies $e^Y$ at every target of the corresponding source.
+All targets lie above the product root. This verifies $B_*$ at $z_0$,
+where $s$ fails.
+\end{proof}
+
+Together with Corollary~\ref{cor:extract} this establishes
+\eqref{eq:goal}. The profile construction of Section~\ref{sec:upper}
+also gives a finite countermodel within the bound of
+Theorem~\ref{th:sizes} for this very formula.
+
+\section{Size, uniformity and sharpness}\label{sec:count}
+
+\begin{lemma}\label{lem:cost}
+For $d\ge1$ the formula $\Phi_B$ has depth exactly $d$. It can be
+printed in polynomial time in the binary game input with $m,d$ in
+unary. For fixed $d$ and a fixed tile alphabet it has $O_d(m)$ symbols
+and $O_d(m\log(m+1))$ bits.
+\end{lemma}
+\begin{proof}
+Remove repeated tile declarations first. Count a template with each
+address place charged as one symbol, including one extra symbol per
+test for conjunction. Write $t=|T|$. The board list has weight
+$O((t+1)^2)$. There are at most quadratically many exclusions and
+illegal letter pairs, each of constant template size. A response
+costs $O(t+1)$ and occurs a bounded number of times in the remaining
+tests. At depth one replacing each address place by a comparison and
+adding the bit guards costs $O(m+1)$ per occurrence or test.
+The explicit selector copies at most one letter per ordinary
+occurrence and has $O(m+1)$ other clauses.
+
+For $K_r$ the list $J_r$ has bounded weight independently of $r$.
+The same holds for two copies in a joint list. The base case
+therefore costs $O(m+1)$. In \eqref{eq:recselect} the public list
+through rank $r+1$ has $2m+2+4r$ entries. Each short comparison
+has bounded size, and each guard costs at most $O(m+1)$, including
+the explicit last address at rank one. The list passed down to the
+single recursive occurrence is always $J_r$. Hence for a single or
+joint list of carry duties the cost through rank $r$ is
+$O(r(m+r))$. The outermost board adds $O(m+d+(m+1)(t+1)^2)$.
+The selector at the base has depth one. All checks at a given
+level are propositional and a single enclosing box increases the
+depth by exactly one. This proves the depth and symbol estimates
+for ordinary tree syntax.
+
+For uniformity, first print the opening part of each level in
+descending order of rank, then the explicit selector and finally
+the remaining checks in ascending order. No loop ranges over
+$U_j$ for $j>0$. The loops for guards, copies and prohibitions
+use the unary parameters, tile list and explicit tables. Names can
+be represented temporarily by their kind, indices and number of
+renamings. These keys have polynomial length and equality is tested
+by scans. Number the names by first occurrence and substitute their
+binary indices. Even rescanning the entire output for each occurrence
+is polynomial. A formula of length $L$ thus costs $O(L\log(L+1))$
+bits. These operations are implementable by the stacks of
+Section~\ref{sec:prelim}, including a syntax check on the input.
+Malformed games are sent to the empty word, which codes no formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{th:main} and~\ref{th:sizes}]
+For $d\ge1$ compose the game construction of Lemma~\ref{lem:game}
+with \eqref{eq:goal} and Lemma~\ref{lem:cost}. The printer is
+polynomial in the \emph{whole} game description, including the unary
+rank, with a degree independent of that rank. The composition thus
+takes polynomial time at fixed $d$ and for a polynomial-height time
+bound, and elementary time for an elementary-height time bound.
+For depth zero use the narrow game of \eqref{eq:narrow} and print
+the IPL formula
+\[
+                 \left(\bigwedge_{w\in\{0,1\}^{4m}}H_B[w]\right)\to s .
+\]
+The instantiation and prefix arguments in Section~\ref{sub:depthone}
+apply directly. There are $2^{4m}=N^4$ instances and $N$ is polynomial
+in the original input length. This proves hardness for nonvalidity
+also at depth zero. For validity start with a machine for the
+complement language. The reductions from machines always produce
+well-formed formulas in the required fragment. The upper bounds are
+proved in Section~\ref{sec:upper}.
+
+For sharpness at $d\ge1$ it suffices to play the carry game alone.
+Let $s$ be the start flag of $J_d$ and put
+\begin{equation}\label{eq:carryfamily}
+                      A_{m,d}= K_d(J_d;s)\to s .
+\end{equation}
+Take the address model of Section~\ref{sec:construction} on
+coordinates $1,\ldots,d+1$, omitting $z'$ and its associated bit
+letters. Make a fresh flag true exactly away from the all-blank
+root. This model is regular through $d+1$ for that flag.
+Lemma~\ref{lem:join} adds a play on $U_d$, giving a model regular
+through $d$ for $s$ whose root forces $\mathcal E_d(J_d)$ and omits
+$s$. Proposition~\ref{prop:realiseone} now makes $K_d(J_d;s)$ true
+there. Conversely, in any refutation pass to a future forcing the
+antecedent and omitting $s$. Proposition~\ref{prop:simultaneous}
+and Lemma~\ref{lem:play} give $2^{n_d}=\ex{d+1}(m)$ incomparable
+points above the refuting point. The count of Lemma~\ref{lem:cost}
+gives depth exactly $d$ and $O_d(m)$ symbols.
+Rescaling $m$ by a constant gives the asserted extremal order for
+inputs with at most $n$ distinct subformulas.
+\end{proof}
+
+The location of the antichain will matter for the transfer to
+transitive frames. A width bound on the whole model would not
+suffice. For example, every refutation of
+$\neg(\di p\land\di\neg p)$ gives incomparable modal witnesses
+for $p$ and $\neg p$. Yet the formula fails on two points ordered
+by equality, with universal modal relation and $p$ true at just
+one point. Every intuitionistic cone in that model is a singleton.
+
+There is also a linear propositional family. For $m$ moves and a
+single possible answer take $C_i(u)=p_i^u$, $A=D=\top$, $e=\bot$
+and $s=F_0$ in \eqref{eq:pregame}--\eqref{eq:playstep}.
+The implication from the duties to $s$ fails on the binary prefix
+tree with $p_i^u$ recording the $i$th bit. Indeed a missing bit can
+be requested after extending to its position, as in the proof of
+Lemma~\ref{lem:prefix}. Lemma~\ref{lem:play} gives $2^m$ incomparable
+points in any refutation.
+
+
+\section{Transitive frames}\label{sec:trans}
+
+We separate two uses of fresh letters. The first distinguishes
+consecutive levels from transitive shortcuts. The second imposes
+arbitrary subformula definitions throughout a generated submodel.
+
+\begin{lemma}[Level guards]\label{lem:guards}
+Given $A$ of depth $d$, take fresh letters $t_1,\ldots,t_d$.
+Let $\rho_i$ commute with the propositional connectives and atoms,
+and put
+\[
+ \rho_i(\bx B)=\bx(t_{i+1}\to\rho_{i+1}(B)),\qquad
+ \rho_i(\di B)=\di(t_{i+1}\land\rho_{i+1}(B)).
+\]
+Then
+\[
+ \IK\models A\quad\Longleftrightarrow\quad
+ \IK\models\rho_0(A)\quad\Longleftrightarrow\quad
+ \IKF\models\rho_0(A)\quad\Longleftrightarrow\quad
+ \ISF\models\rho_0(A).
+\]
+The translation preserves depth and uses at most $3|A|$ symbols.
+Both countermodel transformations use at most $d+1$ copies of
+the original domain.
+\end{lemma}
+\begin{proof}
+From any model for the guarded language construct a layered $\IK$
+model. Use all points at each level $0,\ldots,d$, with the
+original order inside each level only. From $(i,x)$ draw an edge
+to $(i+1,y)$ just when $xRy$ and $y\V t_{i+1}$. The lifts survive
+by persistence of the tags. At a level-$i$ copy, forcing $B$
+agrees with forcing
+$\rho_i(B)$ at the original point, whenever $\md(B)\le d-i$.
+For a failure of the guarded box, a future of an untagged successor
+may acquire the tag. Lift that future back by \eqref{B} to obtain
+an actual edge to the tagged point from a source future. The other
+cases follow directly by induction. This proves the first forward
+implication. The next two are inclusions of validity.
+
+Conversely copy a countermodel to $A$ at each level from zero to
+$d$, preserving its order within each level. Only level $i>0$
+carries $t_i$. Put copies of $R$ between consecutive levels and
+take reflexive transitive closure. Both lifts hold by composition
+and union. At level $i$ the only targets tagged $t_{i+1}$ are
+the original immediate successors at the next level. Tags are
+constant within levels. Neither loops nor longer paths can affect
+the tests, and induction gives a counterexample to $\rho_0(A)$
+at level zero.
+\end{proof}
+
+\begin{lemma}[Global definitions]\label{lem:global}
+For $L=\IKF$ or $\ISF$ there is a polynomial-time reduction from
+$\Val(L)$ to $\Val_2(L)$ using at most a linear number of symbols
+in the size of a subformula table.
+\end{lemma}
+\begin{proof}
+Introduce a name $p_B$ for each compound subformula of $A$.
+Identify $p_B$ with $B$ for atoms and $\bot$. Let $H$ be the
+conjunction of definitions
+\[
+ p_{B\circ C}\leftrightarrow(p_B\circ p_C),\qquad
+ p_{\nabla B}\leftrightarrow\nabla p_B
+ \quad(\circ\in\{\land,\lor,\to\},\ \nabla\in\{\bx,\di\})
+\]
+for all relevant subformulas. Output $(H\land\bx H)\to p_A$.
+Genuine truth sets interpret the names in any countermodel.
+In the other direction suppose $w\V H\land\bx H$. The set
+\[
+        \up w\ \cup\ \{y:\exists x\ge w\ (xRy)\}
+\]
+is closed under futures by \eqref{B} and under $R$ by transitivity.
+On it $H$ holds everywhere, so induction proves that each name has
+the truth set of the subformula it names. The formula has depth
+at most two. If $n=|\subf(A)|$, each clause including its joining
+conjunction costs at most twelve symbols, even retaining the
+tautological definitions of atoms and $\bot$. Ending each list
+with $\top$ gives at most $24n+10$ symbols overall. One can list
+the subformulas by scanning the input tree, compare the corresponding
+substrings, retain one copy of each, and number all names in the
+output by order of first appearance. These scans take polynomial
+time on binary words. For the level guards, counting enclosing
+modalities gives the required tag index in polynomial time.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:transitive}]
+Compose the guard translation with global definitions. Both maps
+take polynomial time. By Theorem~\ref{th:main} the resulting
+depth-two problem is $\PTower$-hard under polynomial-time reductions
+and $\Tower$-hard under elementary reductions. Global definitions alone give
+the reduction from arbitrary depth to each fixed depth bound at
+least two. The reverse reduction checks the depth and passes through any
+input meeting the bound. Failed syntax or depth checks can be sent
+to a malformed string. This works also for the nonvalidity problems.
+
+We prove a stronger statement about model size. For each proposed
+elementary bound we exhibit formulas for which every transitive
+countermodel exceeds the bound already in width.
+Fix a height $k$ and polynomial $p$. Take $A_{m,k+1}$ from
+\eqref{eq:carryfamily}.
+Apply the two translations and number its letters. The result $C_m$
+has depth at most two and $O_k(m\log(m+1))$ bits. It has a finite
+reflexive transitive countermodel, by the finite-model bound,
+the copy construction and the genuine valuation of the definitions.
+Conversely, from \emph{any} transitive refutation of $C_m$, remove
+the definitions at a future witnessing failure of the outer
+implication. The first construction of Lemma~\ref{lem:guards} now
+refutes the unguarded formula at level zero. Its antichain of
+$\ex{k+2}(m)$ points lies above this point by construction, so is
+entirely in level zero. Projection reflects the order on this level.
+The original refutation therefore contains an antichain of that
+same size. Writing $n_m$ for the bit length, for all sufficiently
+large $m$ we have $p(n_m)<2^{2^m}$, whence
+$\ex k(p(n_m))<\ex{k+2}(m)$. This proves the claim simultaneously
+for both logics.
+
+At depth one, every $\IK$ countermodel can be copied into two
+levels with only consecutive edges. The resulting modal relation
+has empty square, hence is transitive. This gives equality with
+$\IKF$ at depth one. For $\ISF$ translate $\bx B$ to $B\land\bx B$
+and $\di B$ to $B\lor\di B$ for propositional $B$. This expresses
+the effect of reflexive closure on an $\IKF$ model, proving the
+upper bound. Lemma~\ref{lem:guards} gives the lower bound.
+\end{proof}
+
+
+\section{Canonical rounds of propositional interpolation}\label{sec:rounds}
+
+Modal depth bounds how far a formula can inspect an ordinary
+$\IK$ model. There is a closely related complexity parameter even
+when the eventual semantics is transitive. One can impose the local
+modal conditions on names for a bounded number of successive levels
+and eliminate the next level by uniform interpolation. We give an
+exact translation of this test into $\IK$. In particular the expense
+of explicitly computing large interpolants need never enter its
+complexity analysis.
+
+\subsection{The iteration}
+A \emph{stock} $\mathcal S$ is a finite set of formulas headed
+by a modality, closed under taking modal subformulas. We may store it as a
+list of subformulas with repetitions, ignoring nonmodal entries and
+identifying equal modal formulas. Give its members $\bx A_i,\di B_j$ fresh
+names $b_i,d_j$. For a query $F$ over the stock, write $F^\#$ for
+the IPL formula replacing its outermost modal subformulas by names.
+Superscripts $X,Y$ denote atomisation into disjoint copies of the
+alphabet, including the ordinary letters. We may also query an IPL
+formula directly over the named alphabet. The stock is explicit,
+or is taken to consist of the modal subformulas of the query.
+
+We use uniform interpolants in $\IPL$~\cite{Pitts}, with the laws
+\begin{equation}\label{eq:adj}
+ C\ip\forall Y\,D\ \Longleftrightarrow\ C\ip D,\qquad
+ \exists Y\,D\ip C\ \Longleftrightarrow\ D\ip C
+                  \quad(C\text{ free of }Y).
+\end{equation}
+The interpolants contain only the uneliminated variables of $D$.
+The laws permit fresh parameters in $C$. We describe the finite
+construction used here, since Appendix~\ref{app:upper} also needs
+witnesses with those parameters preserved.
+
+\smallskip\noindent
+\emph{Eliminating a block of letters.}
+Fix an IPL model $M$ on the retained alphabet and let
+$S=\subf(D)$. A label $c\subseteq S$ proposes the true subformulas
+at a point. Use Boolean combinations of local forcing tests over
+the retained alphabet. Such a combination is a finite disjunction
+of conditions $x\V A,\ x\nv B$, by disjunctive normal form. Its
+failure everywhere above $x$ is expressed by the IPL conjunction
+of the corresponding $A\to B$. Thus testing existence or universality
+at futures again gives Boolean combinations of forcing tests.
+In the universal case one obtains a single IPL formula by excluding
+the complementary combination.
+
+Define $G_0(x,c)$ to be false. Given $G_j$, let $H_j(x,c)$ require
+agreement with $x$ on retained letters in $S$, the local truth
+tables for $\bot,\land,\lor$, and closure under modus ponens for
+each implication in $c$. Impose no local test on eliminated letters.
+For every $A\to B$ in $S\setminus c$ require either $A\in c$ and
+$B\notin c$, or
+\[
+  \exists y\ge x\ \exists c'\supseteq c\quad
+  G_j(y,c')\ \land\ A\in c'\ \land\ B\notin c'.
+\]
+Here and below labels range over subsets of $S$. Put
+\[
+ G_{j+1}(x,c)=H_j(x,c)\land
+ \forall y\ge x\bigl(H_j(y,c)\ \lor\
+             \exists c'\supseteq c\ G_j(y,c')\bigr).
+\]
+All these tests have the indicated Boolean form.
+
+In a joint model, its actual label $c$ at $x$ passes $G_j$ on the
+reduct whenever $j>|S\setminus c|$. Indeed, a false implication
+without a local witness requires a strictly larger label, which
+passes $G_{j-1}$ by induction. The same argument applies at futures
+retaining $c$, and a strict increase there again allows the smaller
+budget. Conversely use all triples $(x,j,c)$ passing $G_j$, ordered
+by the point and inclusion of the label, ignoring $j$. Projection
+to $M$ is bounded. In the first alternative at a future in the
+definition of $G_{j+1}$, the same label works there at budget $j+1$
+since the universal condition persists. The second alternative
+already supplies a lift. Pull back retained letters and use label
+membership for eliminated ones. Induction on subformulas proves
+the proposed truth values. An implication in the label belongs
+to every larger label, where local closure gives its consequent
+whenever its antecedent holds. A missing implication has a witness
+by the local test.
+
+Take $j=|S|+1$. For $\forall Y\,D$ exclude, at all futures, a
+passing label missing $D$. For $\exists Y\,D$ require, at all
+futures, a passing label containing $D$. These are IPL formulas
+by the Boolean construction. The universal implies $D$ in every joint model by the actual-label
+property. If $C\ip D$, a failure of the universal at a point
+forcing $C$ would realise a counterexample over a future there
+by the triple construction. This is impossible by persistence
+and bounded projection. Dually $D$ implies the existential by
+persistence and the actual-label property. Whenever the existential
+holds at $x$, the triple construction gives a witness for $D$
+over $x$ itself. Thus $D\ip C$ implies that the existential entails
+$C$. This proves \eqref{eq:adj}, with every retained parameter
+pulled back along the bounded map, including letters absent from $D$.
+
+\smallskip\noindent
+\emph{The edge conditions.}
+For $\IKF$ use the edge formula
+\begin{equation}\label{eq:edge}
+ P(X,Y)=\bigwedge_i(b_i^X\to(A_i^Y\land b_i^Y))
+        \land\bigwedge_j((B_j^Y\lor d_j^Y)\to d_j^X).
+\end{equation}
+For $\IK$ omit $b_i^Y$ in the conjunction and $d_j^Y$ in the
+disjunction. Define $E_0=\top$ and
+\begin{align}
+ K_k&=P(X,Y)\land E_k(Y),\nonumber\\
+ U_i^k(X)&=\forall Y(K_k\to A_i^Y),\qquad
+ V_j^k(X)=\exists Y(K_k\land B_j^Y),\nonumber\\
+ E_{k+1}(X)&=E_k(X)\land\bigwedge_i(U_i^k\to b_i^X)
+                     \land\bigwedge_j(d_j^X\to V_j^k).
+                                                    \label{eq:round}
+\end{align}
+Each $E_k$ uses only names. Repeating a clause or conjoining
+$\top$ for a nonmodal entry has no effect up to IPL equivalence,
+by induction on the stages and \eqref{eq:adj}. The question in $\Round_L(F,r)$
+is whether $E_r(X)\ip F^X$ for the iteration of $L$, with the
+stages given implicitly. The binary problem uses the stock of $F$
+and prefixes its code by $1^r0$. An explicit larger stock can
+equally be used. To realise it as the query's own stock, conjoin
+$C\to C$ for each additional modal member $C$. These conjuncts
+remain tautologies after atomisation. Put
+\[
+ r_{\mathcal S}(F)=\min\{r:E_r(X)\ip F^X\},\qquad
+ h(\mathcal S)=\min\{r:E_r\ip E_{r+1}\}.
+\]
+An empty minimum is infinity. The stages strengthen monotonically
+and any equality up to IPL equivalence persists by \eqref{eq:adj}.
+Consequently every finite first-success index is at most the first
+plateau, whenever there is one.
+
+\subsection{A modal presentation of a round}
+Treat the names as ordinary letters in $\IK$. Let $\delta$ conjoin
+\begin{equation}\label{eq:delta}
+ b_i\leftrightarrow\bx A_i^\#,\qquad d_j\leftrightarrow\di B_j^\#
+\end{equation}
+for all indices. For the iteration of $\IKF$ also include
+$b_i\to\bx b_i$ and $\di d_j\to d_j$. Put
+$\Theta_0=\top$ and $\Theta_{r+1}=\delta\land\bx\Theta_r$.
+This has the meaning of $\bigwedge_{a<r+1}\bx^a\delta$ and uses
+one copy of $\delta$ per positive level.
+
+\begin{theorem}[Bounded unrolling]\label{th:unroll}
+For either iteration and every $r$,
+\begin{equation}\label{eq:unroll}
+ E_r(X)\ip F^X\quad\Longleftrightarrow\quad
+                     \IK\models\Theta_r\to F^\# .
+\end{equation}
+The formula on the right has depth at most $r$ and polynomial
+length for unary $r$. Failure on the left has a witness on an
+$\IK$ frame layered from $r$ down to $0$, with edges only to the
+next lower layer, $\delta$ throughout positive layers and $F^\#$
+false at a point in the top layer.
+\end{theorem}
+\begin{proof}
+First prove $\Theta_k$ entails $E_k$ pointwise in any $\IK$ model.
+The base is immediate. Suppose $w\V\Theta_{k+1}$. By induction
+$w\V E_k$. Consider the IPL preorder of pairs $(x,y)$ with
+$x\ge w$ and $xRy$, ordered componentwise. Interpret $X$ at $x$
+and $Y$ at $y$. Both projections preserve and reflect IPL truth on
+their respective alphabets by \eqref{F} and \eqref{B}. At every
+pair $P$ holds by $\delta$ throughout the source cone. Every second
+component satisfies $\Theta_k$ and hence $E_k$, so $K_k$ holds.
+If there are no such pairs the statements about all pairs are
+vacuous.
+
+If $x\ge w$ forces $U_i^k$, then
+$U_i^k,K_k\ip A_i^Y$ gives the operand on every edge out of every
+future of $x$. Thus $x$ forces $\bx A_i^\#$ and hence $b_i$.
+If $x\V d_j$, take the corresponding diamond witness and use
+$K_k,B_j^Y\ip V_j^k$ to get $V_j^k$ at $x$. This completes the
+induction and proves the forward implication in \eqref{eq:unroll}.
+
+For the converse we use compactness for signed requirements of
+the form $x\V A$ or $x\nv A$. Here is the construction, also used
+for modal requirements below. Given a finitely satisfiable family,
+choose for each finite list of its requirements a pointed model
+satisfying that list. Extend the filter
+generated by the sets of lists containing a given requirement to
+an ultrafilter. On the product of the domains use the order, modal
+relation and valuations holding on an ultrafilter set of coordinates.
+The two lifts hold by choosing witnesses on that set and arbitrary
+points elsewhere. Forcing is coordinatewise modulo the ultrafilter.
+In the induction, a failure of implication or box on a large set
+supplies a sequence of counterexamples there, and a true diamond
+supplies a sequence of witnesses. Conversely any such sequence yields
+the corresponding coordinate statements on a large set. The sequence
+of designated points meets every requirement.
+
+At level $k$ for $0\le k\le r$ take all \emph{realised} IPL theories
+in the named alphabet containing $E_k$. A theory consists of all
+IPL formulas true at some point. Order theories by inclusion within
+each level. IPL forcing is membership, since an implication missing
+from a theory has a counterexample at a future of a realising point.
+The resulting larger theory still contains $E_k$. A counterexample
+to the left side of \eqref{eq:unroll} thus supplies a top point.
+Join $x$ at level $k+1$ to $y$ at level $k$ whenever a realised
+joint theory $J$ on $X,Y$ contains $P$ and has projections exactly
+$x,y$.
+
+For \eqref{F}, suppose $x'\supseteq x$. Seek a realised extension
+of $J$ with $X$-projection exactly $x'$. For a finite test conjoin
+the required members of $x'$ as $D$ and disjoin the forbidden
+nonmembers as $C$. Then $D\to C\notin x'$, hence $D\to C\notin x$.
+At a future of a realisation of $J$ we can therefore force $D$
+and miss $C$ while retaining all of $J$. Signed compactness gives
+the desired extension, whose other projection extends $y$.
+Interchanging the alphabets proves \eqref{B}.
+
+If $b_i\notin x$, then $U_i^k\notin x$. The universal witness
+construction gives a joint point over a future of a realisation
+of $x$ failing $K_k\to A_i^Y$. Pass to a future forcing $K_k$
+and missing $A_i^Y$. Its two theories give an offending edge out
+of an extension of $x$. If $d_j\in x$, then $V_j^k\in x$.
+The existential construction realises $K_k\land B_j^Y$ with
+$X$-theory \emph{exactly} $x$, so this edge starts at $x$ itself.
+In each case the target contains $E_k$. The remaining directions
+of \eqref{eq:delta} and the propagation clauses follow from $P$ on
+all edges. Hence $\delta$ holds throughout the positive levels,
+which gives $\Theta_r$ at the designated top point.
+\end{proof}
+
+\begin{corollary}\label{cor:eventual}
+For $L\in\{\IK,\IKF\}$ and any stock containing the modal subformulas
+of $F$,
+\[
+                  L\models F\quad\Longleftrightarrow\quad
+                         \exists r\ (E_r\ip F^\#).
+\]
+For the $\IK$ iteration $r=\md(F)$ suffices for validity and
+$h(\mathcal S)\le\max_{A\in\mathcal S}\md(A)$, with the empty
+maximum taken as zero. For the stock of $\bx^d\top$ we have
+$h(\mathcal S)=d$.
+\end{corollary}
+\begin{proof}
+Genuine truth sets interpret names so that $\delta$ holds everywhere
+on the relevant frames. For $\IKF$ use transitivity and \eqref{B}
+to see that a box passes to a successor, and transitivity for the
+diamond clause. Thus any successful round implies validity.
+
+For $\IK$ fix $B$ over the stock with $\md(B)\le r$.
+At every point forcing $\Theta_r$ the formulas $B$ and $B^\#$ agree. Induct on $B$, using persistence
+for implication and decreasing the budget at a modal step. This
+proves the query assertion. At the maximum stock depth all names are
+therefore genuine throughout the current upward cone. Since genuine
+interpretations satisfy every $E_k$, the same is true at the point
+for any IPL formula $E_k$ in the names so interpreted. Apply
+Theorem~\ref{th:unroll} with the named query $E_{r+1}$ to get the
+plateau. For sharpness take the stock of $\bx^d\top$ and fix $k<d$.
+On a chain of $k+1$ points, with identity preorder and only
+consecutive modal edges, set the name for $\bx^j\top$ true exactly
+when at least $j$ edges remain. At each nonterminal point all
+definitions hold, so the root forces $\Theta_k$. It misses the name
+for $\bx^{k+1}\top$, which follows at round $k+1$ by the query
+assertion. Thus every step before $d$ is strict.
+
+For $\IKF$ suppose all rounds fail. For each $r$ the theorem
+gives a point satisfying $\Theta_r$ and failing $F^\#$. Since
+$\Theta_r$ entails all earlier unrollings, signed compactness
+gives a single point satisfying them all and still failing $F^\#$.
+The property of forcing every $\Theta_r$ is inherited by futures
+and by modal successors, the latter by the defining recurrence.
+Consequently $\delta$ holds throughout the generated part.
+
+Replace $R$ by its nonempty transitive closure. The two lifts
+iterate. Along any nonempty path from a point with $b_i$, the
+name passes along the path and its last target has $A_i^\#$.
+A path ending at a point with $B_j^\#$ passes $d_j$ back to its
+start. Old witnesses to true diamonds and missing boxes survive,
+and the operands are propositional over the names. The equivalences
+\eqref{eq:delta} therefore still hold on the generated part.
+Induction on subformulas gives a genuine $\IKF$ counterexample.
+\end{proof}
+
+\begin{theorem}\label{th:roundhard}
+For either iteration $\Round_L(-,r)$ is polynomial-time
+interreducible with $\Val_r(\IK)$, uniformly in unary $r$.
+The same pair of maps works for both polarities and every common
+restriction on the budget. The test is $\PS$-complete at zero,
+$r$-$\ES$-complete at each fixed
+$r\ge1$ and, for unary input budgets, $\PTower$-complete under
+polynomial-time reductions and $\Tower$-complete under elementary
+reductions. The corresponding results hold for failure of the test
+and nonvalidity.
+\end{theorem}
+\begin{proof}
+One direction is Theorem~\ref{th:unroll}. For $\IK$ the other
+direction follows from Corollary~\ref{cor:eventual}. For the
+$\IKF$ iteration send $A$ of depth at most $r$ to $\rho_0(A)$
+of Lemma~\ref{lem:guards}, with the same budget. If $A$ is
+$\IK$-valid, so is $\rho_0(A)$ and its atomisation follows under
+$\Theta_r$ by the same depth induction. Conversely success implies
+$\IKF$-validity of $\rho_0(A)$, hence $\IK$-validity of $A$.
+The transformations work uniformly on pairs. In the direction
+from a round test, emit the nested form of $\Theta_r$ and number
+letters by a dictionary of the original strings and the modal
+subtrees. In the reverse direction check $\md(A)\le r$ before
+emitting the guarded or unchanged query. The budget field is copied
+in both directions. Each scan, substring comparison and renaming
+has polynomial cost, and invalid input can be mapped to the empty
+word. Hence the same reductions work with any common restriction
+on budgets, for both polarities. With the budget in unary, discard
+the prefix after unrolling and apply the unrestricted $\IK$ algorithm.
+For the reverse reduction prefix the query obtained from $A$ by the
+budget $r=\md(A)$. The unrestricted problems are therefore
+polynomial-time interreducible, and both tower classifications
+follow from Theorem~\ref{th:main}.
+\end{proof}
+
+
+\subsection{A depth-two reduction preserving every round}
+For the transitive iteration one can strengthen Lemma~\ref{lem:global}.
+The input to a round test can have depth two even if its budget is
+arbitrarily large.
+
+\begin{proposition}\label{prop:flatten}
+For the $\IKF$ iteration, introduce fresh ordinary letters $p_i,q_j$.
+Write $C^*$ for $C$ with each outermost $\bx A_i,\di B_j$ replaced
+by $\bx p_i,\di q_j$, respectively. Define
+\[
+ H=\bigwedge_i(p_i\leftrightarrow A_i^*)\land
+   \bigwedge_j(q_j\leftrightarrow B_j^*),\qquad F'=\bx H\to F^* .
+\]
+Read the two blocks of equations in $H$ as a single list with
+terminal conjunction unit $\top$. Take the new stock to be $\{\bx p_i:i\}\cup\{\di q_j:j\}\cup\{\bx H\}$. Then for
+every $r$ the old test on $F$ and the new test on $F'$ agree.
+The translation has polynomial time and linear symbol size in the
+query and the list of atomised matrices. If the old stock is that
+of $F$, the new one is that of $F'$.
+\end{proposition}
+\begin{proof}
+Identify the old names with those of $\bx p_i,\di q_j$, and call
+the name of $\bx H$ by $z$. Suppose an old test fails. Use the
+layered model of Theorem~\ref{th:unroll}. Interpret $p_i,q_j$
+by the persistent truth sets of $A_i^\#,B_j^\#$ at every layer,
+and put $z$ everywhere. Then $H^\#$ in the new alphabet holds
+throughout. The new $\delta$ holds at all positive levels, and
+$z\to F^\#$ fails at the old witness.
+
+Conversely take a layered witness for the new failure and move
+within its top layer to a point forcing $z$ and failing $F^\#$.
+At every positive layer reached from that point, $z$ propagates
+to successors and imposes $H^\#$ there, including at layer zero.
+This remains true on taking any intuitionistic futures. Hence at
+every reached point of positive budget, including the starting point,
+all successors of all futures interpret $p_i,q_j$ by the old matrices.
+The new $\delta$ implies the old $\delta$ there. This gives the old
+failure by Theorem~\ref{th:unroll}, also for $r=0$ when no conditions
+are needed.
+
+Each original modal occurrence is either outermost in $F$ or
+outermost in the operand of its nearest enclosing modality. Thus
+all the required new modal subformulas occur. Replacing inner
+modalities cuts the syntax tree into pieces, and only one piece
+per distinct modal head is needed. More explicitly, collapse
+each maximal modal subterm to its two-symbol proxy in the outer
+formula and in each selected matrix. Each nonmodal symbol belongs
+to at most one retained piece. Each modal occurrence costs at most
+two proxy symbols. The two copies of a matrix in its equivalence
+and the joining conjunction then give the bound $N=10|F|+5$ for
+the output when the stock is that of $F$. Indeed the total size
+of all pruned pieces before duplicating matrices is at most
+$2|F|$, and each equation with its conjunction costs six more
+symbols beyond twice its matrix. Numbering by first occurrence
+gives at most $(2\lfloor\log_2N\rfloor+6)N$ bits. The new name
+for $\bx H$ is distinct from the proxies, since $H$ is a conjunction
+terminated by $\top$, never a single letter. The size of the
+duplicate-free modal stock therefore increases by exactly one.
+Repeated scans comparing subtrees and numbering the output implement
+this single translation in polynomial time independently of $r$.
+\end{proof}
+
+\begin{corollary}\label{cor:boundcutoff}
+The complexity statements of Theorem~\ref{th:roundhard} for $\IKF$
+hold even with queries of depth at most two. If all $\IKF$-valid
+formulas of depth at most two and length $n$ in symbols succeed by
+some common elementary budget $e(n)$, then $\Val(\IKF)$ is
+$\Tower$-complete under elementary reductions.
+\end{corollary}
+\begin{proof}
+Compose the reduction to the transitive test with
+Proposition~\ref{prop:flatten}. In the other direction check the
+depth restriction before unrolling. Both maps retain the budget
+on well-formed instances, independently of the polarity. For the
+second claim first reduce an arbitrary formula to depth two by the
+global definitions of Lemma~\ref{lem:global}. A fixed-height
+tower over a monotone polynomial in the input length dominates
+$e$ evaluated at the translated size. Success persists at larger
+budgets. Print this majorant in unary. The hypothesis and
+Corollary~\ref{cor:eventual} give equivalence with the resulting
+test, to which Theorem~\ref{th:roundhard} applies. Elementary
+preprocessing preserves $\Tower$, and Theorem~\ref{th:transitive}
+supplies hardness.
+\end{proof}
+
+\section{The Lean mechanisation}\label{sec:lean}
+
+The accompanying development uses Lean~4.19.0~\cite{Lean} and its
+standard library. The single import \texttt{IK} covers this paper
+including all three appendices. The package has no external Lean
+dependencies. The complexity
+classifications of Theorems~\ref{th:main}, \ref{th:transitive}
+and~\ref{th:roundhard} have no implementation or interpolation
+hypotheses. Names beginning with \texttt{Audit} in this section
+are absolute. Other names are relative to the namespace \texttt{IK}
+unless a module is specified. Adjacent declarations in a single
+table entry share the same namespace.
+
+\begin{table}[htbp]
+\caption{Entry points for checking the statements of the paper.}
+\label{tab:lean}
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Lean declaration\\
+\midrule
+Theorem~\ref{th:main}, both polarities and heights & \texttt{Paper.main\_both}\\
+Theorem~\ref{th:sizes}, all bounds & \texttt{Paper.quantitative}\\
+Theorem~\ref{th:sizes}, countermodel bound & \texttt{Shared.models}\\
+Theorem~\ref{th:sizes}, every refuting cone & \texttt{AuditWidth.sharp\_binary\_cone}\\
+Theorem~\ref{th:transitive}, complexity & \texttt{Paper.transitive\_both}\\
+Theorem~\ref{th:transitive}, depth-two width & \texttt{Main.binary\_width}\\
+Lemma~\ref{lem:game}, fixed and unary rank & \texttt{Paper.boards\_both}\\
+Game equivalence, finite model and width & \texttt{Paper.square}\\
+Theorem~\ref{th:unroll}, unrolling & \texttt{Established.unrolling}\\
+Theorem~\ref{th:unroll}, layered witness to failure & \texttt{failure\_layers} in \texttt{IK.RoundLayers}\\
+Corollary~\ref{cor:eventual}, query criterion & \texttt{AuditStocks.validity}\\
+Corollary~\ref{cor:eventual}, plateau and sharpness & \texttt{AuditStocks.ik\_plateau}, \texttt{sharp\_plateau}\\
+Theorem~\ref{th:roundhard}, including uniformity & \texttt{Paper.budgets\_both}\\
+Proposition~\ref{prop:flatten}, translation and equivalence & \texttt{Round.Distinct.program}, \texttt{preserved}\\
+Corollary~\ref{cor:boundcutoff}, conditional upper bound & \texttt{Complexity.ceiling}\\
+Appendix~\ref{app:upper}, signed interpolation & \texttt{Polarity.lyndon}\\
+Theorem~\ref{th:plateau}, both lifting hypotheses & \texttt{AuditStocks.both\_plateaus}\\
+Theorem~\ref{th:few}, all three families & \texttt{AuditStocks.three\_families}\\
+Theorem~\ref{th:exact}, exact first success & \texttt{Exact.family}, \texttt{binary\_rounds}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Which problems are formalised?}
+A formula \texttt{F} is parameterised by its type of letters. This
+allows the intermediate constructions to distinguish public letters,
+private flags and successive copies by their constructors.
+\texttt{Valid} quantifies over models and points satisfying the frame
+conditions of Section~\ref{sec:prelim}. The formal definition permits
+an empty carrier, which contributes no pointed counterexamples.
+The equivalence with a separate definition of forcing on nonempty
+frames is \texttt{AuditClaims.valid}. The final languages use
+natural-number letters and \texttt{Resource.Input.bits}. For example,
+the type of the main classification, with namespaces opened, is
+\begin{verbatim}
+theorem main_both (v : Bool) :
+    (forall d, SpaceComplete d (Input.Fragment v d)) /\
+    TowerComplete (Input.Language v) /\
+    PolyTowerComplete (Input.Language v)
+\end{verbatim}
+Here \texttt{true} selects validity, \texttt{false} nonvalidity.
+The depth parameter is an upper bound. A round query is the
+unary budget, a zero delimiter and the binary formula. In
+\texttt{Paper.budgets\_both} a Boolean selects the iteration, with
+\texttt{true} for $\IKF$. The result covers unrestricted queries and
+the version restricting the transitive iteration to depth at most
+two. In \texttt{AuditClaims.UniformPair} the two transducers are
+quantified before both the polarity and the predicate on budgets.
+In particular, neither transducer has access to that predicate.
+
+\subsection{Machines and height parameters}
+The machine record in \texttt{Resource.Device} extends a format
+also used for alternating machines. Its deterministic execution
+always takes the same branch bit. In \texttt{AuditMachine.Control}
+there is no branch argument. The state and symbol types come with
+exhaustive finite lists. The theorem \texttt{AuditMachine.trace}
+identifies the original execution predicate with first halt,
+legality at the origin and a bound on every visited position in
+this deterministic presentation. Conversely every such control
+defines a device. In particular \texttt{AuditMachine.spaceClass}
+and \texttt{AuditMachine.reduces} give equivalences for the fixed
+space classes and for total many-one reductions, including the
+blank suffix of the output.
+
+The arithmetic of \eqref{eq:towercompare} is proved in the module
+\texttt{IK.AuditHeight}. The theorems
+\texttt{AuditHeight.towerTime\_effective} and
+\texttt{AuditHeight.elementaryReduction\_iff} give the corresponding
+classes using $F_3$ and fixed iterates of $F_2$.
+The formulation of Theorem~\ref{th:main} using the deterministic
+control and nonempty frames is split between
+\texttt{AuditClaims.ik} and \texttt{AuditPolynomial.ik}.
+
+The definition \texttt{Resource.PolyTowerTime} uses the height
+$(n+2)^k$. Its equivalent polynomial formulation is
+\texttt{Resource.polyTowerTime\_height}. For $\PTower$ we work
+in the namespace \texttt{AuditPolynomial}.
+The lemma \texttt{short\_tower} builds the unary padding with a
+polynomial bound on the number of exponentiations. In
+\texttt{pre\_small} the construction runs after a polynomial-time
+translation. For hardness, \texttt{fast} specialises
+\texttt{Resource.Device.uniform} at outer index zero. This is the
+$j=0$ case of Lemma~\ref{lem:game}, so the rank written in unary
+is polynomial and the resulting map runs in polynomial time.
+
+\subsection{The indexed machines}
+Theorem~\ref{th:sizes} is collected in \texttt{Paper.quantitative}.
+The input in \texttt{IndexedZero.input} represents the shared stock
+on both machines. For the time bound, \texttt{Indexed.timedAnswer}
+reads the depth at the root and charges one transition for the
+dispatch. \texttt{IndexedZero.sharp} proves the bound for the
+depth-zero deletion machine. For space at every depth and for time
+at positive depth we use \texttt{Indexed.step}, the instruction table
+in \texttt{IK.IndexedProgram}. Its commands contain only addresses,
+counters, tags, lists, trees and continuations. The program has no
+access to the formula type or to the semantic predicate on forests.
+
+The proof follows Section~\ref{sub:indexed}.
+The lemma \texttt{Indexed.answer} proves correctness of the bounded
+forest recursion. The transition proofs for generation and verification
+are \texttt{Indexed.generate} and \texttt{Indexed.verify\_run}.
+The judgement \texttt{Indexed.Eval} bounds the height of a derivation
+of instructions. This height occurs only in the proof.
+\texttt{Indexed.Eval.runtime} relates it to the deterministic run of
+the stack interpreter. The invariant \texttt{Indexed.Store.Room}
+is preserved by each successor instruction in
+\texttt{Indexed.Store.preserve}. The theorem
+\texttt{Indexed.storage\_with\_input} bounds the size of every
+configuration up to the first halt. Finally \texttt{Indexed.sharp}
+gives one pair of constants before quantifying over the query or
+its alphabet. The earlier analysis in \texttt{Main.quantitative}
+concerns numerical annotations on the diagram procedures. The
+verification script checks that the proof of
+\texttt{Paper.quantitative} is independent of those annotations.
+
+\subsection{The binary languages}
+The class results use \texttt{Resource.Device}.
+The hardness quantifier ranges over all languages accepted within the
+specified machine bound. Reductions include the cost of obtaining
+the binary output.
+
+The proof of membership at fixed depth compiles the bounded search
+of Section~\ref{sub:binary} in \texttt{Arena.Program.fragment\_space}.
+The unrestricted proof \texttt{Matrix.binary\_time} uses finite
+certificates. For reductions, \texttt{Emit.printer} constructs the
+word for a board. Finite-control stack compilation and the tape
+simulation are proved in the development, including the cost of the
+output track. Thus the statements about tape machines are independent
+of translating the sharp indexed operation counts into tape steps.
+
+\subsection{How the constructions correspond}
+The reduction starts with the row construction. In
+\texttt{Machine.Midpoint.correct} a row fixes the midpoint before
+the challenge in the next row. This is the order of quantifiers
+used in \eqref{eq:midpoint}. At the level of formulas,
+\texttt{Play.extract} reads the replies from a refutation.
+The arithmetic needed to read two addresses from one play is
+isolated in \texttt{Carry.successor} and \texttt{Carry.wrap}.
+
+The principal theorem about the reduction is \texttt{Paper.square}.
+Its natural-number argument $k$ denotes paper depth $k+1$.
+For the very same output of \texttt{Rank.Board.emit} it proves
+the depth equality, the equivalence with a winning strategy, the
+bounded finite witness and the lower bound on every refuting cone.
+The game predicate takes the \emph{logarithm} of the side as argument,
+so the input to it is $\ex{k}(m)$ and the side is $\ex{k+1}(m)$.
+For instance, take $m=2$ and $k=1$. The play of
+Section~\ref{sub:qualification} describes a move from column $7$
+to column $8$ on a $16$ by $16$ board. The formula has depth two,
+and each refutation contains an antichain of $2^{256}$ points.
+
+In the one-coordinate recursion \texttt{Rank.addr} starts at rank
+zero, corresponding to $X_1$. A list of tests satisfies
+\texttt{Rank.Pure} when its templates have modal depth zero.
+The semantic predicate \texttt{Rank.All} quantifies over the
+external instances. The formula \texttt{Rank.compile} contains
+only the short tests. In the proof of \texttt{Rank.extraction} the
+induction over a list of words in \texttt{Rank.gatherAll} collects
+all required instances at a single future. This second induction
+is on the semantic side of the argument. Its list is never supplied
+to the printer. The converse under regularity is \texttt{Rank.realize}.
+The latter returns a bounded embedding of the input order, so that
+adding the next modal layer preserves the propositional facts needed
+by the previous one. The two-coordinate step is
+\texttt{Rank.simultaneous} in one direction and
+\texttt{Rank.Pair.realize\_pair} in the other.
+For convenience the formal model uses optional natural-number
+coordinates and can contain unused indices. The finite product in
+Section~\ref{sec:construction} retains just the relevant coordinates
+and visible bits. The finite-model bound is proved independently by
+profiles.
+
+For the width result, \texttt{Rank.query} with argument $k=d-1$
+gives the simpler formula \eqref{eq:carryfamily}. Before numbering
+the letters, \texttt{Rank.syntax\_bound} gives
+\[
+        \lvert A_{m,d}\rvert \le d\bigl(600000m+400000+40(d-1)\bigr)+2 .
+\]
+The lemma \texttt{Rank.harvest} supplies the location of every
+member of the antichain. In \texttt{AuditWidth.sharp\_binary\_cone}
+we pull the valuation back along the numbering while keeping the
+worlds and the order fixed. The resulting statement for binary
+formulas thus places all the points above the specified refuting
+point. This is precisely what \texttt{Rank.protected\_width}
+needs to keep the antichain on one level after guarding.
+The two-point example in Section~\ref{sec:count} is formalised in
+\texttt{AuditWidth.wide\_without\_cone}.
+
+The construction of uniform interpolants is formalised in
+\texttt{Uniform.pitts}. The theorem \texttt{AuditStocks.explicit\_stock}
+verifies the augmentation by tautologies simultaneously for all
+budgets and both iterations. The theorem
+\texttt{AuditStocks.permanent} proves that a plateau persists.
+For the conditional estimates of Appendix~\ref{app:upper},
+\texttt{Lifting.plateau} and \texttt{Lifting.no\_condition} are
+applied with the concrete interpolants, counting only distinct
+modal heads.
+
+The stock conditions of Section~\ref{sec:rounds} are
+\texttt{Stock.Closed} and \texttt{Stock.Scoped}. The first concerns
+the operands of the modal formulas in the stock, the second the
+query. For Appendix~\ref{app:upper} we prove the two instances of
+Lyndon interpolation in \texttt{Polarity.lyndon} directly from
+the semantics. Here is the argument behind the formalisation.
+In Lean a realised theory records the entire truth set at a model
+point. Pair a realised theory $x$ on $X$ with a realised theory $y$ on
+$X,Y$ whenever
+\[
+             x^+\subseteq y^+,\qquad y^-\subseteq x^-,
+\]
+where the signs restrict both theories to the corresponding
+formulas in the $X$-names. If only the first inclusion holds,
+extend $x$ by the negative formulas of $y$, avoiding every positive
+formula absent from $y$. A finite obstruction would yield in $x$
+an implication from a conjunction of the former to a disjunction
+of the latter. This implication is positive and would belong to
+$y$, a contradiction. Signed compactness gives the extension.
+The other inclusion admits the dual construction.
+Consequently both projections lift extensions, so reading $X$ at
+$x$ and $Y$ at $y$ preserves propositional truth on the respective alphabets.
+
+For instance, let the IPL formula $D$ over $X$ entail $K_k\to A_i^Y$. If the
+positive consequences of $D$ did not entail this test, take $y$
+satisfying all of them and refuting the test. By compactness choose
+$x$ satisfying $D$ and omitting all positive formulas absent from
+$y$, and extend it as above. The paired model still refutes the
+test, since the box names pass from $x$ to $y$ and the diamond
+names from $y$ to $x$ in \eqref{eq:edge}. This contradicts the
+entailment. Compactness now gives a finite conjunction of positive
+consequences as interpolant. The argument for $K_k\land B_j^Y$
+is dual. The two constructions are \texttt{Polarity.positive}
+and \texttt{Polarity.negative}.
+
+For Theorem~\ref{th:exact}, \texttt{Exact.family} gives the validity,
+depth and size of the formula together with the threshold for its
+own stock. In particular, \texttt{Exact.binary\_rounds} gives failure
+at~16 and success at~17 when $n=2$.
+
+\texttt{Complexity.ceiling} has the explicit premise
+that a bound on successful depth-two tests exists with the growth
+condition of Corollary~\ref{cor:boundcutoff}. The mechanisation leaves
+that premise open.
+
+\subsection{Reproducing the checks}
+The \href{https://github.com/anupamdas/ik-complexity}{repository}
+contains the full development, including the appendices.
+With Git and Lean~4.19.0 (as specified in \texttt{lean-toolchain}), run
+\begin{verbatim}
+git clone https://github.com/anupamdas/ik-complexity.git
+cd ik-complexity
+lake clean
+bash verify.sh
+\end{verbatim}
+The script builds the full import graph, runs \texttt{Examples.lean}
+and then \texttt{Audit.lean}. The audit checks the logical
+dependencies and verifies that the proof of Theorem~\ref{th:sizes} uses both
+instruction tables and the storage bound.
+Finally \texttt{Replay.lean} rechecks
+all safe declarations added to a fresh \texttt{Std} environment,
+module by module with the Lean kernel. It compares the types and
+bodies with the original declarations and checks the reachable
+axioms, including those of private and generated theorems.
+After the build, run \texttt{lake env lean Check.lean}.
+The supplied \texttt{Check.lean} includes the following commands.
+\begin{verbatim}
+import IK
+#check IK.Paper.main_both
+#check IK.Paper.quantitative
+#print axioms IK.Paper.quantitative
+#check IK.Paper.budgets_both
+#check AuditWidth.sharp_binary_cone
+#print axioms IK.Paper.main_both
+#print axioms IK.Polarity.lyndon
+#print axioms IK.Exact.family
+\end{verbatim}
+The clean build and kernel replay found only the axioms
+\texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. No admitted proofs or additional axioms
+are required.
+
+\section{Consequences and further questions}\label{sec:end}
+
+The proofs identify different reasons for a large search space.
+In $\IK$ a short formula can require an independent commitment at
+every position in a word whose length is a tower. Even if every
+completed word is acceptable, distinct choices give incomparable
+points. In $\IKF$ a single box imposes definitions throughout the
+modally reachable part of a model. Bounding the syntax depth above one therefore gives no
+corresponding simplification of validity.
+
+Theorem~\ref{th:roundhard} separates the cost of a bounded test from
+the problem of finding a sufficient budget. Three questions remain.
+Is $\Val(\IKF)$ in $\Tower$? Is there an elementary bound on
+$r_{\mathcal S}(F)$ for valid formulas with their subformula stocks?
+Is there even a primitive recursive such bound? An affirmative answer
+to the second question answers the first by
+Corollary~\ref{cor:boundcutoff}. A primitive recursive bound suffices
+for a primitive recursive decision procedure, by \eqref{eq:treecount}
+and Theorem~\ref{th:unroll}. The reverse implications would require a
+separate argument about the efficiency of this iteration.
+
+The appendices quantify the second problem. Appendix~\ref{app:upper}
+gives conditions for a uniform plateau. Appendix~\ref{app:few}
+shows that even five modal subformulas can force exponentially many
+rounds, independently of the depth parameter. Appendix~\ref{app:exact}
+gives a doubly exponential exact count for a linear-size family.
+These statements refer to the $\IKF$ iteration throughout.
+
+
+\section*{Declaration on the use of artificial intelligence}
+ChatGPT (OpenAI) prepared this manuscript for Anupam Das in response
+to his research questions and directions. Its contributions include
+the mathematical constructions and proofs, the Lean development,
+the text, figures, bibliography and supplementary Python program.
+This revision follows the formalisation, in particular the carry
+construction of Sections~\ref{sec:extract}--\ref{sec:construction}.
+The scope of the kernel checks and the conventions connecting the
+formal statements with this paper are described in
+Section~\ref{sec:lean}. The mathematical interpretation of the
+definitions and the correspondence of the exposition with the formal
+proofs remain matters for independent review. The Python program
+concerns two examples in a separate finite presentation of
+Appendix~\ref{app:exact}.
+
+
+\appendix
+\section{Upper bounds on the first plateau}\label{app:upper}
+
+\subsection{Counting signed types}
+Call a formula in the names positive if all box names occur positively
+and all diamond names negatively. Call it negative for the reverse
+signs. A signed type records the truth values of all formulas of
+both sorts. The count below uses the fact that $U_i^k$ is equivalent
+to a positive formula and $V_j^k$ to a negative one.
+
+To see this, put $T=K_k\to A_i^Y$ and $T'=K_k\land B_j^Y$.
+In $K_k$ the only $X$-letters are modal names. By \eqref{eq:edge}
+the box names occur negatively and the diamond names positively.
+Thus $T$ reverses these signs and $T'$ preserves them. Apply
+Lyndon interpolation for $\IPL$~\cite{Kurahashi} to the two
+entailments given by \eqref{eq:adj}, obtaining
+\[
+ U_i^k\ip I,\qquad I\ip T,\qquad
+ T'\ip J,\qquad J\ip V_j^k .
+\]
+Each letter in an interpolant must occur with the same sign on
+both sides of the corresponding entailment. Hence $I$ and $J$ use
+only $X$-names, with $I$ positive and $J$ negative. Since neither
+contains a $Y$-letter, \eqref{eq:adj} gives $I\ip U_i^k$ and
+$V_j^k\ip J$, as required.
+
+\begin{proposition}\label{prop:types}
+Let $m$ be the number of names. Suppose that amongst all finite IPL
+models satisfying $E_k$ everywhere, the points forcing a name $c$
+realise at most $N_c$ signed types, for every $c$. Then
+\[
+ h(\mathcal S)\le k+\sum_i 2^{m-1+N_{b_i}}+\sum_j N_{d_j}.
+\]
+For at most two names, $h(\mathcal S)\le
+10\,|\{b_i\}|+4\,|\{d_j\}|\le20$ with arbitrary matrices.
+\end{proposition}
+\begin{proof}
+For each strict step from $E_r$ to $E_{r+1}$ with $r\ge k$, use
+the finite model property of IPL to obtain a finite rooted poset
+forcing $E_r$ and locally violating a new clause. For a box move to
+a maximal point still missing $b_i$ while retaining $U_i^r$. All
+strict futures force $b_i$. The other current bits and the set of
+strict-future signed types determine all signed formulas here by
+induction, including the local case of implication. For a diamond
+the point already forces $d_j$ and its type suffices. A record
+tagged by its head can never occur at a later strict step. For
+example the old $U_i^r$ is positive up to equivalence and would
+be true at the new point, where $b_i$ is again missing. This
+violates the clause already imposed by $E_{r+1}$. The negative
+formula for $V_j^r$ gives the same contradiction for a diamond.
+There are at most $2^{m-1}$ choices for the other bits at a box
+failure and $2^{N_{b_i}}$ choices for its set of strict-future
+types. This gives the sum.
+
+For $m\le2$, on any cone forcing one name substitute $\top$ for
+it. For the remaining box variable $x$ the positive and negative
+formulas reduce, respectively, to
+\[
+             \bot,x,\neg\neg x,\top \qquad\text{and}\qquad
+             \bot,\neg x,\top .
+\]
+For a diamond interchange the lists. Each list is a chain and the
+IPL negation identities give closure under implications with domain
+from the opposite list. There are four types, according as $x$,
+$\neg x$, $\neg\neg x$ without $x$, or neither negation holds.
+Denote them $T,Z,N,U$. At a maximal box failure with $x$ true,
+the set of strict-future types is empty or $\{T\}$. With $x$ false
+there are at most eight possibilities, since $N$ in this set requires
+$T$ and $U$ requires both $T,Z$ by finiteness. Thus ten records
+per box and four per diamond suffice. A missing variable can be
+padded by a constant.
+\end{proof}
+
+Order tuples of names by adding boxes and removing diamonds. More
+precisely, let $X\sqsubseteq Y$ abbreviate the conjunction of all
+$b_i^X\to b_i^Y$ and $d_j^Y\to d_j^X$. Use $X\simeq Y$ for agreement
+in both directions. For Boolean vectors this denotes the induced
+order, as distinct from intuitionistic extension of a point.
+
+\begin{corollary}\label{cor:terminal}
+Fix $k$. For each name $c$, suppose that in every finite cone forcing
+$E_k\land c$ there is a terminal point whose vector is above every
+vector of the cone under $\sqsubseteq$. The direction may instead be
+below for every such cone, separately for each $c$. In
+Proposition~\ref{prop:types} one can use $N_c=C_q$ where
+\[
+       q=2^m,\qquad C_0=0,\qquad C_{a+1}=2^m q\,2^{C_a}.
+\]
+This gives a primitive recursive bound in $m,k$.
+\end{corollary}
+\begin{proof}
+In the upper direction the negative theory of the root equals that
+of the indicated terminal point. One implication is persistence.
+For the other set all bits constantly to that terminal vector on
+the cone. Returning to the original valuation can only enlarge
+the truth sets of negative formulas by their signs. Applying the
+hypothesis to each subcone gives at most $q$ negative theories,
+ordered by inclusion along intuitionistic extension.
+
+Record current bits, the negative theory and the set of records
+at futures with strictly larger negative theory. There are at most
+$q$ recursive levels. These records determine positive formulas.
+For a positive implication whose negative antecedent holds here,
+test its consequent here by persistence. Otherwise only futures
+with a strictly larger negative theory can refute the implication.
+Induction proves the assertion, and the recurrence counts the
+records. Interchange signs in the lower direction.
+\end{proof}
+
+\subsection{Changing a target tuple}
+We next give a different sufficient condition which depends on
+the actual matrices. In this subsection $X,Y$ denote just tuples of
+modal names and $u$ denotes the ordinary target letters. Write
+$R_0(X,Y,u)$ for \eqref{eq:edge}, with $A_i(Y,u),B_j(Y,u)$ the
+atomised matrices. Define
+\[
+ L_i(X,Y)=\forall u\,(R_0\to A_i(Y,u)),\qquad
+ M_j(X,Y)=\exists u\,(R_0\land B_j(Y,u)).
+\]
+The adjunctions give $U_i^a=\forall Y(E_a(Y)\to L_i(X,Y))$ and
+$V_j^a=\exists Y(E_a(Y)\land M_j(X,Y))$. Also
+\begin{equation}\label{eq:mixed}
+ X\sqsubseteq Y\ip U_i^a(X)\to U_i^a(Y),\qquad
+ X\sqsubseteq Y\ip V_j^a(Y)\to V_j^a(X),
+\end{equation}
+since any edge from $Y$ can be used from $X$. We specify how
+parameters are handled in these equations. Let $x$ belong to a
+model $M$ for the retained letters. Then $x\V\forall u\,C$
+exactly when for every bounded order map $p:N\to M$, every $y$
+with $p(y)\ge x$ and every valuation of $u$ on $N$, we have
+$y\V C$ with the retained letters pulled back along $p$.
+Dually $x\V\exists u\,C$ exactly when there exist such $p,y$
+and a valuation with $p(y)=x$ and $y\V C$. These assertions follow from
+the witness construction in Section~\ref{sec:rounds} and the two
+implications of \eqref{eq:adj} obtained by taking the interpolant
+itself for $C$. All retained formulas pull back along a bounded
+map. Hence these tests commute with substitution in retained
+parameters when the substituted formulas avoid the eliminated
+letters. The tests for $L_i,M_j$ first eliminate the ordinary
+letters, so composing the bounded maps verifies the two successive
+eliminations above. In particular a witnessing valuation need
+not live on the original preorder.
+
+Partition the names into $D\ge1$ ordered nonempty groups, and let $S_a$
+be the first $a$ groups together. Write $Y=_{S_a}Y'$ for agreement
+there. Let $\lambda$ be inherited under $\sqsubseteq$, and let $\chi$
+be any IPL formula of the names. The following \emph{lifting condition}
+at $\ell$ is a finite list of IPL entailments. For $0\le a<D$, assume
+\begin{equation}\label{eq:hyp}
+\begin{gathered}
+ \lambda(X),\ E_\ell(X),\ E_\ell(Y),\ E_\ell(Y'),\
+ X\sqsubseteq Y,\ Y\sqsubseteq Y',\\
+ \chi(Y)\to(Y\simeq Y'),\qquad Y=_{S_a}Y'.
+\end{gathered}
+\end{equation}
+Under these assumptions require
+\begin{align}
+ L_i(X,Y')&\to L_i(X,Y) &&(b_i\in S_{a+1}),\nonumber\\
+ M_j(X,Y)&\to M_j(X,Y') &&(d_j\in S_{a+1}).
+                                                  \label{eq:lift}
+\end{align}
+
+\begin{lemma}\label{lem:restore}
+Suppose \eqref{eq:lift} holds under \eqref{eq:hyp}. Let $k\ge\ell$,
+$s=k+D$. If $E_k,\lambda,\chi\ip E_s$, then
+$E_s,\lambda\ip E_{s+1}$.
+\end{lemma}
+\begin{proof}
+For $0\le a<D$ construct tuples $F_a$ of formulas such that under
+$E_{k+a}(X),\lambda(X)$ the tuple $X'=F_a(X)$ satisfies
+\begin{equation}\label{eq:restore}
+ X\sqsubseteq X',\qquad \chi(X)\to(X\simeq X'),\qquad
+ E_s(X'),\qquad X=_{S_a}X'.
+\end{equation}
+Set $F_0(X)_{b_i}=\chi(X)\to b_i^X$ and
+$F_0(X)_{d_j}=\chi(X)\land d_j^X$. To verify a box clause in
+$E_s(F_0(X))$, assume $\chi(X)$ when proving its head. The tuples
+then agree and the hypothesis supplies $E_s(X)$. In a diamond clause
+the antecedent already supplies $\chi(X)$. This proves the base.
+
+Given $F_a$, put $Y'=F_a(Y)$, and use fresh ordinary letters $u'$.
+Define
+\begin{align*}
+ J&=(X\sqsubseteq Y)\land E_{k+a}(Y),&
+ W&=J\land R_0(X,Y',u'),\\
+ I_i&=\forall Y,u'\big(W\to(A_i(Y',u')\land b_i^{Y'})\big),\\
+ N_j&=\exists Y,u'\big(W\land(B_j(Y',u')\lor d_j^{Y'})\big).
+\end{align*}
+Here superscripts on a name select a component of a formula tuple.
+When $a+1<D$ set
+\[
+ F_{a+1}(X)_{b_i}=F_0(X)_{b_i}\land I_i,\qquad
+ F_{a+1}(X)_{d_j}=F_0(X)_{d_j}\lor N_j .
+\]
+Work under $\Gamma=E_{k+a+1}(X),\lambda(X)$. With $J$ we have
+$\lambda(Y)$, so \eqref{eq:restore} applies at $Y$ and we have all
+of \eqref{eq:hyp}. By the edge in $W$, $b_i^X$ implies $I_i$
+and $N_j$ implies $d_j^X$. Thus the new tuple lies between $X$
+and $F_0(X)$, giving order and agreement under $\chi$.
+
+For $a+1<D$ and a box in $S_{a+1}$ suppose $I_i$ and the old edge
+$R_0(X,Y,u)\land E_{k+a}(Y)$. This gives $J$, whence $I_i$
+yields $L_i(X,Y')$. By \eqref{eq:lift} obtain $L_i(X,Y)$ and
+therefore $A_i(Y,u)$. Eliminating $Y,u$ gives $U_i^{k+a}(X)$
+and hence $b_i^X$. For a diamond in $S_{a+1}$, the old edge and
+$B_j(Y,u)$ give $J,M_j(X,Y)$, hence $M_j(X,Y')$. Together with
+$J$ this yields $N_j$ by \eqref{eq:adj}. Hence $V_j^{k+a}(X)$
+implies $N_j$, so under $\Gamma$ also $d_j^X$ implies $N_j$.
+This proves agreement on the enlarged set.
+
+Write $X'=F_{a+1}(X)$. The adjunctions give
+$W\ip R_0(X',Y',u')$, and $\Gamma,W\ip E_s(Y')$.
+For $b<s$ the assumption $U_i^b(X')$ now gives $A_i(Y',u')$ and,
+by \eqref{eq:mixed}, $U_i^b(Y')$, hence $b_i^{Y'}$. Discharge
+$W$ and quantify to obtain $I_i$. The conjunct $F_0(X)_{b_i}$
+follows by assuming $\chi(X)$ as in the base. Dually $B_j(Y',u')$
+gives $V_j^b(X')$ under $W$, and $d_j^{Y'}$ gives $V_j^b(Y')$,
+hence $V_j^b(X')$. Eliminate the witness for $N_j$ and handle
+$F_0(X)_{d_j}$ as in the base. This proves $E_s(X')$.
+
+At $a=D-1$ we have $\Gamma=E_s(X),\lambda(X)$ and
+$J=(X\sqsubseteq Y)\land E_{s-1}(Y)$. Without building a further
+tuple, use $E_s(Y')$ and \eqref{eq:lift} for every head. Under
+$\Gamma,J$ this gives the chains
+\[
+ U_i^s(X)\ \vdash\ L_i(X,Y')\ \vdash\ L_i(X,Y),\qquad
+ M_j(X,Y)\ \vdash\ M_j(X,Y')\ \vdash\ V_j^s(X).
+\]
+Every old edge forces $X\sqsubseteq Y$. Using $K_{s-1}$ and
+eliminating its target variables gives $U_i^s\to U_i^{s-1}$
+and $V_j^{s-1}\to V_j^s$ under $\Gamma$. The clauses of $E_s$
+now give all those of $E_{s+1}$.
+\end{proof}
+
+
+\begin{theorem}\label{th:plateau}
+Let $m\ge1$. Suppose the lifting condition holds at $\ell$ with
+$\lambda=\top$ and $\chi(X)=\bigwedge_c(c^X\lor\neg c^X)$.
+Then $h(\mathcal S)\le\ell+mD$. With $\chi=\bot$ instead, the bound
+is $\ell+D$.
+\end{theorem}
+\begin{proof}
+The second statement follows immediately from Lemma~\ref{lem:restore}.
+For the first, at a point $x$ let $v$ be the constant Boolean
+vector whose true box names are exactly those true at $x$ and
+whose true diamond names are those true somewhere above $x$.
+Thus $v\sqsubseteq X$ on the cone. Put
+\[
+ \lambda_v(X)=\bigwedge_{v(b_i)=1} b_i^X\land
+              \bigwedge_{v(d_j)=0}\neg d_j^X .
+\]
+This holds at $x$ and is inherited under $\sqsubseteq$.
+Write $q(x)$ for the number of false boxes and true diamonds of
+$v$. If $x\V E_s$, then the constant vector $v$ satisfies $E_s$.
+Indeed a violated box clause there would give its antecedent at
+$x$ by \eqref{eq:mixed}, with its head missing. A violated diamond
+clause would make its consequent false throughout the cone even
+though the diamond holds somewhere. The value of an IPL formula
+under a constant assignment is independent of the preorder, so
+this calculation uses the Boolean valuation \emph{after}
+interpolation.
+
+We prove by induction on $n$ that for $q(x)\le n$ and
+$s\ge\ell+nD$, forcing $E_s$ at $x$ implies forcing $E_{s+1}$.
+For $n=0$ every box holds and every diamond is false throughout
+the cone, so all clauses hold. For the step from $n$ to $n+1$
+write $s=k+D$. We have $k\ge\ell+nD$. The lifting condition
+with $\lambda=\top$ remains available with the extra hypothesis
+$\lambda_v$. To apply Lemma~\ref{lem:restore} it suffices to show
+$E_k,\lambda_v,\chi\ip E_s$. At any point $z$ satisfying these
+premises all names are constant above $z$, with vector
+$w\sqsupseteq v$. If $w=v$ use the calculation for $E_s$ above.
+Otherwise $q(z)<q(x)$, and applying the induction hypothesis
+at $z$ successively from $k$ through $s-1$ yields $E_s$.
+This proves the induction step. Take $n=m$.
+\end{proof}
+
+\begin{corollary}\label{cor:stable}
+Let $D$ be the maximum modal depth in a nonempty stock.
+If each atomised box matrix is increasing in $\sqsubseteq$ or
+IPL-stable, and each atomised diamond matrix is decreasing or
+IPL-stable, then $h(\mathcal S)\le mD\le m^2$. If all have the
+indicated monotonicities, $h(\mathcal S)\le D$. For at most three
+boxes and no diamonds, with arbitrary matrices, $h(\mathcal S)\le
+20+D\le23$.
+\end{corollary}
+\begin{proof}
+Group the names by modal depth. Increasing means
+$Y\sqsubseteq Y'\ip C(Y,u)\to C(Y',u)$, decreasing reverses this
+implication, and stable means $\neg\neg C\ip C$.
+Under \eqref{eq:hyp}, matrices of heads in $S_{a+1}$ agree for
+fixed $u$, since only earlier groups occur. Thus it suffices for
+\eqref{eq:lift} that $R_0(X,Y,u)$ imply $R_0(X,Y',u)$. For monotone
+matrices this follows directly with $\chi=\bot$. With the decidability
+formula $\chi$ in Theorem~\ref{th:plateau}, IPL proves $\neg\neg\chi$.
+Consequently corresponding matrices have equivalent double negations.
+This suffices for stable matrices. Apply the theorem with $\ell=0$.
+
+For boxes alone take $\chi=\bigvee_i b_i$. Each source box
+true at a future implies $\chi(Y)$ there under the old edge.
+The two target tuples thus agree wherever a box imposes an
+obligation. This proves transfer of the edge, hence the lifting
+condition with arbitrary matrices. We show for every fixed
+box name $b$ among at most three that $E_{20},b\ip E_s$ for
+every $s$. This is precisely the remaining hypothesis of
+Lemma~\ref{lem:restore} for $k=20$ and $\lambda=\top$.
+
+First there is an $r\le20$ with $E_r,b\ip E_{r+1}$. Otherwise
+there are 21 strict steps witnessed on cones forcing $b$.
+The head selected at each maximal failure must be one of the
+other two box names. Replacing $b$ by $\top$ preserves
+every signed formula on the cone, so the ten records per head
+from Proposition~\ref{prop:types} still distinguish these steps.
+There are only twenty records.
+
+This local equality persists. Induct on $s$ to show
+$E_r,b\ip E_s$. In the successor step it suffices under $E_r,b$
+to derive $U_i^r$ from $U_i^s$ for every $i$, since the local
+equality provides $U_i^r\to b_i$. Any edge with target satisfying
+$E_r$ passes the true name $b$ to that target. The induction
+hypothesis gives $E_s$ there, so $U_i^s$ supplies the required
+matrix. Universal elimination and introduction are justified by
+the bounded-map tests above. This proves persistence without
+changing the stock. Finally $E_{20}$ entails $E_r$, as required.
+In both numerical bounds $D\le m$ because a formula of depth $D$
+contains a chain of $D$ distinct modal subformulas.
+\end{proof}
+
+
+
+\section{An exponential delay with few modal subformulas}\label{app:few}
+
+\begin{theorem}\label{th:few}
+For every $n\ge1$ there are $\IKF$-valid formulas of depth two
+and length $O(n)$ symbols whose first successful round for their
+own stock is exactly $2^n$. One may impose any one of the following
+restrictions.
+\begin{enumerate}
+\item Neither disjunction nor diamond occurs.
+\item There are exactly six distinct modal subformulas, all boxes.
+\item There are exactly five distinct modal subformulas, four boxes
+and one diamond.
+\end{enumerate}
+\end{theorem}
+
+\subsection{The history argument}
+Let $W=\{0,1\}^n$ and $N=2^n$. The key observation is that the
+iteration can remember a set of previously selected words. A single
+box will carry the information forward. Its matrix uses $2n$
+ordinary output letters $a_i^e$, for $1\le i\le n$ and $e=0,1$.
+A conjunction $G$ of gate definitions specifies these letters as
+tests of negative sign in the sense of Appendix~\ref{app:upper}.
+The only modal inputs to the gates are boxes or diamonds of atoms.
+Consequently if $G$ holds at both ends of \eqref{eq:edge}, the
+outputs transfer from target to source. Indeed, after unfolding
+the gates, positive tests transfer forwards and negative tests
+backwards, by simultaneous induction. Implication reverses the
+sign in its antecedent.
+
+Let $s_i^0=\neg s_i$, $s_i^1=s_i$. In case~(i) put $f=\bot$ and
+in the other two cases take $f$ fresh. Define
+\begin{align*}
+ D_\sigma&=\bigwedge_i a_i^{\sigma_i},&
+ A&=\bigwedge_{i,e}(s_i^e\to a_i^e),& C&=A\to f,\\
+ J_i&=(s_i\to t)\to((\neg s_i\to t)\to t).
+\end{align*}
+The formula is
+\[
+ H=G\land\bigwedge_i J_i\land(A\to\bx C)\land(C\to t)
+                                     \land(\bx t\to t),\qquad
+ F_n=(H\land\bx H)\to t .
+\]
+In IPL arguments modal expressions stand for their names.
+For $\sigma\in W$ let $P_\sigma=D_\sigma\to(\bx C\land C)$.
+For $T\subseteq W$ and $r+|T|\ge N$ we claim
+\begin{equation}\label{eq:history}
+     E_r,H,\bx H,\{P_\sigma:\sigma\in T\}\ip t.
+\end{equation}
+
+Induct on $r$. If a point satisfying the hypotheses misses $t$,
+then for every $i$ there is an extension still missing $t$ which
+forces $s_i$ or $\neg s_i$. Otherwise both $s_i\to t$ and
+$\neg s_i\to t$ hold, contradicting $J_i$. Iteration gives a
+point still missing $t$ with a complete pattern $\tau$. Throughout
+its cone $A$ is equivalent to $D_\tau$. If $\tau\in T$, then
+$P_\tau$ gives $A\to C$, hence $C$ by contraction and therefore $t$.
+This also settles the base case, since $T=W$ when $r=0$.
+
+Suppose $\tau\notin T$ and $r>0$. At the point with this pattern,
+the name $\bx t$ is missing, so $U_t^{r-1}$ fails by
+\eqref{eq:round}. By \eqref{eq:adj} there is a joint IPL valuation
+satisfying the source hypotheses and pattern, the edge formula,
+and $E_{r-1}(Y)$, with $t^Y$ false. Indeed, entailment of
+$K_{r-1}\to t^Y$ from the source hypotheses and pattern would
+give $U_t^{r-1}$. The target has $H$ and $\bx H$ by the source
+$\bx H$. To verify $P_\sigma$ at the target, take any extension
+forcing $D_\sigma$ there. Transfer it backwards through the gates.
+For $\sigma\in T$ use the old $P_\sigma$, and for $\sigma=\tau$
+use $A\to\bx C$, to get $\bx C$ at the source. The edge gives
+both $\bx C$ and $C$ at the target. Thus the induction hypothesis
+with $T\cup\{\tau\}$ contradicts the failure of $t^Y$.
+Taking $T=\varnothing$ proves success at $N$.
+
+\subsection{The address models}
+For failure at earlier rounds we need a rooted IPL poset whose
+root $o$ has incomparable immediate successors $w_\alpha$ for
+$\alpha\in W$, with any remaining points strictly above at least
+one such successor. The input names have the same valuations as
+their atomic operands. Require $a_i^e$ to fail at $o$ and to hold
+at $w_\alpha$ exactly when $\alpha_i=e$. In case~(i) we use no
+points above the addresses.
+
+For each nonempty history of distinct words, write $T$ for the
+set used and $\tau$ for its last word. On the common poset make
+$s_i$ constantly $\tau_i$ and put $f$ precisely at points strictly
+above the addresses. Put $t$ and the name $\bx t$ everywhere except
+at $o$, the name $\bx H$ everywhere, and $\bx C$ on the truth set
+of $f$ together with the addresses in $T$. Interpret the gate
+letters by their definitions. Among the addresses $A$ holds just
+at $w_\tau$. Thus $C$ fails precisely at $w_\tau$ and $o$.
+Each $J_i$ holds because $s_i$ is decided. The remaining conjuncts
+of $H$ hold by the assignments, so $F_n^\#$ fails at $o$.
+
+Appending an unused word gives a target valuation on the same
+poset. The edge formula holds everywhere since all previously
+used addresses now satisfy $C$ and retain $\bx C$, and the input
+valuations are unchanged. Any such extension witnesses a missing
+$\bx t$ or missing input box, and supplies the operand of a true
+input diamond. For a missing $\bx C$ at $w_\alpha$ append $\alpha$,
+and at $o$ append any unused word. By induction on $r$, all histories
+of length at most $N-r$ satisfy $E_r$ everywhere. In the step to
+$r+1$ both the original history and every extension by one unused
+word satisfy $E_r$. At a missing box the corresponding extension
+rules out $U_i^r$ by \eqref{eq:adj}, and at a true diamond it gives
+$V_j^r$. These arguments apply at every future, as required for
+the implications in \eqref{eq:round}. A one-word history now
+witnesses failure at every $r<N$.
+
+In (i) use a star and set
+\[
+               G=\bigwedge_{i,e}(a_i^e\leftrightarrow\neg\bx p_i^e).
+\]
+Give $p_i^e$ and its box name truth just at leaves with
+$\alpha_i\ne e$. The tests have the stated values. Each
+equivalence abbreviates two implications, as required.
+
+\subsection{A constant number of gates per bit}
+For (ii) and (iii) we construct one row for each bit. Each row
+has four points used in building the next row, called controls,
+and two points used to read the current bit, called signals.
+The distinction is essential because the signals of one row must
+remain inaccessible from all later rows.
+
+We first describe the finite top of the poset. Start with three
+points $u_0,u_1,u_2$. For both signs $s\in\{+,-\}$ construct
+tests $q_i^s$ which isolate $u_i$ among these points, and
+$\rho^s$ which holds just at their strict futures.
+
+In (ii) take the $u_i$ maximal. Give $x_i=\bx p_i$ and $p_i$
+truth only at $u_i$. Put
+\[
+ \rho^s=\bot,\qquad q_i^+=x_i,\qquad
+ q_i^-=\bigwedge_{j\ne i}\neg x_j .
+\]
+In (iii) put $p=\bx u$ and $q=\di v$. Take maxima $a,b$ and
+points $c,d,e$ whose only strict future is $b$. Give $(p,q)$
+the values $00,11,00,10,01$ at $a,b,c,d,e$ respectively and
+$00$ elsewhere. Give $u,v$ the values of $p,q$. The strict
+futures of $u_0,u_1,u_2$ are respectively $\{a,b\}$,
+$\{a,b,c\}$ and $\{a,b,d,e\}$. Define
+\begin{align*}
+ \rho^+&=\neg q\lor\neg\neg p,&
+ q_0^+&=\neg\neg q\to p,\\
+ q_1^+&=(\neg\neg p\to q)\to(p\lor\neg q),&
+ q_2^+&=(p\to q)\to \rho^+ .
+\end{align*}
+Swap $p,q$ for the negative tests. On this eight-point poset
+both $\rho$ tests hold exactly at $a,b,c,d,e$. The three positive
+tests hold on $\{a,b,d,u_0\}$, $\{a,b,c,d,u_1\}$ and
+$\{a,b,c,d,e,u_2\}$ respectively, by evaluation on the listed
+cones. For negative tests interchange $d,e$.
+
+Introduce four controls in row zero. Their immediate futures are
+the subsets $S_j=\{0,1,2\}\setminus\{j\}$ of the three points, for
+$j=0,1,2,3$, using indices to denote points. Thus $S_3$ is the
+whole triple. Put
+\begin{align*}
+ R_0^s&=\rho^s\lor\bigvee_{i<3}q_i^s,&
+ h_i^s&=q_i^{-s}\to\rho^s,\\
+ g_{0,j}^s&=\bigwedge_{i\notin S_j}h_i^s
+       \land\bigwedge_{i\in S_j}(h_i^{-s}\to R_0^s).
+\end{align*}
+Here the index $i$ ranges over $0,1,2$. On a control $R_0^s$
+fails and holds at every strict future. Indeed, the control sees
+at least two different $u_i$, so persistence excludes all $q_i^s$
+there. The test $h_i^s$ holds exactly when $u_i$ is inaccessible.
+The last implication therefore tests accessibility. This proves
+that $g_{0,j}^s$ selects exactly control $j$ on row zero.
+Set $g_{0,4}^s=g_{0,5}^s=g_{0,3}^s$.
+
+For $1\le k\le n$, index the six points of row $k$ by
+$j=0,\dots,5$, corresponding in order to the pairs
+\[
+                  (P_0,P_1,P_2,P_3,P_4,P_5)=(01,02,03,12,13,23).
+\]
+Point $j$ has as its immediate futures the two controls in $P_j$
+of row $k-1$. Points $0,\dots,3$ are the new controls and
+points $4,5$ are signals. Use
+\begin{align*}
+ R_k^s&=R_{k-1}^s\lor\bigvee_{i<6}g_{k-1,i}^s,\\
+ g_{k,j}^s&=\bigwedge_{i\in\{0,1,2,3\}\setminus P_j}
+                      (g_{k-1,i}^{-s}\to R_{k-1}^s).
+\end{align*}
+Inductively $R_k^s$ fails on row $k$ and holds at every strict
+future of a point in that row. In fact, none of the preceding
+selectors can hold on two distinct controls, and each control
+has its selector. The displayed implication at point $j'$ tests
+that the control $i$ is outside $P_{j'}$. This uses the induction
+hypothesis about strict futures and the failure of the antecedent
+at $j'$ itself. The pairs all have size two, so $g_{k,j}^s$
+holds on the row exactly at $j$.
+
+Place $w_\alpha$ below signal $4+(1-\alpha_k)$ of every row
+$1\le k\le n$. Put $o$ below all addresses and take the order
+generated by these prescriptions. Set
+\[
+              a_k^e\ \leftrightarrow\ (g_{k,4+e}^+\to R_k^-).
+\]
+When $\alpha_k\ne e$, the indicated signal witnesses failure.
+When $\alpha_k=e$, the antecedent fails at $w_\alpha$ by
+persistence to the other signal. Earlier rows satisfy $R_k^-$
+by the recurrence. Every path from a later signal up to row $k$
+meets a control there. Below or at that control the antecedent
+fails by persistence, and strictly above it the consequent holds.
+Thus the equivalence gives the required output at each address.
+Each output fails at $o$ since it fails at some address. Restrict
+now to the upward cone of $o$, discarding any unused controls.
+This leaves all IPL values in that cone unchanged and gives
+precisely the required rooted poset.
+
+Use fresh ordinary letters for $R_k^s,g_{k,j}^s$ and include their
+defining equivalences and the output equivalences in $G$. Within
+row zero expand the fixed finite tests. All output expressions have
+negative sign after unfolding. Only a constant number of symbols
+is added per row, even in tree syntax, because each recurrence
+refers to the preceding gate letters. Apart from the input names
+the modal subformulas are exactly $\bx C,\bx t,\bx H$. In
+particular $C$ is propositional and $\bx H$ has depth two.
+The three constructions have size $O(n)$ in symbols and
+$O(n\log(n+1))$ in bits. This proves Theorem~\ref{th:few}.\qed
+
+In particular no function of the number of distinct modal subformulas
+and the modal depth alone bounds the first successful round.
+
+
+\section{An exact doubly exponential round count}\label{app:exact}
+
+\begin{theorem}\label{th:exact}
+For every $n\ge1$ there is an $\IKF$-valid formula $\Psi_n$ of
+depth two with $O(n)$ symbols and $O(n)$ distinct modal
+subformulas such that, for its own stock,
+\[
+                  r_{\mathcal S}(\Psi_n)=2^{2^n}+n-1 .
+\]
+\end{theorem}
+
+Put $L=2^n$ and $N=2^L$. A machine step describes two consecutive
+$L$-bit numbers. Their $L$ positions have $n$-bit addresses.
+An address check needs $n$ modal edges. With $n+k$ levels
+available we can check $k+1$ successive increments, including
+the increment at the starting point. The lower bound will show
+that the extra $n$ levels really are needed.
+
+\subsection{The formula}
+Use the letters $\Sigma=\{00,01,10,11\}$, with $b_1,b_2$ denoting
+the old and new bit of $b\in\Sigma$. Both numbers and addresses
+are read least significant bit first. Let
+\[
+ J=\bigl(\{10\}\times\{10,01\}\bigr)
+     \cup\bigl((\Sigma\setminus\{10\})\times\{00,11\}\bigr).
+\]
+A nonempty sequence encodes a nonwrapping increment if and only
+if it starts in $\{10,01\}$, its adjacent pairs belong to $J$,
+and its last letter differs from $10$. Indeed, a carry enters
+the first position and is propagated exactly at $10$. The word
+therefore consists of a possibly empty run of $10$, one $01$,
+and unchanged bits.
+
+Set $\Psi_n=(M\land G\land\bx G)\to t$. We specify the conjunction
+$G$. A requirement $D$ under $C$ means the conjunct $C\to D$.
+Use all instances over $h,v\in\{0,1\}$ and the displayed index
+ranges. Positions within an address are numbered from $1$ to $n$.
+
+\smallskip\noindent
+\emph{Transitions.}
+$M$ marks a machine point, $A$ activation, $t$ escape, and
+$H_0,H_1$ the phases. Write $W=(A\to t)\to t$.
+Under $M$ require $H_0\lor H_1$, $(H_0\land H_1)\to t$ and $W$.
+Under $M\land A$ require
+\begin{equation}\label{eq:machine}
+ \di(M\land W),\qquad \di(M\land t)\to t,\qquad
+ H_h\land\di(M\land H_h)\to t .
+\end{equation}
+
+\smallskip\noindent
+\emph{Addresses and samples.}
+Use flags $m_i^v$ for a sampled address and $g_i^v$ for a chosen
+address. Require $p\to\bx p$ for each such flag and for the
+complete-sample flag $m_f$. Forbid opposite values of the same
+bit by an implication to $\bot$. Flags $z_I,z_O$ disable the
+incoming and outgoing tests respectively. Use fresh $L_j,f_j$
+where not defined by $L_0=A$, $f_0=t$, $f_n=z_O$.
+Under $M$ require $L_n\to m_f$ and
+\begin{equation}\label{eq:ma}
+ L_j\to\big(((L_{j+1}\land m_{j+1}^v)\to f_{j+1})\to f_j\big)
+                         \qquad(0\le j<n).
+\end{equation}
+Under $M\land m_f$ require $\bigvee_{b\in\Sigma}V_b$ and
+$V_b\land V_c\to(z_I\land z_O)$ for $b\ne c$.
+Under $M\land A\land m_f$ require
+\begin{equation}\label{eq:passing}
+ \di(M\land z_I)\to z_O,\qquad
+ V_b\land\di(M\land V_c)\to z_O\quad(b_2\ne c_1).
+\end{equation}
+
+\smallskip\noindent
+\emph{Address selection.}
+Write $Q_{h,j,v}=\di(D_j^h\land g_j^v)$ for fresh tags $D_j^h$.
+Include
+\begin{align}
+ M\land H_h&\to(t\lor(Q_{h,1,0}\land Q_{h,1,1})),\nonumber\\
+ D_j^h&\to Q_{h,j+1,0}\land Q_{h,j+1,1}
+                                   &&(1\le j<n).\label{eq:gpath}
+\end{align}
+Under $D_n^h$ require $\bigvee_{(b,c)\in J}R_{b,c}$.
+Under the additional guard $\bigwedge_i g_i^0$ require that
+disjunction restricted to $b\in\{10,01\}$, and under
+$\bigwedge_i g_i^1$ require it restricted to $b\ne10$.
+The selected pair need not be unique.
+
+\smallskip\noindent
+\emph{Readout.}
+Let $T_i(b)=g_i^{b_1}\land m_i^{b_2}$ and set
+\[
+ X_i=T_i(10)\lor T_i(01),\qquad
+ Y_i=T_i(00)\lor T_i(11),\qquad
+ Z_i=\bigvee_{b\ne10}T_i(b).
+\]
+Define
+\begin{align*}
+ \eqtest&=\bigwedge_i Y_i,\\
+ \nexttest&= X_1\land Z_n\land\bigwedge_{1\le i<n}
+ \big((T_i(10)\land X_{i+1})\lor(Z_i\land Y_{i+1})\big).
+\end{align*}
+These tests express $m=g$ and $m=g+1$ without wrap. Each requires
+all $g$ and $m$ bits. For $u\in\{I,O\}$ and $(b,c)\in J$, under
+$M\land H_h\land m_f$ require
+\begin{align}
+ \di(D_n^h\land R_{b,c}\land\eqtest)&\to(z_u\lor V_b),\nonumber\\
+ \di(D_n^h\land R_{b,c}\land\nexttest)&\to(z_u\lor V_c).
+                                                     \label{eq:readout}
+\end{align}
+This completes $G$. Its modal operands are propositional. Each
+long comparison occurs a constant number of times, so the length
+is $O(n)$ symbols and $O(n\log(n+1))$ bits.
+
+\subsection{Why round \texorpdfstring{$N+n-1$}{N+n-1} succeeds}
+Suppose it fails. By Theorem~\ref{th:unroll} take a layered
+witness and a top-layer point satisfying $M,G^\#$ and the name
+of $\bx G$ but missing $t$. Read modal expressions as names.
+Along any edge out of a positive layer the clauses of
+\eqref{eq:edge} carry $G^\#$ and the name of $\bx G$ forwards.
+They pass a diamond name backwards whenever either the operand
+or that name holds at the target. Thus, along a nonempty path,
+flags travel forwards and an operand at the end yields its
+diamond name at the start. The same holds after lifting the
+path from any intuitionistic extension of its starting point
+by successive applications of \eqref{F}.
+
+\begin{lemma}\label{lem:increment}
+At a machine point $y$ as above with at least $n$ levels left,
+the samples in its cone which force $m_f$, specify all address
+bits and miss at least one of $z_I,z_O$ agree at each address
+on the unique letter of a single nonwrapping increment.
+Moreover, there is a common activation $x\ge y$ missing $t$
+above which every address has such a sample missing $z_O$.
+\end{lemma}
+\begin{proof}
+Fix the phase $h$ at $y$. For each address $\alpha$ follow the
+$n$ witnessed diamonds in \eqref{eq:gpath} choosing its $g$ bits.
+Each chosen bit passes to the next point. At the end choose an
+allowed pair $(b_\alpha,c_\alpha)\in J$ respecting the applicable
+endpoint condition. This is possible even at level zero, since
+$G^\#$ passes there.
+
+From any of the stated samples at $\alpha$, lift this entire path.
+The $m$ flags pass along the path. The selected tag, pair and $g$
+bits persist at the new endpoint. Thus the equality operand of
+\eqref{eq:readout} holds there. Pass its diamond name back to
+the sample. The missing escape flag forces $V_{b_\alpha}$ and
+precludes any other letter. For a sample at $\alpha+1$ in range
+use $\nexttest$ to obtain $V_{c_\alpha}$.
+
+Since $W$ holds and $t$ fails, some $x\ge y$ forces $A$ and
+misses $t$. From this same $x$ use \eqref{eq:ma} for each desired
+address. At stage $j$ the presence of $L_j$ and absence of $f_j$
+give an extension with $L_{j+1}$ and the requested bit but
+without $f_{j+1}$. At the end $m_f$ holds and $z_O$ fails.
+Every address is therefore represented and uniqueness gives
+$c_\alpha=b_{\alpha+1}$ at each nonfinal position. The endpoints
+and $J$ give a nonwrapping increment.
+\end{proof}
+
+At $x$ take the edge of \eqref{eq:machine} to a point $y'$ with
+$M,W$. Its phase is opposite and $t$ fails there by the other
+transition clauses. Lift this edge by \eqref{F} from each outgoing
+sample above $x$. The resulting samples above $y'$ carry the
+same addresses and $m_f$. By \eqref{eq:passing}, $z_I$ fails there
+and the new first bit equals the old second bit. Whenever $y'$
+still has at least $n$ levels left, its increment therefore starts
+at the preceding result. If the starting increment is $j\mapsto j+1$
+and there are $n+k$ levels left, induction on $k$ now gives
+$j+k+1<N$. Taking $k=N-1$ is impossible.
+
+\subsection{Witnesses at a shorter budget}
+For the converse we use the following consequence of unrolling.
+\begin{lemma}[Budgets]\label{lem:budget}
+Give a preorder persistent valuations of ordinary letters and
+names and a budget $b(x)\in\mathbb N\cup\{\infty\}$ constant
+on comparable points. Suppose a relation satisfies the pointwise
+conditions \eqref{eq:edge}. Retain an edge $xRy$ if
+$b(x)>0$ and $b(y)\ge b(x)-1$, with $\infty-1=\infty$.
+Suppose the retained edges have both lifts. At positive budgets
+require a retained witness for each true diamond name and a
+retained edge out of a future refuting the operand of each
+missing box name. Then every point of budget at least $r$ forces
+$E_r$.
+\end{lemma}
+\begin{proof}
+With the retained edges, $\delta$ holds throughout the positive
+budgets. The pointwise conditions give its universal directions
+at every future and the witnesses supply the converse directions.
+Induction gives $\Theta_r$ at budget at least $r$. The first
+implication used in Theorem~\ref{th:unroll} gives $E_r$ there.
+\end{proof}
+
+Set $B=N+n-2$. We specify generating edges, assign the names
+using those edges, and prove that the assignments satisfy the
+edge conditions even after taking transitive closure. The essential
+case occurs when fewer than $n$ levels remain. Some diamond names
+then require shortcuts to later indices. Each such shortcut
+permanently omits one chosen bit, disabling both readout tests.
+
+\smallskip\noindent
+\emph{Machine components.}
+For $0\le i\le B$ the component $C_i$ has budget $r=B-i$,
+phase $h_i=i\bmod 2$ and stored pair
+\[
+             (\min(i,N-1),\min(i+1,N-1)).
+\]
+For $r\ge n$ this is a genuine increment. For $r<n$ both entries
+equal $N-1$. Write $\lambda_i(\alpha)\in\Sigma$ for the letter
+of the stored pair at address $\alpha$.
+
+A position consists of a mode $I,O,S$ (incoming, outgoing, spent)
+and a binary prefix $\sigma$ of length at most $n$. Order the
+empty positions by $I_\varnothing<O_\varnothing<S_\varnothing$,
+and in each mode extend prefixes, taking the order generated by
+these comparisons. Nonempty prefixes cannot change mode under
+extension. The valuations are as follows.
+\begin{itemize}
+\item $M$ and $H_{h_i}$ hold throughout. In mode $S$ both phases
+hold. The active modes are $O,S$ and $t$ holds in mode $S$ and at
+all nonempty prefixes.
+\item Put $z_I$ in modes $O,S$, and $z_O$ in mode $S$ and at
+nonempty incoming prefixes. For $1\le j\le n$, $L_j$ holds in
+mode $O$ at lengths at least $j$. For $1\le j<n$, $f_j$ holds
+in mode $S$ and at lengths strictly greater than $j$ in any mode.
+\item The prefix supplies the $m$ bits and $m_f$ holds at length
+$n$. At a complete prefix $\alpha$ put $V_{\lambda_i(\alpha)}$.
+In mode $S$ put all $V$ letters at every length.
+\end{itemize}
+All unspecified ordinary letters are false. The valuations persist.
+
+For $i<B$ use the generators of Figure~\ref{fig:machine} to the next machine
+component, preserving the prefix, including the empty prefix.
+A prime indicates the next component.
+\begin{equation}\label{eq:machineedges}
+ O_\sigma R I'_\sigma,\qquad
+ S_\sigma R I'_\sigma,\qquad S_\sigma R O'_\sigma,\qquad
+ S_\sigma R S'_\sigma .
+\end{equation}
+In every component include $S_\sigma R S_\sigma$ at each spent
+position. For a source extension retain the target mode and copy
+the extended prefix. For a target extension retain the source
+mode whenever possible. A change at the target from $I$ to
+$O$ or $S$ can only start at an empty prefix, so an outgoing
+source may then move to mode $S$. This proves both lifts.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\k/\a/\side in {0/0/{i}/left,3/1/{i+1}/right}{
+ \node at (\x,3.05) {$C_{\a}$};
+ \node at (\x+6,3.05) {$C_{\a}$};
+ \foreach \y/\p in {0/I,1.10/O,2.20/S}{
+  \node[point,label=\side:{$\p_{\varnothing}$}] (A\p\k) at (\x,\y) {};
+  \node[point,label=\side:{$\p_{\sigma}$}] (B\p\k) at (\x+6,\y) {};
+ }
+ \draw[ord] (AI\k)--(AO\k);\draw[ord] (AO\k)--(AS\k);
+}
+\foreach \k in {A,B}{
+ \draw[rel] (\k O0)--(\k I1);
+ \draw[rel] (\k S0)--(\k I1);
+ \draw[rel] (\k S0)--(\k O1);
+ \draw[rel] (\k S0)--(\k S1);
+ \foreach \j in {0,1}{
+ \draw[rel] (\k S\j) .. controls +(-.42,.61) and +(.42,.61) .. (\k S\j);
+ }
+}
+\draw[gray] (4.28,-.3)--(4.28,3.3);
+\end{tikzpicture}
+\caption{Machine generators at the empty prefix (left) and at
+a fixed nonempty prefix (right). Solid arrows are intuitionistic
+extensions. Dashed arrows are modal edges. Mode $S$ provides a
+lift when the target changes mode.}
+\label{fig:machine}
+\end{figure}
+
+\smallskip\noindent
+\emph{Checker components.}
+A checker is an ordered copy of the positions, with fixed parameters
+\[
+          (i,h,j,\gamma,c,d,\epsilon).
+\]
+Here $i$ is the index of the machine component $C_i$ from which
+the checker was entered. It is retained on every subsequent
+checker step. The phase $h$ alone would not determine the letters
+of the stored pair. We have $1\le j\le c\le n$, the word $\gamma$ has
+$n$ bits, $c$ is the cap, and $d$ is either absent or a single
+omitted index less than $j$. An omission requires $c=n$.
+The marker $\epsilon$ is either genuine or free. A genuine
+checker has cap $n$, no omission, and $i<N-1$.
+Its component, like every checker component, has budget
+$\infty$ when $c=n$ and $c-j$ otherwise. We can restrict to
+components reached by the generators below. There are no order comparisons
+between different components.
+
+Copy just the $m$ flags, including $m_f$, from the position.
+Put $D_j^h$ and the $g$ bits of $\gamma$ up to $j$ except at
+$d$. A free checker bears all $R_{b,b'}$. A genuine checker
+bears those with $b=\lambda_i(\gamma)$ and, if $\gamma+1<L$,
+$b'=\lambda_i(\gamma+1)$. Here we identify words with their
+numerical addresses. All other ordinary letters are false.
+
+The following edges preserve the mode and prefix of the position.
+All choices of $\gamma$ are allowed on entry.
+\begin{enumerate}
+\item From any position of $C_i$ with $r\ge n$, enter genuine
+checkers of phase $h_i$ at every index $j$.
+\item For $0<r<n$, enter free checkers of phase $h_i$. At $j=1$
+use cap $r$ without omission. For $j>1$ use cap $n$ and omit bit
+$1$. These entries to the later indices are shortcuts.
+\item From mode $O$ also enter free checkers of phase $1-h_i$ at
+every index, with cap $n$ and no omission. From mode $S$ allow
+these entries in both phases. These additional entries are
+available even when $r=0$.
+\end{enumerate}
+A checker with $j=c$ has no outgoing edges. At $j<c$ one may
+move to any $k$ with $j<k\le n$, keeping $i$, the phase and the
+first $j$ bits of $\gamma$ and choosing the rest anew. If $c=n$
+or $k=j+1$, keep the cap, omission and marker. Otherwise raise
+the cap to $n$ and omit bit $j+1$ permanently. Thus a shortcut
+out of a component with cap below $n$ can supply an arbitrary
+later choice without ever completing an address.
+The two lifts for checker edges follow from the identity on
+positions and the upward closure of the allowed entry domains.
+
+\smallskip\noindent
+\emph{Interpreting the names.}
+Give $\bx G$ truth everywhere. Give the name of a flag box
+$\bx p$ truth wherever $p$ holds and at every checker with
+$j=c$. Give each diamond name truth if a generating edge
+witnesses its operand. Make just the following additions, all
+at budget zero.
+\begin{enumerate}
+\item At $C_B$ add the name of $\di(M\land W)$ in modes $O,S$,
+and add all $Q_{h_B,k,v}$ throughout the component.
+\item At a checker with $j=c<n$, add all $Q_{h,k,v}$ with $k>j$.
+\end{enumerate}
+These assignments persist by the lifts and the description of
+the added truth sets. Every positive-budget machine position offers a
+witness for either value at every index in its own phase. A
+nonterminal checker offers either value at any later index.
+A test $Q_{h,k,v}$ examines only its index tag and the bit at
+that index, so an omission earlier in the word is harmless.
+
+\begin{lemma}\label{lem:checklong}
+With these assignments $G^\#$ holds everywhere and the pointwise
+edge conditions hold on the transitive closure of the generators.
+\end{lemma}
+\begin{proof}
+First check $G^\#$. The flag clauses hold by construction.
+Every machine position satisfies $W$, since each point missing
+$t$ has the active $O_\varnothing$ as a future still missing $t$.
+At positive budget each active position has a machine successor
+satisfying $M\land W$. At zero budget the addition supplies this
+name. Among active points only $O_\varnothing$ misses $t$.
+Its only possible machine target is the next $I_\varnothing$,
+where $t$ fails and the phase is opposite. The clauses of
+\eqref{eq:machine} follow.
+
+Whenever $L_j$ holds and $f_j$ fails for $j<n$, the mode is $O$
+and the prefix has length exactly $j$. Extending it by the
+prescribed bit gives \eqref{eq:ma}. The uniqueness requirement
+for $V$ holds outside $S$, and in $S$ both escape flags hold.
+For \eqref{eq:passing} the only case to inspect is a completed
+outgoing sample. Its only possible machine target is the same
+incoming sample at the next component. This target misses $z_I$,
+and the two stored pairs agree on their shared number.
+
+The address choices in \eqref{eq:gpath} follow from the generators
+or the added names. A genuine final checker can display an
+allowed pair by the increment criterion, taking $b'=00$ at the
+last address. A free checker can always display $(01,00)$.
+For \eqref{eq:readout} a true diamond name has a generator witness.
+The comparison forces $j=n$, no omission, and the specified
+relation between the two complete addresses. Outside mode $S$,
+a checker of the machine's own phase with all these properties
+must be genuine. Indeed, a short cap stops before $n$, while
+every shortcut from the short construction has a missing bit.
+Hence the displayed letter agrees with the stored one. In mode
+$S$ every letter is present. The verification applies at all
+futures, so the implications hold throughout.
+
+For the edge conditions, flags pass forward, terminal checkers
+have no outgoing edges, and $G^\#$ holds everywhere. This deals
+with the boxes. A diamond operand at the target gives the name
+at the source directly. To pass a diamond \emph{name} back, first
+suppose it comes from a second generating edge. We check that
+the two-edge demand can be met at the first point.
+\begin{itemize}
+\item A first edge that is a loop changes nothing. Two machine
+steps require the original source to be spent. Its loop supplies
+every possible machine demand, since it carries both phases,
+$t,z_I$, all $V$ letters and $W$.
+\item After a machine step followed by entry to a checker, the
+source can enter a free checker of the requested phase with no
+omission. Indeed, an outgoing source reaches only the incoming
+mode of the next component, which offers only the opposite
+phase. A spent source admits both phases. The sample prefix is
+unchanged, so copying the chosen word reproduces any readout,
+as well as any requested choice.
+\item After entry followed by a checker step, or after two checker
+steps, a choice at the final index is supplied directly. For a
+readout the final checker must have cap $n$ and no omission.
+Consequently the path used neither a short cap nor a shortcut
+from such a cap. One can go directly to that final checker,
+since its word agrees with every prefix retained along the path.
+\end{itemize}
+It remains to pass back the added names. A machine predecessor
+of an active point of $C_B$ is spent and witnesses $\di(M\land W)$
+by its loop. For a choice added at $C_B$, any predecessor in
+the previous component has free entries of the requested phase.
+A loop preserves the name. For a choice added at a checker with
+$j=c<n$, its predecessor can go directly to the later index with
+the specified bit, using a shortcut if necessary. This proves
+all diamond clauses on generators. Iterating the forward and
+backward clauses yields the pointwise conditions on the entire
+transitive closure.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:exact}]
+Both lifts hold for the transitive closure by composition.
+They survive deletion as in Lemma~\ref{lem:budget} because budgets
+are constant along intuitionistic extensions. Every generating
+edge from a positive-budget source is retained. In particular
+a step within a short cap decreases the budget by one, and a
+shortcut from it goes to infinite budget.
+
+All true diamond names at positive budget have generating witnesses.
+A missing flag box can be refuted by entering a checker at the
+first index, or advancing a nonterminal checker by one index.
+Either step leaves the sample flags unchanged. For a missing
+chosen bit, choose the opposite value if its index is being
+introduced. Otherwise the flag stays absent, including at a
+permanent omission. These are all the witness obligations.
+Lemma~\ref{lem:budget} gives $E_B$ throughout $C_0$.
+At $I_\varnothing$ of $C_0$ the antecedent of $\Psi_n^\#$ holds
+while $t$ fails. This gives failure at $B$, and the increment
+argument gave success at $B+1$.
+\end{proof}
+
+\begin{remark}
+The mechanisation uses natural numbers to represent prefixes,
+so different representatives of the same visible bits may occur.
+The proof only inspects the visible prefix and its extensions up
+to length $n$. The finite presentation above suppresses the
+unused suffixes. Independently, the finite model property of
+IPL gives a finite rooted counterexample to every earlier test.
+
+For $n=1,2$ the first successful budgets are $4$ and $17$.
+A separate finite enumeration, using lists of selected indices
+for the short checks, gives $150$ and $3878$ distinct coordinates
+respectively. Lean checks these counts. The supplementary program
+\texttt{ik-round-check.py} checks the local conditions, frame
+lifts and budget witnesses of these two finite examples at
+budgets $3$ and $16$. The general proof is independent of this
+program. The delay concerns this iteration and gives no time
+lower bound on arbitrary decision procedures.
+\end{remark}
+
+\clearpage
+
+\begin{thebibliography}{99}
+
+\bibitem{CKS}
+A.~K. Chandra, D.~C. Kozen and L.~J. Stockmeyer,
+\emph{Alternation}, J. ACM \textbf{28} (1981), no.~1, 114--133.
+\doi{10.1145/322234.322243}.
+
+\bibitem{Chlebus}
+B.~S. Chlebus, \emph{Domino-tiling games},
+J. Comput. System Sci. \textbf{32} (1986), no.~3, 374--392.
+\doi{10.1016/0022-0000(86)90036-X}.
+
+\bibitem{Lean}
+L.~de Moura and S.~Ullrich,
+\emph{The Lean 4 theorem prover and programming language},
+Automated Deduction (CADE 28), Lecture Notes in Comput. Sci.,
+vol.~12699, Springer, 2021, 625--635.
+\doi{10.1007/978-3-030-79876-5_37}.
+
+\bibitem{FD}
+D.~Fern\'andez-Duque,
+\emph{Fine selection for intuitionistic modal logic},
+preprint, 2026. \arx{2609.27078}.
+
+\bibitem{FS}
+G.~Fischer Servi,
+\emph{On modal logic with an intuitionistic base},
+Studia Logica \textbf{36} (1977), 141--149.
+\doi{10.1007/BF02121259}.
+
+\bibitem{GO}
+H.~Gao and N.~Olivetti,
+\emph{Taming complexity in intuitionistic modal logic: the case of
+FIK and its shallow calculus}, Advances in Modal Logic 2026,
+Electron. Proc. Theor. Comput. Sci. \textbf{447} (2026), 407--426.
+\doi{10.4204/EPTCS.447.23}.
+
+\bibitem{GKMM}
+M.~Girlando, R.~Kuznets, S.~Marin, M.~Morales and L.~Stra{\ss}burger,
+\emph{Intuitionistic S4 is decidable}, 38th Annual ACM/IEEE Symposium
+on Logic in Computer Science (LICS 2023), IEEE, 2023, 1--13.
+\doi{10.1109/LICS56636.2023.10175684}.
+
+\bibitem{GKMS}
+M.~Girlando, R.~Kuznets, S.~Marin and L.~Stra{\ss}burger,
+\emph{A decision procedure for intuitionistic modal logic IS4 (and IK4)},
+preprint, 2026. \arx{2609.24922}.
+
+\bibitem{Kurahashi}
+T.~Kurahashi, \emph{Lyndon interpolation property for extensions
+of $\mathbf{S4}$ and intermediate propositional logics},
+J. Symbolic Logic, First View (2025), 1--33.
+\doi{10.1017/jsl.2025.10091}.
+
+\bibitem{Ladner}
+R.~E. Ladner, \emph{The computational complexity of provability in
+systems of modal propositional logic}, SIAM J. Comput. \textbf{6}
+(1977), no.~3, 467--480. \doi{10.1137/0206033}.
+
+\bibitem{LM}
+F.~Laroussinie and N.~Markey,
+\emph{Quantified CTL: expressiveness and complexity},
+Log. Methods Comput. Sci. \textbf{10} (2014), no.~4, article~17.
+\doi{10.2168/LMCS-10(4:17)2014}. \arx{1411.4332}.
+
+\bibitem{MMS}
+S.~Marin, M.~Morales and L.~Stra{\ss}burger, \emph{A fully labelled
+proof system for intuitionistic modal logics}, J. Logic Comput.
+\textbf{31} (2021), no.~3, 998--1022. \doi{10.1093/logcom/exab020}.
+
+\bibitem{Piazza}
+M.~Piazza, \emph{A Kruskal decision procedure for intuitionistic
+modal logic IK4}, preprint, August 2026. \arx{2608.10283}.
+
+\bibitem{Pitts}
+A.~M. Pitts, \href{https://www.cst.cam.ac.uk/~amp12/papers/intsoq/intsoq.pdf}{\emph{On
+an interpretation of second order quantification in first order intuitionistic
+propositional logic}}, J. Symbolic Logic \textbf{57} (1992), no.~1, 33--52.
+\doi{10.2307/2275175}.
+
+\bibitem{PS}
+G.~Plotkin and C.~Stirling,
+\href{https://www.tark.org/proceedings/tark_mar19_86/p399-plotkin.pdf}{\emph{A
+framework for intuitionistic modal logics}}, Theoretical Aspects of
+Reasoning about Knowledge (TARK 1986), Morgan Kaufmann, 1986,
+399--406.
+
+\bibitem{Savitch}
+W.~J. Savitch, \emph{Relationships between nondeterministic and
+deterministic tape complexities}, J. Comput. System Sci. \textbf{4}
+(1970), no.~2, 177--192. \doi{10.1016/S0022-0000(70)80006-X}.
+
+\bibitem{Schmitz}
+S.~Schmitz, \emph{Complexity hierarchies beyond elementary},
+ACM Trans. Comput. Theory \textbf{8} (2016), no.~1, article~3.
+\doi{10.1145/2858784}. \arx{1312.5686}.
+
+\bibitem{Simpson}
+A.~K. Simpson,
+\href{https://www.cs.cmu.edu/~fp/courses/15816-s10/papers/Simpson94.pdf}{\emph{The
+Proof Theory and Semantics of Intuitionistic Modal Logic}},
+Ph.D. thesis, University of Edinburgh, 1994.
+
+\bibitem{Statman}
+R.~Statman, \emph{Intuitionistic propositional logic is polynomial-space
+complete}, Theoret. Comput. Sci. \textbf{9} (1979), no.~1, 67--72.
+\doi{10.1016/0304-3975(79)90006-9}.
+
+\bibitem{Strassburger}
+L.~Stra{\ss}burger, \emph{Cut elimination in nested sequents for
+intuitionistic modal logics}, Foundations of Software Science and
+Computation Structures (FoSSaCS 2013), Lecture Notes in Comput. Sci.,
+vol.~7794, Springer, 2013, 209--224.
+\doi{10.1007/978-3-642-37075-5_14}.
+
+\end{thebibliography}
+\end{document}

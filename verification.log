@@ -1,0 +1,1052 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+✔ [2/406] Built IK.IndexedRun
+✔ [3/406] Built IK.Maximal
+✔ [4/406] Built IK.IndexedChecks
+✔ [5/406] Built IK.Core
+✔ [6/406] Built IK.Selectors
+✔ [7/406] Built IK.Join
+✔ [8/406] Built IK.IndexedRuntime
+✔ [9/406] Built IK.Guards
+✔ [10/406] Built IK.Ultra
+✔ [11/406] Built IK.Generation
+✔ [12/406] Built IK.Definitions
+✔ [13/406] Built IK.Stock
+✔ [14/406] Built IK.Theory
+✔ [15/406] Built IK.Copy
+✔ [16/406] Built IK.Profiles
+✔ [17/406] Built IK.Finite
+✔ [18/406] Built IK.Binary
+✔ [19/406] Built IK.Decision
+✔ [20/406] Built IK.SelectOne
+✔ [21/406] Built IK.Diagrams
+✔ [22/406] Built IK.Transfer
+✔ [23/406] Built IK.Shallow
+✔ [24/406] Built IK.ReaderCone
+✔ [25/406] Built IK.SelectModel
+✔ [26/406] Built IK.Prune
+✔ [27/406] Built IK.Eliminate
+✔ [28/406] Built IK.ReaderPass
+✔ [29/406] Built IK.Rounds
+✔ [30/406] Built IK.Classes
+✔ [31/406] Built IK.ReaderRefusal
+✔ [32/406] Built IK.Conditions
+✔ [33/406] Built IK.Sharp
+✔ [34/406] Built IK.SelectSize
+✔ [35/406] Built IK.ReaderMarkers
+✔ [36/406] Built IK.Flatten
+✔ [37/406] Built IK.ReaderResult
+✔ [38/406] Built IK.Eventual
+✔ [39/406] Built IK.Routes
+✔ [40/406] Built IK.Template
+✔ [41/406] Built IK.Interpolation
+✔ [42/406] Built IK.Retract
+✔ [43/406] Built IK.SharedDefs
+✔ [44/406] Built IK.Blocks
+✔ [45/406] Built IK.Costs
+✔ [46/406] Built IK.Duties
+✔ [47/406] Built IK.ProofProbe
+✔ [48/406] Built IK.Storage
+✔ [49/406] Built IK.Canonical
+✔ [50/406] Built IK.FiniteStairs
+✔ [51/406] Built IK.Unrolling
+✔ [52/406] Built IK.Prefix
+✔ [53/406] Built IK.ProofTest
+✔ [54/406] Built IK.Enumerate
+✔ [55/406] Built IK.Plateau
+✔ [56/406] Built IK.Budget
+✔ [57/406] Built IK.Prefixes
+✔ [58/406] Built IK.Polarity
+✔ [59/406] Built IK.Stream
+✔ [60/406] Built IK.ProofAmalgam
+✔ [61/406] Built IK.Commitments
+✔ [62/406] Built IK.ProofReal
+✔ [63/406] Built IK.ProofSigned
+✔ [64/406] Built IK.ResourceCost
+✔ [65/406] Built IK.ProofPitts
+✔ [66/406] Built IK.TemplateSize
+✔ [67/406] Built IK.OneName
+✔ [68/406] Built IK.ProofLyndon
+✔ [69/406] Built IK.ProofSupport
+✔ [70/406] Built IK.DepthOne
+✔ [71/406] Built IK.ResourceWalk
+✔ [72/406] Built IK.Windows
+✔ [73/406] Built IK.Square
+✔ [74/406] Built IK.Records
+✔ [75/406] Built IK.MachineRows
+✔ [76/406] Built IK.ResourceMaps
+✔ [77/406] Built IK.Strict
+✔ [78/406] Built IK.Carry
+✔ [79/406] Built IK.Tally
+✔ [80/406] Built IK.Prescribe
+✔ [81/406] Built IK.MachineLift
+✔ [82/406] Built IK.MachineSolve
+✔ [83/406] Built IK.GeneralCount
+✔ [84/406] Built IK.ResourcePass
+✔ [85/406] Built IK.Read
+✔ [86/406] Built IK.Permanent
+✔ [87/406] Built IK.Outer
+✔ [88/406] Built IK.MachineBudget
+✔ [89/406] Built IK.ResourceGenerate
+✔ [90/406] Built IK.ExactSyntax
+✔ [91/406] Built IK.ExactCount
+✔ [92/406] Built IK.Bridge
+✔ [93/406] Built IK.ResourceTime
+✔ [94/406] Built IK.Harvest
+✔ [95/406] Built IK.ExactStock
+✔ [96/406] Built IK.IndexedZeroTable
+✔ [97/406] Built IK.Stage
+✔ [98/406] Built IK.ExactTests
+✔ [99/406] Built IK.Terminal
+✔ [100/406] Built IK.ResourceFeed
+✔ [101/406] Built IK.MachineTables
+✔ [102/406] Built IK.TwoOrders
+✔ [103/406] Built IK.IndexedProgram
+✔ [104/406] Built IK.ExactPaths
+✔ [105/406] Built IK.IndexedZeroMachine
+✔ [106/406] Built IK.Descriptors
+✔ [107/406] Built IK.MachineRead
+✔ [108/406] Built IK.Combined
+✔ [109/406] Built IK.ProofResults
+✔ [110/406] Built IK.ExactFrame
+✔ [111/406] Built IK.ResourceTrees
+✔ [112/406] Built IK.IndexedZeroChecks
+✔ [113/406] Built IK.TopStage
+✔ [114/406] Built IK.RoundLayers
+✔ [115/406] Built IK.ProofParameters
+✔ [116/406] Built IK.MachineWrite
+✔ [117/406] Built IK.ProofCloseTypes
+✔ [118/406] Built IK.ExactValue
+✔ [119/406] Built IK.ResourceEquality
+✔ [120/406] Built IK.AllWords
+✔ [121/406] Built IK.ProofMixed
+✔ [122/406] Built IK.RoundStock
+✔ [123/406] Built IK.IndexedZeroSchedule
+✔ [124/406] Built IK.MachineHead
+✔ [125/406] Built IK.ProofCloseCount
+✔ [126/406] Built IK.ExactChoice
+✔ [127/406] Built IK.ResourceBlock
+✔ [128/406] Built IK.TwoModel
+✔ [129/406] Built IK.ExactIncrement
+✔ [130/406] Built IK.ProofTuple
+✔ [131/406] Built IK.ExactRead
+✔ [132/406] Built IK.IndexedZeroCorrect
+✔ [133/406] Built IK.MachineStep
+✔ [134/406] Built IK.ExactUpper
+✔ [135/406] Built IK.ProofEliminateOrd
+✔ [136/406] Built IK.ExactDiamond
+✔ [137/406] Built IK.IndexedZero
+✔ [138/406] Built IK.MachineTime
+✔ [139/406] Built IK.ProofRestoreTests
+✔ [140/406] Built IK.ExactMachine
+✔ [141/406] Built IK.ProofRepair
+✔ [142/406] Built IK.ExactChecker
+✔ [143/406] Built IK.ResourceSpace
+✔ [144/406] Built IK.ProofRestoration
+✔ [145/406] Built IK.IndexedForest
+✔ [146/406] Built IK.ExactRounds
+✔ [147/406] Built IK.ProofVectors
+✔ [148/406] Built IK.IndexedSound
+✔ [149/406] Built IK.IndexedEncode
+✔ [150/406] Built IK.TwoSize
+✔ [151/406] Built IK.ResourceInput
+✔ [152/406] Built IK.ProofHeight
+✔ [153/406] Built IK.ExactSize
+✔ [154/406] Built IK.SharpTwo
+✔ [155/406] Built IK.IndexedWalk
+✔ [156/406] Built IK.ProofMatrices
+✔ [157/406] Built IK.Frontier
+✔ [158/406] Built IK.IndexedGenerate
+✔ [159/406] Built IK.IndexedRequest
+✔ [160/406] Built IK.ResourceParsing
+✔ [161/406] Built IK.ProofRestriction
+✔ [162/406] Built IK.IndexedPrep
+✔ [163/406] Built IK.RankBasic
+✔ [164/406] Built IK.IndexedStorageData
+✔ [165/406] Built IK.ResourceStock
+✔ [166/406] Built IK.ProofThree
+✔ [167/406] Built IK.RankMap
+✔ [168/406] Built IK.ProofAppendix
+✔ [169/406] Built IK.ResourceSetup
+✔ [170/406] Built IK.RankZero
+✔ [171/406] Built IK.IndexedTestsLocal
+✔ [172/406] Built IK.RankPlay
+✔ [173/406] Built IK.ResourceLanguage
+✔ [174/406] Built IK.ProofFewSyntax
+✔ [175/406] Built IK.RankRules
+✔ [176/406] Built IK.IndexedTests
+✔ [177/406] Built IK.ProofHistory
+✔ [178/406] Built IK.ResourceLimits
+✔ [179/406] Built IK.RankMatch
+✔ [180/406] Built IK.ResourceShallow
+✔ [181/406] Built IK.ProofAddresses
+✔ [182/406] Built IK.IndexedSearch
+✔ [183/406] Built IK.RankCompile
+✔ [184/406] Built IK.ResourceRounds
+✔ [185/406] Built IK.IndexedStorageGrow
+✔ [186/406] Built IK.RankSeed
+✔ [187/406] Built IK.RankEnd
+✔ [188/406] Built IK.ProofFewRounds
+✔ [189/406] Built IK.RankAttach
+✔ [190/406] Built IK.IndexedStorage
+✔ [191/406] Built IK.MachineMidpoint
+✔ [192/406] Built IK.RankGrid
+✔ [193/406] Built IK.MachineChoose
+✔ [194/406] Built IK.ProofStar
+✔ [195/406] Built IK.ProofSignedCode
+✔ [196/406] Built IK.ProofCircuit
+✔ [197/406] Built IK.RankLen
+✔ [198/406] Built IK.RankSharp
+✔ [199/406] Built IK.ProofCircuitSize
+✔ [200/406] Built IK.RankLower
+✔ [201/406] Built IK.Twin
+✔ [202/406] Built IK.MachineGuess
+✔ [203/406] Built IK.TwinJob
+✔ [204/406] Built IK.MachinePath
+✔ [205/406] Built IK.TwinCompile
+✔ [206/406] Built IK.MachineCount
+✔ [207/406] Built IK.TwinModel
+✔ [208/406] Built IK.MachineSpace
+✔ [209/406] Built IK.TwinAttach
+✔ [210/406] Built IK.Board
+✔ [211/406] Built IK.BoardTask
+✔ [212/406] Built IK.IndexedBound
+✔ [213/406] Built IK.ProofCap
+✔ [214/406] Built IK.ProofSpine
+✔ [215/406] Built IK.BoardExtract
+✔ [216/406] Built IK.BoardInverse
+✔ [217/406] Built IK.ProofIsolate
+✔ [218/406] Built IK.BoardGrid
+✔ [219/406] Built IK.ProofSignal
+✔ [220/406] Built IK.ProofFew
+✔ [221/406] Built IK.BoardStage
+✔ [222/406] Built IK.BoardCorrect
+✔ [223/406] Built IK.BoardLen
+✔ [224/406] Built IK.MachineSize
+✔ [225/406] Built IK.MachineClasses
+✔ [226/406] Built IK.MachineUniform
+✔ [227/406] Built IK.MachineCompile
+✔ [228/406] Built IK.MachineProgram
+✔ [229/406] Built IK.MachineExamples
+✔ [230/406] Built IK.ResourceStacks
+✔ [231/406] Built IK.ArenaGame
+✔ [232/406] Built IK.ResourceDevice
+✔ [233/406] Built IK.ResourceSweep
+✔ [234/406] Built IK.ResourcePasses
+✔ [235/406] Built IK.ResourceCompiler
+✔ [236/406] Built IK.ResourceGrid
+✔ [237/406] Built IK.ResourceWriter
+✔ [238/406] Built IK.ResourceTransfer
+✔ [239/406] Built IK.ResourceBounds
+✔ [240/406] Built IK.ExactBinary
+✔ [241/406] Built IK.ProofFewBinary
+✔ [242/406] Built IK.ExactAppendix
+✔ [243/406] Built IK.ResourceSchema
+✔ [244/406] Built IK.AuditMachines
+✔ [245/406] Built IK.ResourceClasses
+✔ [246/406] Built IK.ProofAddressesFinite
+✔ [247/406] Built IK.ProofCloseAppendices
+✔ [248/406] Built IK.ResourceClock
+✔ [249/406] Built IK.ResourceClockRun
+✔ [250/406] Built IK.ResourceClockTime
+✔ [251/406] Built IK.ResourceCompiled
+✔ [252/406] Built IK.ProofCloseStar
+✔ [253/406] Built IK.AuditHeight
+✔ [254/406] Built IK.ResourceDeciders
+✔ [255/406] Built IK.ResourceRoute
+✔ [256/406] Built IK.BoardSchema
+✔ [257/406] Built IK.RoundLimit
+✔ [258/406] Built IK.StackSyntax
+✔ [259/406] Built IK.ZeroGame
+✔ [260/406] Built IK.StackCompile
+✔ [261/406] Built IK.ZeroSpace
+✔ [262/406] Built IK.Classification
+✔ [263/406] Built IK.StackSimulation
+✔ [264/406] Built IK.StackLists
+✔ [265/406] Built IK.BoardLinear
+✔ [266/406] Built IK.PrintFilter
+✔ [267/406] Built IK.RoundLanguages
+✔ [268/406] Built IK.StackBuilder
+✔ [269/406] Built IK.PrintTree
+✔ [270/406] Built IK.StackWords
+✔ [271/406] Built IK.RoundParser
+✔ [272/406] Built IK.Main
+✔ [273/406] Built IK.StackFold
+✔ [274/406] Built IK.PrintJobs
+✔ [275/406] Built IK.BinaryWidth
+✔ [276/406] Built IK.AuditSharp
+✔ [277/406] Built IK.StackIteration
+✔ [278/406] Built IK.BinaryTransfer
+✔ [279/406] Built IK.IndexedSharp
+✔ [280/406] Built IK.StackRepeat
+✔ [281/406] Built IK.PrintStock
+✔ [282/406] Built IK.StackArithmetic
+✔ [283/406] Built IK.PrintRules
+✔ [284/406] Built IK.PrintBase
+✔ [285/406] Built IK.PrintRank
+✔ [286/406] Built IK.StackPackets
+✔ [287/406] Built IK.StackBridge
+✔ [288/406] Built IK.PrintBoard
+✔ [289/406] Built IK.StackCases
+✔ [290/406] Built IK.StackDecode
+✔ [291/406] Built IK.StackPair
+✔ [292/406] Built IK.StackParameters
+✔ [293/406] Built IK.PrintDigits
+✔ [294/406] Built IK.DictCompare
+✔ [295/406] Built IK.RoundTape
+✔ [296/406] Built IK.ScanGrammar
+✔ [297/406] Built IK.DictFind
+✔ [298/406] Built IK.ScanCorrect
+✔ [299/406] Built IK.DictScan
+✔ [300/406] Built IK.ScanEncode
+✔ [301/406] Built IK.DictPrint
+✔ [302/406] Built IK.PrintFlatten
+✔ [303/406] Built IK.DictNames
+✔ [304/406] Built IK.PrintWriter
+✔ [305/406] Built IK.ScanSize
+✔ [306/406] Built IK.PrintProgram
+✔ [307/406] Built IK.ScanCompile
+✔ [308/406] Built IK.ScanDecide
+✔ [309/406] Built IK.TowerBounds
+✔ [310/406] Built IK.ScanValidator
+✔ [311/406] Built IK.SpaceTrace
+✔ [312/406] Built IK.TowerPadding
+✔ [313/406] Built IK.ScanApplications
+✔ [314/406] Built IK.ScanSlices
+✔ [315/406] Built IK.ScanOffsets
+✔ [316/406] Built IK.Predicates
+✔ [317/406] Built IK.MatrixCheck
+✔ [318/406] Built IK.EmitBase
+✔ [319/406] Built IK.Quantify
+✔ [320/406] Built IK.TransduceQueue
+✔ [321/406] Built IK.ArenaCheck
+✔ [322/406] Built IK.EmitList
+✔ [323/406] Built IK.BinaryGuess
+✔ [324/406] Built IK.MatrixSound
+✔ [325/406] Built IK.TransduceWalk
+✔ [326/406] Built IK.EmitRange
+✔ [327/406] Built IK.SpaceBuild
+✔ [328/406] Built IK.MatrixPack
+✔ [329/406] Built IK.EmitTree
+✔ [330/406] Built IK.TransduceGuard
+✔ [331/406] Built IK.Certify
+✔ [332/406] Built IK.EmitReplace
+✔ [333/406] Built IK.SpaceLoop
+✔ [334/406] Built IK.ArenaStock
+✔ [335/406] Built IK.TransduceFlat
+✔ [336/406] Built IK.EmitNames
+✔ [337/406] Built IK.MatrixComplete
+✔ [338/406] Built IK.ArenaTrace
+✔ [339/406] Built IK.TransduceReduction
+✔ [340/406] Built IK.SpaceQuantify
+✔ [341/406] Built IK.TowerDecision
+✔ [342/406] Built IK.EmitKeys
+✔ [343/406] Built IK.NullSharp
+✔ [344/406] Built IK.TransduceStatic
+✔ [345/406] Built IK.BundleProgram
+✔ [346/406] Built IK.SpaceArena
+✔ [347/406] Built IK.EmitCases
+✔ [348/406] Built IK.DistinctList
+✔ [349/406] Built IK.TransduceSignal
+✔ [350/406] Built IK.NullWidth
+✔ [351/406] Built IK.SpaceFrame
+✔ [352/406] Built IK.ArenaRequests
+✔ [353/406] Built IK.EmitLayers
+✔ [354/406] Built IK.ArenaSound
+✔ [355/406] Built IK.NullEmit
+✔ [356/406] Built IK.SelectorPrintBase
+✔ [357/406] Built IK.ArenaPack
+✔ [358/406] Built IK.TransduceBoard
+✔ [359/406] Built IK.SpaceSearch
+✔ [360/406] Built IK.SelectorPrintWindows
+✔ [361/406] Built IK.ArenaComplete
+✔ [362/406] Built IK.EmitInner
+✔ [363/406] Built IK.SelectorPrintPlay
+✔ [364/406] Built IK.TransduceIndex
+✔ [365/406] Built IK.EmitJobs
+✔ [366/406] Built IK.SelectorPrintLists
+✔ [367/406] Built IK.SpaceGame
+✔ [368/406] Built IK.EmitCheck
+✔ [369/406] Built IK.SelectorPrint
+✔ [370/406] Built IK.GridCodeMap
+✔ [371/406] Built IK.SpaceIK
+✔ [372/406] Built IK.EmitZero
+✔ [373/406] Built IK.TransducePlay
+✔ [374/406] Built IK.NullPure
+✔ [375/406] Built IK.GridCodeCodec
+✔ [376/406] Built IK.EmitChain
+✔ [377/406] Built IK.Routing
+✔ [378/406] Built IK.TransduceJobs
+✔ [379/406] Built IK.GridCodeDecode
+✔ [380/406] Built IK.GridCodeValidate
+✔ [381/406] Built IK.GridCodeLower
+✔ [382/406] Built IK.OneTape
+✔ [383/406] Built IK.NullUnroll
+✔ [384/406] Built IK.QueryPrinter
+✔ [385/406] Built IK.DistinctGlobal
+✔ [386/406] Built IK.NullReduction
+✔ [387/406] Built IK.DistinctModal
+✔ [388/406] Built IK.NullRounds
+✔ [389/406] Built IK.NullHard
+✔ [390/406] Built IK.Complexity
+✔ [391/406] Built IK.DistinctLengths
+✔ [392/406] Built IK.PreTime
+✔ [393/406] Built IK.DistinctRounds
+✔ [394/406] Built IK.GridCodeUpper
+✔ [395/406] Built IK.QueryRouting
+✔ [396/406] Built IK.Ceiling
+✔ [397/406] Built IK.SameBudget
+✔ [398/406] Built IK.GridCode
+✔ [399/406] Built IK.Paper
+✔ [400/406] Built IK.SquareResult
+✔ [401/406] Built IK.AuditClaims
+✔ [402/406] Built IK.AuditPolynomialHeight
+✔ [403/406] Built IK.AuditStocks
+✔ [404/406] Built IK.AuditResults
+✔ [405/406] Built IK
+Build completed successfully.
+'IK.Shared.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Shared.models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.finiteStairs_truth' depends on axioms: [propext, Quot.sound]
+'IK.finite_forward' depends on axioms: [propext, Quot.sound]
+'IK.Frontier.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Frontier.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.Shared.global {α : Type} [DecidableEq α] {L : Logic} (t : L ≠ Logic.k) (a : F α) :
+  (Valid L a ↔ Valid L (Shared.reduce a)) ∧
+    (Shared.reduce a).md ≤ 2 ∧ ∀ (s : List (F α)), a.subs ⊆ s → (Shared.reduce a).len ≤ 24 * s.length + 10
+IK.finite_forward {α : Type} (a : F α) (M : Model α) {n : Nat} (c : Profiles.Covered M n) (x : M.W) (h : ¬M.sat a x) :
+  ∃ N, (∀ (L : Logic), Fits L N) ∧ Profiles.Covered N ((a.md + 1) * n) ∧ ∃ y, ¬N.sat (flat (IK.guard 0 a)) y
+IK.Frontier.bounds (d m : Nat) (z : d ≤ 2) (h : 0 < m) :
+  ∃ α a,
+    Frontier.Sharp d m a ∧
+      Frontier.Has a (Profiles.tower (a.len + 3) (d + 1)) ∧ ∀ (n : Nat), Frontier.Has a n → Profiles.tower m (d + 1) ≤ n
+IK.Frontier.simultaneous (d m : Nat) (z : d = 1 ∨ d = 2) (h : 0 < m) :
+  ∃ α a,
+    a.md = d ∧
+      a.len ≤ 111000 * m + 102000 ∧
+        (∃ M,
+            (∀ (L : Logic), Fits L M) ∧
+              Profiles.Covered M ((d + 1) * Profiles.tower (37000 * m + 34003) (d + 1)) ∧ ∃ x, ¬M.sat a x) ∧
+          Frontier.Wide a (Profiles.tower m (d + 1))
+'IK.Carry.successor' depends on axioms: [propext, Quot.sound]
+'IK.Carry.strategy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Carry.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Double.harvest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Double.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Double.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Double.sharp_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Double.sharp_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.Carry.present {m : Nat} (h : 0 < m) {K : Model (Select.Var (Tile.Flag Bool))} {x : K.W}
+  (bad : ¬K.sat (Tile.formula (Carry.game m) m) x) :
+  ∃ f,
+    (∀ (w : Fin (2 ^ Tile.size m)),
+        K.le x (f w) ∧
+          (Tile.board (Carry.game m) m).Current (Select.base K) (f w) [] ∧ Carry.Encodes (Select.base K) (f w) m ↑w) ∧
+      ∀ (w v : Fin (2 ^ Tile.size m)), K.le (f w) (f v) → w = v
+IK.Double.sharp_two (m : Nat) (h : 0 < m) :
+  ∃ a,
+    a.md = 2 ∧
+      a.len ≤ 37000 * m + 34000 ∧
+        ¬Valid Logic.k a ∧
+          ∀ (M : Model Double.A) (x : M.W), ¬M.sat a x → ∃ l, l.length = 2 ^ 2 ^ 2 ^ m ∧ List.Pairwise (Play.Inc M) l
+IK.Double.sharp_transfer (m : Nat) (h : 0 < m) :
+  ∃ a,
+    a.md = 2 ∧
+      a.len ≤ 111000 * m + 102000 ∧
+        (∀ (L : Logic), ¬Valid L a) ∧
+          ∀ (M : Model (Alphabet Double.A)) (x : M.W),
+            ¬M.sat a x → ∃ l, l.length = 2 ^ 2 ^ 2 ^ m ∧ List.Pairwise (Play.Inc M) l
+'IK.Select.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Select.compiled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Tile.committed' depends on axioms: [propext, Quot.sound]
+'IK.Tile.instantiated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Tile.winning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Tile.from_strategy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Tile.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Tile.Square.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Tile.Square.size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Tile.Square.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Tile.sharp_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Tile.sharp_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.Select.equivalence {α : Type} {n : Nat} {s : α} {a : F (Select.Sym α n)} (m : a.md = 0) :
+  ¬Valid Logic.k (Select.query s a) ↔ ∃ M x, ¬M.V s x ∧ ∀ (w : Nat), w < 2 ^ n → (Select.atWord M w n).sat a x
+IK.Tile.Square.reduction {γ : Type} {m : Nat} (B : Tile.Square γ) [DecidableEq γ] (h : 0 < m) :
+  ¬Valid Logic.k (B.reduce m) ↔ B.wins m
+IK.Tile.Square.size_bound {γ : Type} (B : Tile.Square γ) [DecidableEq γ] (m : Nat) :
+  (B.reduce m).md = 1 ∧
+    (B.reduce m).len ≤
+      11 * Tile.templateCost (m + m) B.tiles.length (4 * (2 * B.tiles.length * (2 * B.tiles.length))) (64 * m + 34) +
+          52 * (m + m) +
+        30
+IK.Tile.Square.lower {γ : Type} {m : Nat} (B : Tile.Square γ) [DecidableEq γ] (h : 0 < m)
+  (M : Model (Select.Var (Tile.Flag γ))) (x : M.W) (f : ¬M.sat (B.reduce m) x) :
+  B.wins m ∧
+    ∃ l, l.length = 2 ^ (Tile.size m * Tile.size m) ∧ List.Pairwise (Play.Inc M) l ∧ ∀ (y : M.W), y ∈ l → M.le x y
+IK.Tile.sharp_one (m : Nat) (h : 0 < m) :
+  ∃ a,
+    a.md = 1 ∧
+      a.len ≤ 4936 * m + 5464 ∧
+        ¬Valid Logic.k a ∧
+          ∀ (M : Model (Select.Var (Tile.Flag Unit))) (x : M.W),
+            ¬M.sat a x → ∃ l, l.length = 2 ^ 2 ^ m ∧ List.Pairwise (Play.Inc M) l
+IK.Tile.sharp_transfer (m : Nat) (h : 0 < m) :
+  ∃ a,
+    a.md = 1 ∧
+      a.len ≤ 14808 * m + 16392 ∧
+        (∀ (L : Logic), ¬Valid L a) ∧
+          ∀ (M : Model (Alphabet (Select.Var (Tile.Flag Unit)))) (x : M.W),
+            ¬M.sat a x → ∃ l, l.length = 2 ^ 2 ^ m ∧ List.Pairwise (Play.Inc M) l
+'IK.Diagram.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Types.terminal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Types.describe_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.Types.signed_bound {α : Type} {S H : List (F α)} {P : IPC.Pitts (F α)} {k : Nat} {C : F α → List (Types.Theory α)}
+  (L : Polarity.Lyndon S) (heads : Types.Heads S H) (cat : Types.Catalogue P S H k C) :
+  ∃ r, k ≤ r ∧ r ≤ k + (List.map (Types.contribution H.length C) H).sum ∧ Types.Stable P S r
+IK.Types.terminal_bound {α : Type} {S H : List (F α)} {P : IPC.Pitts (F α)} {k : Nat} (L : Polarity.Lyndon S)
+  (heads : Types.Heads S H) (test : ∀ (c : F α), c ∈ H → ∃ b, Types.Terminal P S k c b) :
+  ∃ r, k ≤ r ∧ r ≤ k + (List.map (Types.terminalCharge H.length) H).sum ∧ Types.Stable P S r
+'IK.Types.signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Types.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Types.permanent' depends on axioms: [propext, Quot.sound]
+'IK.Types.twenty_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.Types.twenty_test {α : Type} {S : List (F α)} {p c : F α} (P : IPC.Pitts (F α)) (L : Polarity.Lyndon S)
+  (heads : Types.Heads S [c, p]) {a : F α} (ha : a.subs ⊆ S) : Valid Logic.k4 a ↔ Round.Succeeds true S a 20
+'IK.Diagram.stream_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.Diagram.stream_correct {α : Type} [DecidableEq α] (a : F α) : Diagram.stream a = true ↔ Valid Logic.k a
+'IK.Diagram.positive_depth_stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Diagram.node_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Diagram.stack_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Diagram.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Diagram.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Diagram.sibling_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Diagram.chain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Budget.affordable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Budget.stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Budget.delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Diagram.prune_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Diagram.pruned_characterisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.copy_letters' depends on axioms: [propext, Quot.sound]
+'IK.finite_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Diagram.elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Diagram.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Round.len_test' depends on axioms: [propext, Quot.sound]
+'IK.Round.len_update' depends on axioms: [propext, Quot.sound]
+'IK.Round.len_flatten' depends on axioms: [propext, Quot.sound]
+'IK.Round.len_subs' depends on axioms: [propext, Quot.sound]
+'IK.Join.join_lifts' depends on axioms: [propext]
+IK.Diagram.correct {α : Type} [DecidableEq α] (a : F α) : Diagram.check a = true ↔ Valid Logic.k a
+IK.finite_transfer {α : Type} (a : F α) (N : Model (F (Alphabet α))) (t : N.Tr) {n : Nat} (c : Profiles.Covered N n)
+  (x : N.W) (h : ¬N.sat (flat (IK.guard 0 a)) x) : ∃ M, Profiles.Covered M ((a.md + 1) * n) ∧ ∃ y, ¬M.sat a y
+'IK.copying' depends on axioms: [propext, Quot.sound]
+'IK.Profiles.truth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Profiles.finite_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Search.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Search.validity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Call.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Samples.unique_address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Samples.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Play.prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Binary.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Binary.long_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Prefix.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Prefix.nonvalid' depends on axioms: [propext, Quot.sound]
+'IK.Prefix.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.level_guards' depends on axioms: [propext]
+'IK.global_definitions' depends on axioms: [propext, Quot.sound]
+'IK.depth_two_reduction' depends on axioms: [propext, Quot.sound]
+'IK.shallow_k4' depends on axioms: [propext]
+'IK.shallow_s4' depends on axioms: [propext, Quot.sound]
+'IK.Round.cutoff' depends on axioms: [propext, Quot.sound]
+'IK.Round.exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Round.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Round.complete_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Round.guarded_round' depends on axioms: [propext, Quot.sound]
+'IK.Round.flatten_all' depends on axioms: [propext, Quot.sound]
+'IK.IPC.unroll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.IPC.eventual_k4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.IPC.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.IPC.sharp_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.IPC.flatten_every_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.Profiles.finite_model {α : Type} {S : List (F α)} {d : Nat} {a : F α} (ha : a.subs ⊆ S) (depth : a.md ≤ d)
+  (bad : ¬Valid Logic.k a) : ∃ N, Profiles.Covered N (Profiles.tower (S.length + 3) (d + 1)) ∧ ∃ x, ¬N.sat a x
+IK.Search.correct {α : Type} [DecidableEq α] (a : F α) : Search.check a = true ↔ Valid Logic.k a
+IK.depth_two_reduction {α : Type} {L : Logic} (hl : L ≠ Logic.k) (a : F α) :
+  (Valid Logic.k a ↔ Valid L (flat (IK.guard 0 a))) ∧
+    (flat (IK.guard 0 a)).md ≤ 2 ∧ (flat (IK.guard 0 a)).len ≤ 72 * a.len + 10
+IK.Play.prepared {α ι γ : Type} {M : Model α} (G : Play α ι γ) {w : M.W} (pay : Play.Hist ι γ → Prop) (e : ι)
+  (l : List ι) (start : M.sat (G.beginAt e) w) (ns : ¬M.sat G.start w) (s : G.Schedule M w (e :: l))
+  (validEnd : ∀ (y : M.W), M.le w y → G.Current M y [] → ∀ (h : Play.Hist ι γ), G.Records M y h → pay h) :
+  G.Wins pay (e :: l) [] ∧ ∃ ys, ys.length = 2 ^ (l.length + 1) ∧ List.Pairwise (Play.Inc M) ys
+IK.Round.eventual {α : Type} {S : List (F α)} {a : F α} (ha : a.subs ⊆ S) :
+  Valid Logic.k4 a ↔ ∃ r, Round.Succeeds true S a r
+IK.IPC.unroll {α : Type} (P : IPC.Pitts (F α)) (b : Bool) (S : List (F α)) (f : F (F α)) (p : f.md = 0) (r : Nat) :
+  IPC.Ent (IPC.E P b S r) f ↔ Valid Logic.k ((Round.theta (Round.delta b S) r).impl f)
+'IK.Paper.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Paper.transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Paper.budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Complexity.ik' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Complexity.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Complexity.ik4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Complexity.is4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Complexity.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Complexity.shallow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Complexity.fixed_rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Complexity.unary_rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Complexity.raw_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Complexity.raw_unary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Complexity.uniform_reductions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Complexity.round_reductions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Complexity.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.GridCode.fixed_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.GridCode.uniform_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.GridCode.constant_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Classification.distinct_reductions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Round.Distinct.distinct_ipc' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.GridCode.fixed_complete {d : Nat} (t : 1 ≤ d) : Resource.SpaceComplete d (GridCode.fixed d)
+IK.GridCode.uniform_complete : Resource.TowerComplete GridCode.uniform
+IK.GridCode.constant_complete {d : Nat} (t : 1 ≤ d) : Resource.SpaceComplete d (GridCode.constant d)
+'IK.GridCode.fixed_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.GridCode.fixed_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.GridCode.uniform_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.GridCode.uniform_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Matrix.counter_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Matrix.checker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Matrix.binary_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Arena.game_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Arena.Program.fragment_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Resource.Stack.Code.SD.game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Resource.Stack.Code.pad_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Resource.Stack.Code.Dict.transducer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Resource.Stack.Program.simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Resource.Stack.Program.transducer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Resource.Scan.fixed_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Resource.Transduce.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Resource.Transduce.ik_to_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Resource.Transduce.total_unroll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Emit.printer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Emit.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Emit.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Emit.Mid.board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Zero.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Rank.every_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Rank.no_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Rank.nonelementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Rank.Board.specification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Rank.Board.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Rank.Board.fixed_tiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Rank.Board.fixed_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Main.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Main.sharp_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Main.binary_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Main.no_binary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Machine.TM.simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Machine.Midpoint.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Machine.DFS.classes' depends on axioms: [propext, Quot.sound]
+'IK.Print.compiler_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Print.render_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Resource.Input.binary_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Resource.ExponentialSpace.complement' depends on axioms: [propext]
+'IK.Resource.TowerTime.complement' depends on axioms: [propext]
+'IK.Classification.global_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Round.Distinct.program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Round.exact_stock' depends on axioms: [propext, Quot.sound]
+'IK.Round.exact_IPC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Round.cutoff_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Round.shallow_every_round' depends on axioms: [propext, Quot.sound]
+'IK.Established.unrolling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Established.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Established.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Established.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Established.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Established.flattened' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Established.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Established.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Uniform.exists_pitts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Polarity.lyndon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Types.whole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Types.whole_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Types.small_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Lifting.splitU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Lifting.splitV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Lifting.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Lifting.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Lifting.no_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Lifting.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Lifting.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Lifting.concrete_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Few.Addresses.finite_addresses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Few.Binary.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Few.Binary.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Exact.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Exact.finite_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Exact.Node.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Budget.raw_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Exact.Witness.checklong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Exact.Witness.last_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Exact.Enumeration.distinct_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.Paper.main (v : Bool) :
+  (∀ (d : Nat), Resource.SpaceComplete d (Resource.Input.Fragment v d)) ∧
+    Resource.TowerComplete (Resource.Input.Language v)
+IK.Paper.transitive (J : Logic) (h : J ≠ Logic.k) (v : Bool) :
+  Resource.SpaceComplete 1 (Resource.Writer.Target J v 1) ∧
+    Resource.TowerHard (Classification.full J v) ∧
+      (∀ (d : Nat),
+          2 ≤ d →
+            Resource.TowerHard (Resource.Writer.Target J v d) ∧
+              Resource.ManyOne 0 (Classification.full J v) (Resource.Writer.Target J v d) ∧
+                Resource.ManyOne 0 (Resource.Writer.Target J v d) (Classification.full J v)) ∧
+        ∀ (k : Nat) (f : Nat → Nat),
+          Resource.Bound k f →
+            ¬∀ (a : F Nat),
+                a.md ≤ 2 →
+                  ¬Valid J a → ∃ M, Fits J M ∧ Profiles.Covered M (f (Resource.Input.bits a).length) ∧ ∃ x, ¬M.sat a x
+IK.Paper.budgets (b v : Bool) :
+  (∀ (d : Nat),
+      Resource.SpaceComplete d (Complexity.raw b v fun r => r = d) ∧
+        Resource.SpaceComplete d (Classification.lang b v fun r => r = d)) ∧
+    Resource.TowerComplete (Complexity.raw b v fun x => True) ∧
+      Resource.TowerComplete (Classification.lang b v fun x => True)
+IK.Complexity.uniform_reductions (b v : Bool) (R : Nat → Prop) :
+  Resource.ManyOne 0 (Classification.lang b v R) (Complexity.family v R) ∧
+    Resource.ManyOne 0 (Complexity.family v R) (Classification.lang b v R) ∧
+      Resource.ManyOne 0 (Complexity.raw b v R) (Complexity.family v R) ∧
+        Resource.ManyOne 0 (Complexity.family v R) (Complexity.raw b v R)
+IK.Complexity.ceiling {e : Nat → Nat} {i : Nat} (h : Round.Ceiling e Nat) (u : Resource.Bound i e) (v : Bool) :
+  Resource.TowerComplete (Classification.full Logic.k4 v)
+IK.Main.quantitative :
+  ∃ c k,
+    ∀ {α : Type} [inst : DecidableEq α] (a : F α),
+      let n := (Shared.stock a).length;
+      ((Resource.decideTime a).ans = true ↔ Valid Logic.k a) ∧
+        ((Resource.decideSpace a).ans = true ↔ Valid Logic.k a) ∧
+          (Resource.decideTime a).ticks ≤ Profiles.tower ((n + 4) * c) (a.md + 1) ∧
+            (Resource.decideSpace a).peak ≤ Resource.spaceLimit n k a.md ∧
+              (¬Valid Logic.k a → Frontier.Has a (Profiles.tower (n + 3) (a.md + 1)))
+IK.Main.sharp_binary (d : Nat) (h : 0 < d) :
+  ∃ c,
+    ∀ (m : Nat),
+      0 < m →
+        ∃ a,
+          a.md = d ∧
+            a.len ≤ c * m ∧
+              (Resource.Input.bits a).length ≤ (2 * c + 2 * m.log2 + 6) * (c * m) ∧
+                ¬Valid Logic.k a ∧
+                  Frontier.Has a (Profiles.tower ((Shared.stock a).length + 3) (d + 1)) ∧
+                    Frontier.Wide a (Profiles.tower m (d + 1))
+IK.Main.no_binary_bound (L : Logic) (u : L ≠ Logic.k) {k : Nat} {f : Nat → Nat} (h : Resource.Bound k f) :
+  ¬∀ (a : F Nat),
+      a.md ≤ 2 → ¬Valid L a → ∃ N, Fits L N ∧ Profiles.Covered N (f (Resource.Input.bits a).length) ∧ ∃ x, ¬N.sat a x
+IK.Rank.Board.specification {γ : Type} [DecidableEq γ] (B : Tile.Square γ) {m d : Nat} (h : 0 < m) :
+  (Rank.Board.emit B m d).md = d + 1 ∧ (¬Valid Logic.k (Rank.Board.emit B m d) ↔ B.wins (Profiles.tower m d))
+IK.Rank.Board.fixed_bits (t d : Nat) :
+  ∃ c,
+    ∀ {γ : Type} [inst : DecidableEq γ] (B : Tile.Square γ),
+      B.tiles.length = t →
+        ∀ (m : Nat), 0 < m → (Resource.Input.bits (Rank.Board.emit B m d)).length ≤ (2 * c + 2 * m.log2 + 6) * (c * m)
+IK.GridCode.fixed_hard (d : Nat) : Resource.SpaceHard (d + 1) (GridCode.fixed (d + 1))
+IK.GridCode.uniform_hard : Resource.TowerHard GridCode.uniform
+IK.Resource.Input.binary_search :
+  (∃ c,
+      ∀ (v : Bool) (s : List Bool),
+        ((Resource.Input.time v s).ans = true ↔ Resource.Input.Language v s) ∧
+          (Resource.Input.time v s).ticks ≤ Profiles.tower 1 ((s.length + 4) * c + (s.length + 1))) ∧
+    ∃ k,
+      ∀ (v : Bool) (d : Nat) (s : List Bool),
+        ((Resource.Input.space v d s).ans = true ↔ Resource.Input.Fragment v d s) ∧
+          (Resource.Input.space v d s).peak ≤ Resource.spaceLimit s.length k d
+IK.Resource.Stack.Program.simulation {Q R : Type} [DecidableEq R] (P : Resource.Stack.Program Q R)
+  {L : Resource.Stack.Word → Prop} {T S : Resource.Stack.Word → Nat} (e : P.Answers L T S) :
+  P.compile.Decides L (fun w => (2 * S w + 3) * T w) S
+IK.Emit.printer : Emit.Prints
+IK.Round.Distinct.program :
+  Resource.Stack.Code.Poly Resource.Transduce.Distinct.query ∧
+    ∀ (a : Resource.Input.Formula),
+      let b := Round.Distinct.target a;
+      let n := 10 * F.len a + 5;
+      Resource.Transduce.Distinct.query (Resource.Input.bits a) = Resource.Input.bits b ∧
+        b.md ≤ 2 ∧
+          b.len ≤ n ∧
+            (Resource.Input.bits b).length ≤ (2 * (n.log2 + 1) + 4) * n ∧
+              (Round.Distinct.outputStock a).Nodup ∧
+                (Round.Distinct.outputStock a).length = (Round.Distinct.heads a).length + 1 ∧
+                  (∀ (p : F Nat), p ∈ Round.Distinct.outputStock a ↔ p ∈ b.subs ∧ Types.Modal p) ∧
+                    ∀ (r : Nat),
+                      IPC.Ent (Established.stage true (F.subs a) r) (Round.sharp a) ↔
+                        IPC.Ent (Established.stage true b.subs r) (Round.sharp b)
+IK.Classification.global_program :
+  Resource.Stack.Code.Poly Classification.abbreviate ∧
+    (∀ (J : Logic),
+        J ≠ Logic.k →
+          ∀ (v : Bool) (d : Nat),
+            2 ≤ d →
+              ∀ (w : Resource.Stack.Word),
+                Resource.Writer.Target J v d (Classification.abbreviate w) ↔ Classification.full J v w) ∧
+      ∀ (a : F Nat),
+        let n := 24 * (Shared.stock a).length + 10;
+        ∃ b,
+          Classification.abbreviate (Resource.Input.bits a) = Resource.Input.bits b ∧
+            b.md ≤ 2 ∧
+              b.len ≤ n ∧
+                (Resource.Input.bits b).length ≤ (2 * (n.log2 + 1) + 4) * n ∧
+                  ∀ (J : Logic), J ≠ Logic.k → (Valid J a ↔ Valid J b)
+IK.Established.unrolling {α : Type} [DecidableEq α] (b : Bool) (S : List (F α)) (d : F (F α)) (m : d.md = 0) (r : Nat) :
+  IPC.Ent (Established.stage b S r) d ↔ Valid Logic.k ((Round.theta (Round.delta b S) r).impl d)
+IK.Established.cutoff {α : Type} [DecidableEq α] {a : F α} {r : Nat} (d : a.md ≤ r) :
+  IPC.Ent (Established.stage false a.subs r) (Round.sharp a) ↔ Valid Logic.k a
+IK.Established.eventual {α : Type} [DecidableEq α] (a : F α) :
+  Valid Logic.k4 a ↔ ∃ r, IPC.Ent (Established.stage true a.subs r) (Round.sharp a)
+IK.Established.twenty {α : Type} {S : List (F α)} {a c p : F α} (heads : Types.Heads S [c, p]) (ha : a.subs ⊆ S) :
+  Valid Logic.k4 a ↔ Round.Succeeds true S a 20
+IK.Lifting.concrete_three {α : Type} {S : List (F α)} {D : Nat} {b c p : F α} [DecidableEq α] (cl : Stock.Closed S)
+  (bx : Lifting.Boxes S) (h : Lifting.Three S b c p) (m : Lifting.Maximum S D) :
+  Types.Stable (Uniform.pitts (F α)) S (20 + D) ∧ 20 + D ≤ 23
+IK.Few.Binary.few (n : Nat) (h : 0 < n) :
+  (∃ a, Few.Binary.Delay n a ∧ Few.Binary.Simple a) ∧
+    (∃ a b c d e f g, Few.Binary.Delay n a ∧ Few.Binary.Names a [b.box, c.box, d.box, e.box, f.box, g.box]) ∧
+      ∃ a b c d e f, Few.Binary.Delay n a ∧ Few.Binary.Names a [b.box, c.box, d.box, e.box, f.dia]
+IK.Exact.family {n : Nat} (hn : 0 < n) :
+  ∃ a,
+    a.md = 2 ∧
+      a.len ≤ 12000 + 6400 * n ∧
+        (∀ (s : List (F Nat)), s ⊆ a.subs → s.Nodup → s.length ≤ 12000 + 6400 * n) ∧
+          (Resource.Input.bits a).length ≤ (4 + 2 * (n.log2 + 16)) * (12000 + 6400 * n) ∧
+            Valid Logic.k4 a ∧
+              ∀ (r : Nat), IPC.Ent (Established.stage true a.subs r) (Round.sharp a) ↔ 2 ^ 2 ^ n + n - 1 ≤ r
+IK.Exact.Witness.last_failure {n : Nat} (hn : 0 < n) :
+  (reach (Exact.Witness.model n)).sat (Established.stage true (Exact.psi n).subs (2 ^ 2 ^ n + n - 2))
+      (Exact.Witness.root n) ∧
+    ¬(reach (Exact.Witness.model n)).sat (Round.sharp (Exact.psi n)) (Exact.Witness.root n)
+'IK.Paper.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.Paper.square {γ : Type} [DecidableEq γ] (B : Tile.Square γ) {m : Nat} (h : 0 < m) (d : Nat) :
+  let a := Rank.Board.emit B m d;
+  let N := Profiles.tower m (d + 1);
+  a.md = d + 1 ∧
+    (B.wins (Profiles.tower m d) ↔ ¬Valid Logic.k a) ∧
+      (B.wins (Profiles.tower m d) ↔ Frontier.Has a (Profiles.tower ((Shared.stock a).length + 3) (d + 2))) ∧
+        ∀ (M : Model Nat) (x : M.W),
+          ¬M.sat a x → ∃ l, l.length = 2 ^ (N * N) ∧ List.Pairwise (Play.Inc M) l ∧ ∀ (y : M.W), y ∈ l → M.le x y
+'IK.Few.Binary.paper_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.Few.Binary.paper_few (n : Nat) (h : 4 ≤ n) :
+  (Few.Binary.Delay n (Resource.Writer.number (Few.Star.plain n)) ∧
+      Few.Binary.Simple (Resource.Writer.number (Few.Star.plain n))) ∧
+    (∃ a b c d e f g, Few.Binary.Delay n a ∧ Few.Binary.Names a [b.box, c.box, d.box, e.box, f.box, g.box]) ∧
+      ∃ a b c d e f, Few.Binary.Delay n a ∧ Few.Binary.Names a [b.box, c.box, d.box, e.box, f.dia]
+'IK.Reader.Bridge.preserve' does not depend on any axioms
+'IK.Reader.Bridge.incorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Reader.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Reader.Addresses.matches_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Reader.Addresses.matches_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Reader.Addresses.genuine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IK.Reader.Addresses.bad_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.Reader.Addresses.bad_pair {α γ : Type} {M : Model α} {w : M.W} (a : Reader.Addresses M w Nat) {u v n : Nat}
+  (p : 0 < n) (h : u < 2 ^ n) (g : v < 2 ^ n) (s : v = u + 1) {x y : M.W} (l : M.le w x) (r : M.le w y) {I Z : F α}
+  (e : Samples.live M I Z x) (d : Samples.live M I Z y) (pi : I.md = 0) (pz : Z.md = 0) {B : Bool → F α}
+  (pb : ∀ (k : Bool), (B k).md = 0) (first : Samples.Represents M x a.I a.Z a.code B u.testBit)
+  (second : Samples.Represents M y a.I a.Z a.code B v.testBit) {V : γ → F α} (pv : ∀ (k : γ), (V k).md = 0) {i j : γ}
+  (f : ∀ (k : γ), M.sat (V k) x → k = i) (t : ∀ (k : γ), M.sat (V k) y → k = j) {J : List (γ × γ)} (off : ¬(i, j) ∈ J) :
+  let N := (a.edge u.testBit v.testBit).attach;
+  let m := Samples.matchBits (Reader.data a.I) (Reader.data a.Z) fun b => Reader.data (B b);
+  (∀ (q : F α), Reader.Guarded q → ∀ (z : M.W), N.sat (F.rename Reader.Name.old q) (Sum.inl z) ↔ M.sat q z) ∧
+    N.sat (Reader.K.impl (a.checks n)).box (Sum.inl w) ∧
+      ¬N.sat
+          (Reader.test Reader.K Reader.T
+            (Reader.pass J (Reader.data I) (Reader.data Z) (fun k => Reader.data (V k)) (m Reader.left)
+              (m Reader.right)))
+          (Sum.inl w)
+'IK.IPC.failure_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.IPC.failure_layers {α : Type} [DecidableEq α] (b : Bool) (S : List (F α)) (a : F (F α)) (p : a.md = 0) (r : Nat)
+  (h : ¬IPC.Ent (Established.stage b S r) a) :
+  ∃ M l w,
+    l w = r ∧
+      ¬M.sat a w ∧
+        M.sat (Round.theta (Round.delta b S) r) w ∧
+          (∀ (x : M.W), l x ≤ r) ∧
+            (∀ (x y : M.W), M.le x y → l x = l y) ∧
+              (∀ (x y : M.W), M.R x y → l x = l y + 1) ∧ ∀ (x : M.W), 0 < l x → M.sat (Round.delta b S) x
+IK.Paper.quantitative :
+  (∃ c k,
+      ∀ {α : Type} [inst : DecidableEq α] (a : F α),
+        let n := (Shared.stock a).length;
+        let u := IndexedZero.input (Shared.stock a) a;
+        (∃ v,
+            (v = true ↔ Valid Logic.k a) ∧
+              Indexed.InTime u (Profiles.tower ((n + 4) * c) (a.md + 1)) v ∧
+                Indexed.Trace u (2 ^ Profiles.tower (n + 3) a.md ^ k) (Resource.spaceLimit n k a.md) v) ∧
+          (¬Valid Logic.k a → Frontier.Has a (Profiles.tower (n + 3) (a.md + 1)))) ∧
+    ∀ (d : Nat),
+      0 < d →
+        ∃ j,
+          ∀ (m : Nat),
+            0 < m →
+              ∃ a,
+                a.md = d ∧
+                  a.len ≤ j * m ∧
+                    (Resource.Input.bits a).length ≤ (2 * j + 2 * m.log2 + 6) * (j * m) ∧
+                      ¬Valid Logic.k a ∧
+                        Frontier.Has a (Profiles.tower ((Shared.stock a).length + 3) (d + 1)) ∧
+                          AuditWidth.ConeWide a (Profiles.tower m (d + 1))
+'IK.Paper.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.Indexed.sharp :
+  ∃ c k,
+    ∀ {α : Type} [inst : DecidableEq α] (a : F α),
+      let n := (Shared.stock a).length;
+      let u := IndexedZero.input (Shared.stock a) a;
+      ∃ v,
+        (v = true ↔ Valid Logic.k a) ∧
+          Indexed.InTime u (Profiles.tower ((n + 4) * c) (a.md + 1)) v ∧
+            Indexed.Trace u (2 ^ Profiles.tower (n + 3) a.md ^ k) (Resource.spaceLimit n k a.md) v
+'IK.Indexed.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.Indexed.dfs :
+  ∃ k,
+    ∀ {α : Type} [inst : DecidableEq α] (a : F α),
+      let n := (Shared.stock a).length;
+      let B := Profiles.tower (n + 3) a.md;
+      ∃ v,
+        (v = true ↔ Valid Logic.k a) ∧
+          Indexed.Trace (IndexedZero.input (Shared.stock a) a) (2 ^ B ^ k) (Resource.spaceLimit n k a.md) v
+'IK.Indexed.dfs' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.Indexed.storage_with_input {α : Type} [DecidableEq α] {a : F α} {h : Nat} {b : Bool}
+  (e : Indexed.Eval (Indexed.step (IndexedZero.input (Shared.stock a) a)) Indexed.Cmd.start h b) :
+  let u := IndexedZero.input (Shared.stock a) a;
+  let n := (Shared.stock a).length + 3;
+  ∃ t,
+    t + 3 ≤ 4 * 2 ^ h ∧
+      Indexed.run (Indexed.step u) (Indexed.State.call Indexed.Cmd.start []) t = Indexed.State.ret b [] ∧
+        (∀ (j : Nat), j < t → ¬(Indexed.run (Indexed.step u) (Indexed.State.call Indexed.Cmd.start []) j).Halt) ∧
+          ∀ (j : Nat),
+            j ≤ t →
+              Indexed.stateSize (Indexed.run (Indexed.step u) (Indexed.State.call Indexed.Cmd.start []) j) +
+                  8 * sizeOf u ≤
+                Indexed.storeBound n h + Indexed.tableBound n
+'IK.Indexed.storage_with_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.IndexedZero.sharp :
+  ∃ c,
+    ∀ {α : Type} [inst : DecidableEq α] (a : F α),
+      a.md = 0 →
+        ∃ b,
+          (b = true ↔ Valid Logic.k a) ∧
+            IndexedZero.Runs (IndexedZero.input (Shared.stock a) a)
+              (Profiles.tower (((Shared.stock a).length + 4) * c) 1) b
+'IK.IndexedZero.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.Paper.main_both (v : Bool) :
+  (∀ (d : Nat), Resource.SpaceComplete d (Resource.Input.Fragment v d)) ∧
+    Resource.TowerComplete (Resource.Input.Language v) ∧ Resource.PolyTowerComplete (Resource.Input.Language v)
+'IK.Paper.main_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.Paper.transitive_both (J : Logic) (h : J ≠ Logic.k) (v : Bool) :
+  (∀ (d : Nat), d ≤ 1 → Resource.SpaceComplete d (Resource.Writer.Target J v d)) ∧
+    Resource.TowerHard (Classification.full J v) ∧
+      Resource.PolyTowerHard (Classification.full J v) ∧
+        ∀ (d : Nat),
+          2 ≤ d →
+            Resource.TowerHard (Resource.Writer.Target J v d) ∧
+              Resource.PolyTowerHard (Resource.Writer.Target J v d) ∧
+                Resource.ManyOne 0 (Classification.full J v) (Resource.Writer.Target J v d) ∧
+                  Resource.ManyOne 0 (Resource.Writer.Target J v d) (Classification.full J v)
+'IK.Paper.transitive_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.Paper.boards_both :
+  (∀ (d : Nat), 1 ≤ d → Resource.SpaceComplete d (GridCode.constant d)) ∧
+    Resource.TowerComplete GridCode.uniform ∧ Resource.PolyTowerComplete GridCode.uniform
+'IK.Paper.boards_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.Paper.budgets_both (b : Bool) :
+  AuditClaims.UniformPair (Complexity.raw b) Complexity.family ∧
+    AuditClaims.UniformPair (Classification.lang b) Complexity.family ∧
+      ∀ (v : Bool),
+        (∀ (d : Nat),
+            Resource.SpaceComplete d (Complexity.raw b v fun x => x = d) ∧
+              Resource.SpaceComplete d (Classification.lang b v fun x => x = d)) ∧
+          Resource.TowerComplete (Complexity.raw b v fun x => True) ∧
+            Resource.TowerComplete (Classification.lang b v fun x => True) ∧
+              Resource.PolyTowerComplete (Complexity.raw b v fun x => True) ∧
+                Resource.PolyTowerComplete (Classification.lang b v fun x => True)
+'IK.Paper.budgets_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditMachine.reduces (L K : AuditMachine.Language) (i : Nat) : Resource.ManyOne i L K ↔ AuditMachine.Reduces i L K
+'AuditMachine.reduces' depends on axioms: [propext, Quot.sound]
+AuditHeight.towerTime_effective (L : Resource.Binary) :
+  Resource.TowerTime L ↔ ∃ k, Resource.DTime L fun n => AuditHeight.F3 (Profiles.tower n k)
+'AuditHeight.towerTime_effective' depends on axioms: [propext, Quot.sound]
+AuditWidth.sharp_binary_cone (d : Nat) (h : 0 < d) :
+  ∃ c,
+    ∀ (m : Nat),
+      0 < m →
+        ∃ a,
+          a.md = d ∧
+            a.len ≤ c * m ∧
+              (Resource.Input.bits a).length ≤ (2 * c + 2 * m.log2 + 6) * (c * m) ∧
+                ¬Valid Logic.k a ∧
+                  Frontier.Has a (Profiles.tower ((Shared.stock a).length + 3) (d + 1)) ∧
+                    AuditWidth.ConeWide a (Profiles.tower m (d + 1))
+'AuditWidth.sharp_binary_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditWidth.wide_without_cone : Frontier.Wide AuditWidth.splitFormula 2 ∧ ¬AuditWidth.ConeWide AuditWidth.splitFormula 2
+'AuditWidth.wide_without_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditStocks.validity {α : Type} {S : List (F α)} {a : F α} [DecidableEq α] (h : Round.Included a.subs S) :
+  (Valid Logic.k a ↔ IPC.Ent (Established.stage false S a.md) (Round.sharp a)) ∧
+    (Valid Logic.k4 a ↔ ∃ k, IPC.Ent (Established.stage true S k) (Round.sharp a))
+'AuditStocks.validity' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditStocks.permanent {α : Type} {S : List (F α)} {r : Nat} [DecidableEq α] {b : Bool}
+  (h : IPC.Ent (Established.stage b S r) (Established.stage b S (r + 1))) (k : Nat) :
+  IPC.Ent (Established.stage b S r) (Established.stage b S k)
+'AuditStocks.permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditStocks.both_plateaus {α : Type} [DecidableEq α] (S : List (F α)) (d : F α → Nat) (l D : Nat) (hd : 0 < D)
+  (groups : ∀ (a : F α), a ∈ S → Types.Modal a → 0 < d a ∧ d a ≤ D) :
+  let m := (Shared.uniq (List.filter Round.Distinct.isHead S)).length;
+  let P := Uniform.pitts (F α);
+  (Lifting.Lifts P S d l D (Lifting.anyGuard α) (Lifting.choiceF S) →
+      IPC.Ent (Established.stage true S (l + m * D)) (Established.stage true S (l + m * D + 1))) ∧
+    (Lifting.Lifts P S d l D (Lifting.anyGuard α) (Lifting.noneGuard α) →
+      IPC.Ent (Established.stage true S (l + D)) (Established.stage true S (l + D + 1)))
+'AuditStocks.both_plateaus' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditClaims.conditional {e : Nat → Nat} {i : Nat} (h : Round.Ceiling e Nat) (u : Resource.Bound i e) (v : Bool) :
+  AuditClaims.TopComplete (AuditClaims.formulas Logic.k4 v fun x => True)
+'AuditClaims.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+IK.Polarity.lyndon {α : Type} (S : List (F α)) : Polarity.Lyndon S
+IK.Stock.Closed {α : Type} (S : List (F α)) : Prop
+IK.Stock.Scoped {α : Type} (S : List (F α)) : F α → Prop
+IK.Exact.binary_rounds {n : Nat} (hn : 0 < n) (r : Nat) :
+  IPC.Ent (Established.stage true (Exact.binary n).subs r) (Round.sharp (Exact.binary n)) ↔ 2 ^ 2 ^ n + n - 1 ≤ r
+'IK.Exact.binary_rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditStocks.sharp_plateau (d k : Nat) :
+  let L := Round.Distinct.heads (Round.iter d);
+  IPC.Ent (Established.stage false L k) (Established.stage false L (k + 1)) ↔ d ≤ k
+AuditStocks.explicit_stock {α : Type} {S : List (F α)} {a : F α} [DecidableEq α] (h : Stock.Closed S)
+  (t : Stock.Scoped S a) :
+  (∀ (c : F α), Types.Modal c → (c ∈ (AuditStocks.augment a S).subs ↔ c ∈ S)) ∧
+    ∀ (b : Bool) (r : Nat),
+      IPC.Ent (Established.stage b S r) (Round.sharp a) ↔
+        IPC.Ent (Established.stage b (AuditStocks.augment a S).subs r) (Round.sharp (AuditStocks.augment a S))
+AuditStocks.three_families (n : Nat) (h : 0 < n) :
+  let a := Resource.Writer.number (Few.Star.plain n);
+  (Few.Binary.Delay n a ∧ Few.Binary.Simple a) ∧
+    (∃ a b c d e f g, Few.Binary.Delay n a ∧ Few.Binary.Names a [b.box, c.box, d.box, e.box, f.box, g.box]) ∧
+      ∃ a b c d e f, Few.Binary.Delay n a ∧ Few.Binary.Names a [b.box, c.box, d.box, e.box, f.dia]
+Verified that the only imports are IK and Lean toolchain modules.
+Verified both instruction tables and the storage proof occur in the dependency graph of Paper.quantitative. No Probe dependence.
+Inspected 8657 theorem declarations in namespace IK (including generated theorems). Logical dependencies are [Classical.choice,
+ propext,
+ Quot.sound]
+Replaying safe declarations against a fresh Std environment
+Imports [IK], 30216 declarations beyond Std, 11923 theorem declarations.
+Axiom entries 694. Examples: [(IK.Resource.separate._at.IK.Resource.Rounds.bounded._spec_47, (true, false)), (IK.Machine.TM.after._elambda_1, (true, false)), (List.filterTR.loop._at.IK.Machine.Local.cells._spec_1, (true, false)), (IK.Rank.Board.flags._at.IK.GridCode.expression._spec_10, (true, false)), (IK.Print.lookup._at.IK.Print.missing._spec_2, (true, false)), (IK.Machine.DFS.find._at.IK.Machine.DFS.pair._spec_4, (true, false))]
+Safe axiom entries: 0
+Unsafe/partial declarations excluded by Lean replay: 12449
+First entries: [_private.IK.MachineMidpoint.0.IK.Machine.Midpoint.reprTriple.«_@».IK.MachineMidpoint._hyg.67._rarg._cstage2, IK.Print.writerCost._cstage2, IK.Zero.identityModel._cstage2, _private.IK.Classes.0.IK.Diagram.heightCap.match_1.splitter._rarg._cstage2]
+Modules processed 481, with 404 under [IK] including the root.
+Other modules: #[Init.Control.Option, Init.Control.StateCps, Init.Control.ExceptCps, Init.Control, Init.Data.Fin.Log2, Init.Data.UInt.Log2, Init.Data.UInt, Init.Data.Basic, Init.Data.Nat.Control, Init.Data.Nat.SOM, Init.Data.Nat.Fold, Init.Data.Nat, Init.Data.Char, Init.Data.List.Nat.Pairwise, Init.Data.List.Nat.Sublist, Init.Data.List.Nat.Perm, Init.Data.List.Nat, Init.Data.List.Sort.Basic, Init.Data.List.Sort.Lemmas, Init.Data.List.Sort.Impl, Init.Data.List.Sort, Init.Data.List, Init.Data.Int.DivMod, Init.Data.Int.OfNat, Init.Data.Int, Init.Data.Array.QSort, Init.Data.Array.BinSearch, Init.Data.Array.InsertionSort, Init.Data.Array.BasicAux, Init.Data.Array.Perm, Init.Data.Array.Lex, Init.Data.Array, Init.Data.Array.Subarray.Split, Init.Data.FloatArray.Basic, Init.Data.FloatArray, Init.Data.Fin, Init.Data.Option.Monadic, Init.Data.Option, Init.Data.Random, Init.Data.OfScientific, Init.Data.Format.Macro, Init.Data.Format.Instances, Init.Data.Format.Syntax, Init.Data.Format, Init.System.Mutex, Init.Data.Channel, Init.Data.Sum.Basic, Init.Data.Sum.Lemmas, Init.Data.Sum, Init.Data.ULift, Init.Data.PLift, Init.Data, Init.System.Uri, Init.System, Init.Dynamic, Init.ShareCommon, Init.Hints, Init.Guard, Init.SizeOfLemmas, Init.MacroTrace, Init.Grind.Norm, Init.Grind.Tactics, Init.Grind.Util, Init.Grind.Lemmas, Init.Grind.Cases, Init.Grind.Propagator, Init.Grind.Offset, Init.Grind.PP, Init.Grind, Init.Internal.Order.Basic, Init.Internal.Order.Lemmas, Init.Internal.Order.Tactic, Init.Internal.Order, Init.Internal, Init.Try, Init.Task, Init]
+Theorems in [IK] modules: 10694
+Theorems in IK namespace: 8657
+Safe declarations replayed: 17767
+Axioms reachable after replay: #[propext, Quot.sound, Classical.choice]
+Kernel replay passed.
+IK.Paper.quantitative selected dependencies: [IK.Indexed.run, IK.Indexed.step, IK.Indexed.storage, IK.IndexedZero.step]
+IK.Paper.main_both selected dependencies: [IK.Resource.Device.Trace, IK.Resource.OutputsIn, IK.Resource.Stack.Program.simulation, IK.Arena.Program.fragment_space, IK.Matrix.binary_time, IK.Emit.printer, IK.Machine.Midpoint.correct]
+IK.Paper.transitive_both selected dependencies: [IK.Resource.Device.Trace, IK.Resource.OutputsIn, IK.Arena.Program.fragment_space, IK.Emit.printer, IK.Machine.Midpoint.correct]
+IK.Paper.budgets_both selected dependencies: [IK.Resource.Device.Trace, IK.Resource.OutputsIn, IK.Resource.Stack.Program.simulation, IK.Emit.printer, IK.Machine.Midpoint.correct, IK.IPC.compactSigns, IK.Uniform.pitts]
+IK.Paper.boards_both selected dependencies: [IK.Resource.Device.Trace, IK.Resource.OutputsIn, IK.Resource.Stack.Program.simulation, IK.Emit.printer, IK.Machine.Midpoint.correct]
+IK.Paper.main selected dependencies: [IK.Resource.Device.Trace, IK.Resource.OutputsIn, IK.Resource.Stack.Program.simulation, IK.Arena.Program.fragment_space, IK.Matrix.binary_time, IK.Emit.printer, IK.Machine.Midpoint.correct]
+IK.Paper.transitive selected dependencies: [IK.Resource.Device.Trace, IK.Resource.OutputsIn, IK.Arena.Program.fragment_space, IK.Emit.printer, IK.Machine.Midpoint.correct]
+IK.Paper.budgets selected dependencies: [IK.Resource.Device.Trace, IK.Resource.OutputsIn, IK.Resource.Stack.Program.simulation, IK.Emit.printer, IK.Machine.Midpoint.correct, IK.IPC.compactSigns, IK.Uniform.pitts]
+IK.Paper.square selected dependencies: []
+IK.Main.quantitative selected dependencies: [IK.Resource.Probe, IK.Main.quantitative]
+IK.Exact.family selected dependencies: [IK.IPC.compactSigns, IK.Uniform.pitts]
+IK.Polarity.lyndon selected dependencies: [IK.Polarity.lyndon, IK.IPC.compactSigns]
+IK.Established.twenty selected dependencies: [IK.Polarity.lyndon, IK.IPC.compactSigns, IK.Uniform.pitts]
+IK.Complexity.ceiling selected dependencies: [IK.Resource.Device.Trace, IK.Resource.OutputsIn, IK.Resource.Stack.Program.simulation, IK.Emit.printer, IK.Machine.Midpoint.correct, IK.Round.Ceiling, IK.IPC.compactSigns, IK.Uniform.pitts]
+All checks passed.
